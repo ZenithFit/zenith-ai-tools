@@ -264,7 +264,7 @@ body .zw.zw-gold .zw-card{background:#0C0F11;border-color:rgba(216,181,106,.22)}
 <div style="margin-top: 56px; display: flex; flex-direction: column">
 <div class="row"><span class="num" aria-hidden="true">01</span><div>
 <h3 style="font-size: 22px">Your monthly call with me</h3>
-<p style="color: #BFC6C3; font-size: 18px">45 minutes, one to one, every month. We go over how the month's been and set the game plan for the next one.</p>
+<p style="color: #BFC6C3; font-size: 18px">It starts with a 60 minute kickoff call, then 45 minutes one to one every month. We go over how the month's been and set the game plan for the next one.</p>
 </div></div>
 <div class="row"><span class="num" aria-hidden="true">02</span><div>
 <h3 style="font-size: 22px">A written summary after every call</h3>
@@ -288,7 +288,7 @@ body .zw.zw-gold .zw-card{background:#0C0F11;border-color:rgba(216,181,106,.22)}
 </div></div>
 <div class="row"><span class="num" aria-hidden="true">07</span><div>
 <h3 style="font-size: 22px">A starter kit, on me</h3>
-<p style="color: #BFC6C3; font-size: 18px">I'll get some equipment sent out to you, so you can train at home whenever life gets in the way.</p>
+<p style="color: #BFC6C3; font-size: 18px">A piece of kit matched to how you train, so you can train at home whenever life gets in the way. Plus a tape measure, a notebook for your daily promise, the book, and your 90 day plan printed.</p>
 </div></div>
 <div class="row"><span class="num" aria-hidden="true">08</span><div>
 <h3 style="font-size: 22px">Everything you've already got</h3>
@@ -296,6 +296,17 @@ body .zw.zw-gold .zw-card{background:#0C0F11;border-color:rgba(216,181,106,.22)}
 </div></div>
 </div>
 <p style="margin-top: 36px; font-size: 20px; font-weight: 600; color: #FFFFFF">I cap it at 10 people. That's the only way I can do it properly.</p>
+<div style="margin-top: 44px; background: #15191C; color: #FFFFFF; border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 36px 32px; box-shadow: 0 0 60px rgba(63,212,148,.12)">
+<h3 style="font-size: 26px; line-height: 1.05; color: #FFFFFF">What I need from you</h3>
+<p style="color: #BFC6C3; font-size: 18px; margin-top: 10px">5 things, every single week. That's the core of everything.</p>
+<ol style="margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 19px; font-weight: 600; color: #FFFFFF">
+<li>1. Train.</li>
+<li>2. Log your food.</li>
+<li>3. Hit your steps.</li>
+<li>4. Check in by 3pm on a Friday.</li>
+<li>5. Keep one promise to yourself every day.</li>
+</ol>
+</div>
 </div>
 </section>
 
@@ -384,7 +395,7 @@ var ZF=(function(){
 
 (function(){
   var P=ZF.P,code=P.get('c'),preview=P.get('p')==='1',API=ZF.api();
-  function loomSrc(u){u=String(u||'').trim();var m=u.match(/loom\.com\/(?:share|embed)\/([a-zA-Z0-9]+)/);if(m)return 'https://www.loom.com/embed/'+m[1]+'?hide_owner=true&hide_share=true&hideEmbedTopBar=true';var v=u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-zA-Z0-9]+))?/);if(v)return 'https://player.vimeo.com/video/'+v[1]+(v[2]?'?h='+v[2]:'');return '';}
+  function loomSrc(u){u=String(u||'').trim();var m=u.match(/loom\.com\/(?:share|embed)\/([a-zA-Z0-9]+)/);if(m)return 'https://www.loom.com/embed/'+m[1]+'?hide_owner=true&hide_share=true&hideEmbedTopBar=true';var dd=u.match(/descript\.com\/(?:view|embed)\/([a-zA-Z0-9]+)/);if(dd)return 'https://share.descript.com/embed/'+dd[1];var v=u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-zA-Z0-9]+))?/);if(v)return 'https://player.vimeo.com/video/'+v[1]+(v[2]?'?h='+v[2]:'');return '';}
   function render(d){
     var n=ZF.clean(d.name),has=!!n;
     var wins=(d.wins||[]).filter(function(w){return String(w||'').trim();}).map(function(w){return {text:w};});

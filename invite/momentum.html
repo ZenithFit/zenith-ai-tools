@@ -399,7 +399,7 @@ var ZF=(function(){
 
 (function(){
   var P=ZF.P,code=P.get('c'),preview=P.get('p')==='1',API=ZF.api();
-  function loomSrc(u){u=String(u||'').trim();var m=u.match(/loom\.com\/(?:share|embed)\/([a-zA-Z0-9]+)/);if(m)return 'https://www.loom.com/embed/'+m[1]+'?hide_owner=true&hide_share=true&hideEmbedTopBar=true';var v=u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-zA-Z0-9]+))?/);if(v)return 'https://player.vimeo.com/video/'+v[1]+(v[2]?'?h='+v[2]:'');return '';}
+  function loomSrc(u){u=String(u||'').trim();var m=u.match(/loom\.com\/(?:share|embed)\/([a-zA-Z0-9]+)/);if(m)return 'https://www.loom.com/embed/'+m[1]+'?hide_owner=true&hide_share=true&hideEmbedTopBar=true';var dd=u.match(/descript\.com\/(?:view|embed)\/([a-zA-Z0-9]+)/);if(dd)return 'https://share.descript.com/embed/'+dd[1];var v=u.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([a-zA-Z0-9]+))?/);if(v)return 'https://player.vimeo.com/video/'+v[1]+(v[2]?'?h='+v[2]:'');return '';}
   function render(d){
     var n=ZF.clean(d.name),has=!!n;
     var wins=(d.wins||[]).filter(function(w){return String(w||'').trim();}).map(function(w){return {text:w};});
