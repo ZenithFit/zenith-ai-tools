@@ -167,6 +167,12 @@ footer{padding:0 0 40px;text-align:center;font-size:12px;color:#9AA19E}
     </div>
 
     <div class="field">
+      <label class="small" for="planb">Your Plan B</label>
+      <div class="hint">If the week goes sideways, what's the smallest version you'll still get done?</div>
+      <input type="text" id="planb" placeholder="Example: 20 minute home session, food logged, steps in">
+    </div>
+
+    <div class="field">
       <div class="small" id="ready-lbl">How ready do you feel for this week?</div>
       <div class="scale" id="ready" role="group" aria-labelledby="ready-lbl"></div>
       <div class="scale-ends"><span>Not feeling it</span><span>Bring it on</span></div>
@@ -204,6 +210,11 @@ footer{padding:0 0 40px;text-align:center;font-size:12px;color:#9AA19E}
       <div class="r-block">
         <div class="r-lbl" id="r-tough-lbl"></div>
         <div class="r-note" id="r-tough"></div>
+      </div>
+
+      <div class="r-block" id="r-planb-block">
+        <div class="r-lbl">Your Plan B</div>
+        <div class="r-note" id="r-planb"></div>
       </div>
 
       <div class="r-block">
@@ -319,6 +330,7 @@ function missing(){
   if(!training.size)out.push('training days');
   const m=meals();if(!m.b&&!m.l&&!m.d)out.push('some food');
   if(!toughest)out.push('your toughest day');
+  if(!document.getElementById('planb').value.trim())out.push('your Plan B');
   if(!ready)out.push('how ready you feel');
   return out;
 }
@@ -422,6 +434,8 @@ function showResult(data,first){
   document.getElementById('r-food').innerHTML=f.join('');
   document.getElementById('r-tough-lbl').textContent='Watch out for '+FULL[data.toughest];
   document.getElementById('r-tough').textContent=toughLine(data.toughest,data.why);
+  document.getElementById('r-planb').textContent=data.planb||'';
+  document.getElementById('r-planb-block').style.display=data.planb?'':'none';
   document.getElementById('r-ready').textContent=readyLine(data.ready);
   document.getElementById('form').style.display='none';
   const r=document.getElementById('result');
@@ -451,6 +465,7 @@ function submit(){
     foodLabel:FOODLABEL,
     toughest,
     why:document.getElementById('why').value.trim(),
+    planb:document.getElementById('planb').value.trim(),
     ready
   };
 
@@ -466,7 +481,7 @@ function submit(){
   logToSheets(TOOL,{
     field1_label:'Name',field1_value:fullName,
     field2_label:'Focus',field2_value:data.focus,
-    field3_label:'Week',field3_value:'Training: '+data.training.join(', ')+' ('+data.training.length+' days) | Toughest: '+FULL[data.toughest]+(data.why?' ('+data.why+')':'')+' | Ready: '+data.ready+'/10'
+    field3_label:'Week',field3_value:'Training: '+data.training.join(', ')+' ('+data.training.length+' days) | Toughest: '+FULL[data.toughest]+(data.why?' ('+data.why+')':'')+' | Plan B: '+data.planb+' | Ready: '+data.ready+'/10'
   },'Week of '+WEEKKEY+' | Promise: '+data.promise+' | '+data.foodLabel+': '+foodTxt);
 
   showResult(data,firstName(fullName));
@@ -477,11 +492,12 @@ function copyText(){
   const lines=['My week, sorted ✅','','Focus: '+p.focus];if(p.promise)lines.push('Promise for tomorrow: '+p.promise);lines.push('Training: '+p.training.map(d=>FULL[d]).join(', '));
   if(p.food.b||p.food.l||p.food.d){lines.push('',p.foodLabel+':');if(p.food.b)lines.push('Breakfast: '+p.food.b);if(p.food.l)lines.push('Lunch: '+p.food.l);if(p.food.d)lines.push('Dinner: '+p.food.d);}
   lines.push('','Toughest day: '+FULL[p.toughest]+(p.why?' ('+p.why+')':''));
+  if(p.planb)lines.push('Plan B: '+p.planb);
   return lines.join('\n');
 }
 
 function resetForm(){
-  ['focus','promise','m-b','m-l','m-d','why'].forEach(id=>document.getElementById(id).value='');
+  ['focus','promise','m-b','m-l','m-d','why','planb'].forEach(id=>document.getElementById(id).value='');
   training.clear();toughest='';ready=0;
   document.querySelectorAll('.day,.scale button').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false');});
   document.getElementById('result').classList.remove('on');
@@ -496,7 +512,7 @@ document.getElementById('food-lbl').textContent='Plan '+FOODLABEL;
 buildDays('train',true);
 buildDays('tough',false);
 buildScale();
-['name','focus','promise','m-b','m-l','m-d'].forEach(id=>document.getElementById(id).addEventListener('input',checkReady));
+['name','focus','promise','m-b','m-l','m-d','planb'].forEach(id=>document.getElementById(id).addEventListener('input',checkReady));
 document.getElementById('submit').addEventListener('click',submit);
 document.getElementById('again').addEventListener('click',resetForm);
 document.getElementById('copy').addEventListener('click',()=>{
