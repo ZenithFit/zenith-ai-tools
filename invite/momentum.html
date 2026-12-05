@@ -79,6 +79,13 @@ body .row h3{font-size:20px !important;line-height:1.15}
 .tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:rgba(17,17,17,.12)}
 .tl-st{position:relative}
 .tl-st::before{content:"";position:absolute;left:-36px;top:5px;width:14px;height:14px;border-radius:50%;background:#111111;box-shadow:0 0 0 5px #FFFFFF}
+.zb-locked{opacity:.4;pointer-events:none}
+.zb-tick{display:flex;gap:12px;align-items:flex-start;margin-top:18px;padding:14px 16px;border:1px solid rgba(255,255,255,.14);border-radius:14px;cursor:pointer;color:#BFC6C3;font-size:14.5px;line-height:1.45;text-align:left}
+.zb-tick input{position:absolute;opacity:0;width:1px;height:1px}
+.zb-box{flex:0 0 20px;height:20px;border:1.5px solid rgba(255,255,255,.45);border-radius:6px;margin-top:1px;display:flex;align-items:center;justify-content:center}
+.zb-tick input:checked + .zb-box{background:#3FD494;border-color:#3FD494}
+.zb-tick input:checked + .zb-box::after{content:'';width:9px;height:5px;border-left:2.5px solid #0C0F11;border-bottom:2.5px solid #0C0F11;transform:rotate(-45deg) translate(1px,-1px)}
+.zb-tick input:focus-visible + .zb-box{outline:3px solid #3FD494;outline-offset:2px}
 .pcard{max-width:560px;margin:0 auto;text-align:left;background:#15191C;border:1px solid rgba(63,212,148,.45);border-radius:26px;padding:34px 30px 30px;box-shadow:0 0 60px rgba(63,212,148,.12)}
 .pcard .big{font-family:'Archivo',Impact,sans-serif;font-weight:800;color:#FFFFFF;font-size:84px;line-height:.9;letter-spacing:-.04em;margin:0;text-transform:none}
 .pcard .big small{font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;font-weight:500;font-size:18px;letter-spacing:0;color:#BFC6C3;margin-left:10px;text-transform:none}
@@ -336,9 +343,10 @@ body .zw text.zw-c2{font-family:'Inter Tight','Helvetica Neue',Arial,sans-serif;
 <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Programme refreshed every 6 weeks</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Friday check in with my reply</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>Contact with me every single week</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg><span>The group, Zenith HQ and Mark AI</span></li></ul>
 <div class="pbtns">
 <a class="glow" href="https://buy.stripe.com/9B6dR99lfgw183334o97H0l" target="_blank" rel="noopener">Keep going on Momentum<span class="arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3FD494" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></span></a>
-<a class="plain on-dark" href="https://buy.stripe.com/fZucN540V3JfgzzfRa97H0J" target="_blank" rel="noopener">6 months up front, £645</a>
+<a class="plain on-dark zb-locked" id="zbBlock" href="https://buy.stripe.com/8x26oHbtnbbHabbdJ297H0S" target="_blank" rel="noopener" aria-disabled="true" tabindex="-1">6 months up front, £645</a>
 </div>
-<p style="margin-top: 16px; color: #BFC6C3; font-size: 15px; text-align: center">Pay 6 months up front and you get 6 months for the price of 5.</p></div>
+<p style="margin-top: 16px; color: #BFC6C3; font-size: 15px; text-align: center">£645 today covers your first 6 months, basically a month free. After that it carries on at £129 a month, and you can stop any time with 1 month's notice.</p>
+<label class="zb-tick"><input type="checkbox" id="zbTick"><span class="zb-box" aria-hidden="true"></span><span>I understand that after my 6 months, Momentum carries on at £129 a month unless I give 1 month's notice.</span></label></div>
 <p style="max-width: 540px; margin: 44px auto 0; color: #BFC6C3; font-size: 17px">Most of my clients live on Momentum. It's where the change you've started really starts to stick.</p>
 </div>
 </section>
@@ -443,5 +451,6 @@ var ZF=(function(){
 })();
 
 </script>
+<script>(function(){var t=document.getElementById('zbTick'),b=document.getElementById('zbBlock');if(!t||!b)return;t.addEventListener('change',function(){if(t.checked){b.classList.remove('zb-locked');b.removeAttribute('aria-disabled');b.removeAttribute('tabindex');}else{b.classList.add('zb-locked');b.setAttribute('aria-disabled','true');b.setAttribute('tabindex','-1');}});})();</script>
 </body>
 </html>
