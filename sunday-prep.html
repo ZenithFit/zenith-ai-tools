@@ -464,7 +464,7 @@ function showResult(data,first){
     wk.insertAdjacentHTML('beforeend','<div class="r-day"><div class="r-dot'+(t?' train':'')+(tough?' tough':'')+'">'+d.charAt(0)+'</div><div class="r-lab'+(tough?' tough':'')+'">'+(tough?'Tough':'')+'</div></div>');
   });
   document.getElementById('r-focus').textContent=data.focus;
-  const fo=document.getElementById('r-focus-orig');fo.hidden=!(data.focusOrig&&data.focusOrig!==data.focus);fo.textContent='Started as "'+(data.focusOrig||'')+'"';
+  const fo=document.getElementById('r-focus-orig');fo.hidden=!(data.focusOrig&&data.focusOrig!==data.focus)&&!data.focusQA;fo.textContent=data.focusQA?('Mark asked: '+data.focusQ+' You said: '+data.focusQA):('Started as "'+(data.focusOrig||'')+'"');
   document.getElementById('r-promise').textContent=data.promise||'';
   document.getElementById('r-promise-block').style.display=data.promise?'':'none';
   document.getElementById('r-food-lbl').textContent=data.foodLabel;
@@ -508,15 +508,18 @@ function submit(){
     why:document.getElementById('why').value.trim(),
     planb:document.getElementById('planb').value.trim(),
     ready,
-    focusOrig:FU.focus&&FU.focus.a?FU.focus.orig:'',
+    focusOrig:FU.focus&&FU.focus.a&&FU.focus.a.length>=15?FU.focus.orig:'',
+    focusQA:FU.focus&&FU.focus.a&&FU.focus.a.length<15?FU.focus.a:'',
     focusQ:FU.focus&&FU.focus.q||'',
     toughQ:FU.tough&&FU.tough.q||'',
     toughPlan:FU.tough&&FU.tough.a||'',
-    planbOrig:FU.planb&&FU.planb.a?FU.planb.orig:'',
+    planbOrig:FU.planb&&FU.planb.a&&FU.planb.a.length>=15?FU.planb.orig:'',
+    planbQA:FU.planb&&FU.planb.a&&FU.planb.a.length<15?FU.planb.a:'',
     planbQ:FU.planb&&FU.planb.q||''
   };
-  if(FU.focus&&FU.focus.a)data.focus=FU.focus.a;
-  if(FU.planb&&FU.planb.a)data.planb=FU.planb.a;
+  // A full new answer replaces the original. A short one (like "5") is added to it instead.
+  if(data.focusOrig)data.focus=FU.focus.a;else if(data.focusQA)data.focus=data.focus+' ('+data.focusQA+')';
+  if(data.planbOrig)data.planb=FU.planb.a;else if(data.planbQA)data.planb=data.planb+' ('+data.planbQA+')';
 
   // Phone copy
   try{localStorage.setItem(PREPKEY,JSON.stringify(data));}catch(e){}
@@ -608,7 +611,7 @@ function stepOk(el){
   if(k==='tough')return !!toughest;
   if(k==='planb')return !!v('planb');
   if(k==='ready')return ready>0;
-  if(el.dataset.fu){const f=FU[el.dataset.fu];if(!f||f.loading)return false;return f.ok||el.querySelector('.mk-in').value.trim().length>=2;}
+  if(el.dataset.fu){const f=FU[el.dataset.fu];if(!f||f.loading)return false;return f.ok||el.querySelector('.mk-in').value.trim().length>=1;}
   return true;
 }
 function paintNav(){
