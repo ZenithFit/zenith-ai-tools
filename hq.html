@@ -99,7 +99,6 @@
     </ul>
   </div>
 </div>
-<p id="day-line" style="display:none;margin:12px 2px 0;font-size:15px;color:#4A4F4D"></p>
 <div class="zc-card" id="wk6" style="display:none;margin:14px 0;background:#0C0F11;border-color:#0C0F11"></div>
 <style>
 .obj-row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#15191C;border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;margin-top:8px;color:#FFFFFF;font:600 16px 'Inter Tight',system-ui,sans-serif;cursor:pointer}
@@ -155,7 +154,6 @@
   function dayBits(me){
     var start=me&&me.start_date; if(!start)return;
     var d=Math.floor((Date.now()-new Date(start+'T00:00:00').getTime())/864e5)+1;
-    if(d>=1&&d<=365){var l=$('#day-line');l.innerHTML='<b style="color:#111111">Day '+d+'</b> of your first 12 months.';l.style.display='';}
     if(d>=36&&d<=49){
       fetch(API+'/entries?tool='+encodeURIComponent('Onboarding Promise')+'&limit=1',{headers:H}).then(function(r){return r.ok?r.json():null;}).then(function(x){
         var p=x&&x.entries&&x.entries[0]&&x.entries[0].data; if(!p)return;
@@ -170,7 +168,7 @@
     }
   }
   if(window.ZENITH&&window.ZENITH.me)dayBits(window.ZENITH.me);
-  var done=false;document.addEventListener('zf-me',function(e){if(!done){done=true;$('#day-line').style.display='none';dayBits(e.detail);}});
+  var done=false;document.addEventListener('zf-me',function(e){if(!done){done=true;dayBits(e.detail);}});
 })();
 </script>
 <div class="rows" style="margin:14px 0"><a class="xmas-card" href="christmas-game-plan.html" data-until="2027-01-03T00:00:00Z" data-from="2026-11-14T09:00:00Z" style="display:none"><span class="xk"><svg width="12" height="12" viewBox="0 0 24 24" fill="#F0646E" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.6 4.9L18 21.5 12 17.6 6 21.5l1.6-7.3L2 9.3l7.4-.4z"/></svg>Christmas Game Plan</span><span class="xt">Enjoy Christmas. <em>Own January.</em></span><span class="xs">Plan your whole December in 2 minutes, or get a 60 second plan for tonight&rsquo;s do.</span><span class="xp">Plan my December<b>&rarr;</b></span></a>

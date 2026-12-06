@@ -98,6 +98,37 @@ input[type=text]::placeholder{color:#9AA19E}
 footer{padding:0 0 40px;text-align:center;font-size:12px;color:#9AA19E}
 @media (max-width:360px){.scale{grid-template-columns:repeat(5,1fr)}}
 @media (prefers-reduced-motion:reduce){.day,.scale button,.submit{transition:none}.result.on .tick{animation:none;transform:none;opacity:1}.result.on .tick path{animation:none;stroke-dashoffset:0}}
+
+/* step by step with Mark follow ups (Dec 2026) */
+#form .step{display:none}
+#form .step.on{display:block;animation:spIn .28s ease-out}
+@keyframes spIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#form .step .small{font-family:'Archivo',sans-serif;font-weight:800;font-size:26px;line-height:1.1;letter-spacing:-.01em;text-transform:uppercase;color:var(--head);margin-bottom:10px}
+#form .step .hint{font-size:15px;margin-bottom:16px}
+.sp-top{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px}
+.sp-count{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7A817E}
+.sp-prog{height:4px;background:#E1E6E3;border-radius:4px;overflow:hidden;margin-bottom:22px}
+.sp-prog i{display:block;height:100%;width:0;background:var(--green);border-radius:4px;transition:width .3s ease}
+.sp-nav{margin-top:26px}
+.sp-back{display:block;margin:14px auto 0;background:none;border:0;color:#7A817E;font-size:14px;font-weight:600;padding:6px 12px}
+.sp-back[hidden]{display:none}
+.mk{background:#0C0F11;border-radius:22px;padding:18px;color:#fff;position:relative;overflow:hidden;margin-top:4px}
+.mk::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(63,212,148,.22),rgba(63,212,148,0) 70%);pointer-events:none}
+.mk-who{display:flex;align-items:center;gap:10px;margin-bottom:12px;position:relative}
+.mk-av{width:34px;height:34px;border-radius:50%;background:#15191C;border:1px solid #2A2F33;display:grid;place-items:center;flex:none}
+.mk-av img{width:20px;height:20px}
+.mk-who b{display:block;font-size:14px;color:#fff}
+.mk-who small{display:block;font-size:12px;color:#9BA3A0}
+.mk-txt{font-size:16.5px;line-height:1.5;position:relative;color:#fff;white-space:pre-line}
+.mk-txt.wait{color:#9BA3A0}
+.mk-txt.wait::after{content:"";display:inline-block;width:1.2em;text-align:left;animation:spDots 1.2s steps(4) infinite}
+@keyframes spDots{0%{content:""}25%{content:"."}50%{content:".."}75%{content:"..."}}
+.mk-said{font-size:13px;color:#7A817E;margin:14px 2px 0}
+.mk-said b{color:var(--head);font-weight:600}
+.mk-in{margin-top:12px}
+#submit{display:none!important}
+#form.sp-notlast .sp-nav .zc,#form.sp-notlast .sp-nav .zc-msg{display:none!important}
+.r-orig{margin-top:6px;font-size:13.5px;color:var(--sec);padding-left:10px;border-left:2px solid #2A2F33}
 </style>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="zf-tool-skin.css?v=3">
@@ -126,6 +157,8 @@ footer{padding:0 0 40px;text-align:center;font-size:12px;color:#9AA19E}
     <div class="last" id="last"></div>
 
     <form id="form" onsubmit="return false">
+    <div class="sp-top"><span class="sp-count" id="sp-count"></span></div>
+    <div class="sp-prog"><i id="sp-bar"></i></div>
 
     <div class="field" id="name-field">
       <label class="small" for="name">Full name</label>
@@ -178,7 +211,11 @@ footer{padding:0 0 40px;text-align:center;font-size:12px;color:#9AA19E}
       <div class="scale-ends"><span>Not feeling it</span><span>Bring it on</span></div>
     </div>
 
-    <button type="button" class="submit" id="submit" disabled>Lock in my week</button>
+    <div class="sp-nav">
+      <button type="button" class="submit" id="submit" disabled>Lock in my week</button>
+      <button type="button" class="submit" id="next">Next</button>
+      <button type="button" class="sp-back" id="back" hidden>Back</button>
+    </div>
     <div class="todo" id="todo"></div>
     <div class="err" id="err"></div>
 
@@ -195,6 +232,7 @@ footer{padding:0 0 40px;text-align:center;font-size:12px;color:#9AA19E}
       <div class="r-block">
         <div class="r-lbl">Your focus</div>
         <div class="r-focus" id="r-focus"></div>
+        <div class="r-orig" id="r-focus-orig" hidden></div>
       </div>
 
       <div class="r-block" id="r-promise-block">
@@ -353,6 +391,7 @@ function showLoggedIn(){
   h.classList.add('on');
   document.getElementById('foot-note').textContent='Saved to your Zenith account.';
   checkReady();
+  if(typeof curEl!=='undefined'&&curEl){if(!stepList().includes(curEl))goTo(0);else paintNav();}
 }
 function showLoggedOut(){
   auth='no';authToken='';
@@ -360,6 +399,7 @@ function showLoggedOut(){
   document.getElementById('hello').classList.remove('on');
   document.getElementById('foot-note').textContent='Saved on this phone only.';
   checkReady();
+  if(typeof curEl!=='undefined'&&curEl){if(!stepList().includes(curEl))goTo(0);else paintNav();}
 }
 async function initSession(){
   if(auth==='no')return;
@@ -424,6 +464,7 @@ function showResult(data,first){
     wk.insertAdjacentHTML('beforeend','<div class="r-day"><div class="r-dot'+(t?' train':'')+(tough?' tough':'')+'">'+d.charAt(0)+'</div><div class="r-lab'+(tough?' tough':'')+'">'+(tough?'Tough':'')+'</div></div>');
   });
   document.getElementById('r-focus').textContent=data.focus;
+  const fo=document.getElementById('r-focus-orig');fo.hidden=!(data.focusOrig&&data.focusOrig!==data.focus);fo.textContent='Started as "'+(data.focusOrig||'')+'"';
   document.getElementById('r-promise').textContent=data.promise||'';
   document.getElementById('r-promise-block').style.display=data.promise?'':'none';
   document.getElementById('r-food-lbl').textContent=data.foodLabel;
@@ -433,7 +474,7 @@ function showResult(data,first){
   if(data.food.d)f.push('<div><b>Dinner</b>'+esc(data.food.d)+'</div>');
   document.getElementById('r-food').innerHTML=f.join('');
   document.getElementById('r-tough-lbl').textContent='Watch out for '+FULL[data.toughest];
-  document.getElementById('r-tough').textContent=toughLine(data.toughest,data.why);
+  document.getElementById('r-tough').textContent=data.toughPlan?(data.toughPlan.replace(/[.!\s]*$/,'')+'. And whatever happens on '+FULL[data.toughest]+', never miss twice.'):toughLine(data.toughest,data.why);
   document.getElementById('r-planb').textContent=data.planb||'';
   document.getElementById('r-planb-block').style.display=data.planb?'':'none';
   document.getElementById('r-ready').textContent=readyLine(data.ready);
@@ -466,8 +507,16 @@ function submit(){
     toughest,
     why:document.getElementById('why').value.trim(),
     planb:document.getElementById('planb').value.trim(),
-    ready
+    ready,
+    focusOrig:FU.focus&&FU.focus.a?FU.focus.orig:'',
+    focusQ:FU.focus&&FU.focus.q||'',
+    toughQ:FU.tough&&FU.tough.q||'',
+    toughPlan:FU.tough&&FU.tough.a||'',
+    planbOrig:FU.planb&&FU.planb.a?FU.planb.orig:'',
+    planbQ:FU.planb&&FU.planb.q||''
   };
+  if(FU.focus&&FU.focus.a)data.focus=FU.focus.a;
+  if(FU.planb&&FU.planb.a)data.planb=FU.planb.a;
 
   // Phone copy
   try{localStorage.setItem(PREPKEY,JSON.stringify(data));}catch(e){}
@@ -480,9 +529,9 @@ function submit(){
   const foodTxt=[data.food.b&&'Breakfast: '+data.food.b,data.food.l&&'Lunch: '+data.food.l,data.food.d&&'Dinner: '+data.food.d].filter(Boolean).join(' | ');
   logToSheets(TOOL,{
     field1_label:'Name',field1_value:fullName,
-    field2_label:'Focus',field2_value:data.focus,
-    field3_label:'Week',field3_value:'Training: '+data.training.join(', ')+' ('+data.training.length+' days) | Toughest: '+FULL[data.toughest]+(data.why?' ('+data.why+')':'')+' | Plan B: '+data.planb+' | Ready: '+data.ready+'/10'
-  },'Week of '+WEEKKEY+' | Promise: '+data.promise+' | '+data.foodLabel+': '+foodTxt);
+    field2_label:'Focus',field2_value:data.focus+(data.focusOrig?' (started as: '+data.focusOrig+')':''),
+    field3_label:'Week',field3_value:'Training: '+data.training.join(', ')+' ('+data.training.length+' days) | Toughest: '+FULL[data.toughest]+(data.why?' ('+data.why+')':'')+(data.toughPlan?' | Toughest day plan: '+data.toughPlan:'')+' | Plan B: '+data.planb+(data.planbOrig?' (started as: '+data.planbOrig+')':'')+' | Ready: '+data.ready+'/10'
+  },'Week of '+WEEKKEY+' | Promise: '+data.promise+' | '+data.foodLabel+': '+foodTxt+fuLog());
 
   showResult(data,firstName(fullName));
 }
@@ -492,6 +541,7 @@ function copyText(){
   const lines=['My week, sorted ✅','','Focus: '+p.focus];if(p.promise)lines.push('Promise for tomorrow: '+p.promise);lines.push('Training: '+p.training.map(d=>FULL[d]).join(', '));
   if(p.food.b||p.food.l||p.food.d){lines.push('',p.foodLabel+':');if(p.food.b)lines.push('Breakfast: '+p.food.b);if(p.food.l)lines.push('Lunch: '+p.food.l);if(p.food.d)lines.push('Dinner: '+p.food.d);}
   lines.push('','Toughest day: '+FULL[p.toughest]+(p.why?' ('+p.why+')':''));
+  if(p.toughPlan)lines.push('Plan for it: '+p.toughPlan);
   if(p.planb)lines.push('Plan B: '+p.planb);
   return lines.join('\n');
 }
@@ -499,13 +549,156 @@ function copyText(){
 function resetForm(){
   ['focus','promise','m-b','m-l','m-d','why','planb'].forEach(id=>document.getElementById(id).value='');
   training.clear();toughest='';ready=0;
+  FU.focus=FU.tough=FU.planb=null;document.querySelectorAll('.mk-in').forEach(i=>i.value='');
   document.querySelectorAll('.day,.scale button').forEach(b=>{b.classList.remove('on');b.setAttribute('aria-pressed','false');});
   document.getElementById('result').classList.remove('on');
   document.getElementById('form').style.display='';
   checkReady();
+  goTo(0);
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+
+// ---------- step by step, with Mark AI follow ups on focus, toughest day and Plan B (Dec 2026) ----------
+const FU={focus:null,tough:null,planb:null};
+const FU_SYS="You are Mark Davies, a UK fat loss coach, replying inside a client's Sunday Prep where they plan their week. You look at ONE of their answers and either push them to make it sharper with one short question, or tell them it's good and wave them on.\n"+
+"Reply ONLY with JSON and nothing else: {\"ok\":true,\"text\":\"...\"} when the answer is already sharp, or {\"ok\":false,\"text\":\"...\"} with one question when it isn't.\n"+
+"Rules: British English. Under 30 words. One question max, ending with a question mark. No dashes of any kind. Full contractions. Plain, warm and direct, like a WhatsApp from a coach who knows them. Don't repeat their answer back word for word. Don't lecture, don't give them a plan, no lists. Never mention weight, the scales or calorie numbers. Use their first name at most once, and not every time. When it's ok, keep it to 1 or 2 short lines, like: Boom, that's exactly the right size. On you go.\n"+
+"What sharp means:\n"+
+"FOCUS: one thing, specific and countable, so on Friday they'll know yes or no (e.g. log every meal all 7 days, protein in every meal 5 days, 3 sessions done). Vague ones like eat better, be good, try harder, drink more water get a question that makes it countable.\n"+
+"TOUGHEST DAY: they've picked the day that'll be hardest. Ask what exactly they'll do that day to stay on track (the food and when, or the session, or the steps), using the day name and what's going on if they said. Only ok if they've already said a concrete plan for that day.\n"+
+"PLAN B: the smallest version they'd still get done if the week goes sideways. Sharp means small and realistic on a terrible day (10 to 20 minutes, a couple of basics). If it's basically their full plan, too big or vague, ask for the smallest version they'd still do on their worst day.";
+const FU_META={
+  focus:{lbl:'Your focus',sub:'Quick one before you move on',said:()=>document.getElementById('focus').value.trim()},
+  tough:{lbl:'Your toughest day',sub:"Let's plan for it now",said:()=>FULL[toughest]+(document.getElementById('why').value.trim()?' ('+document.getElementById('why').value.trim()+')':'')},
+  planb:{lbl:'Your Plan B',sub:'One more thing',said:()=>document.getElementById('planb').value.trim()}
+};
+let curEl=null;
+function whoName(){return auth!=='no'?firstName(authName):firstName(document.getElementById('name').value)||'';}
+function buildSteps(){
+  const form=document.getElementById('form');
+  const fields=[...form.querySelectorAll(':scope > .field')];
+  const keys=['name','focus','promise','train','food','tough','planb','ready'];
+  fields.forEach((f,i)=>{f.classList.add('step');f.dataset.k=keys[i];});
+  ['focus','tough','planb'].forEach(k=>{
+    const host=fields[keys.indexOf(k)];
+    const d=document.createElement('div');
+    d.className='field step';d.dataset.k='fu-'+k;d.dataset.fu=k;
+    d.innerHTML='<div class="small">'+FU_META[k].lbl+'</div><div class="mk"><div class="mk-who"><span class="mk-av"><img src="zf-logo.png" alt=""></span><span><b>Mark</b><small class="mk-sub"></small></span></div><div class="mk-txt"></div></div><p class="mk-said"></p><input type="text" class="mk-in" placeholder="Type your answer" aria-label="Your answer">';
+    host.after(d);
+    d.querySelector('.mk-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();next();}});
+  });
+  form.querySelectorAll('.step input[type=text]').forEach(i=>{if(!i.classList.contains('mk-in'))i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();next();}});});
+}
+function stepList(){
+  return [...document.querySelectorAll('#form .step')].filter(s=>{
+    const k=s.dataset.k;
+    if(k==='name')return auth==='no';
+    if(s.dataset.fu){const f=FU[s.dataset.fu];return !!f;}
+    return true;
+  });
+}
+function stepOk(el){
+  const k=el.dataset.k,v=id=>document.getElementById(id).value.trim();
+  if(k==='name')return nameOk(document.getElementById('name').value);
+  if(k==='focus')return !!v('focus');
+  if(k==='promise')return !!v('promise');
+  if(k==='train')return training.size>0;
+  if(k==='food'){const m=meals();return !!(m.b||m.l||m.d);}
+  if(k==='tough')return !!toughest;
+  if(k==='planb')return !!v('planb');
+  if(k==='ready')return ready>0;
+  if(el.dataset.fu){const f=FU[el.dataset.fu];if(!f||f.loading)return false;return f.ok||el.querySelector('.mk-in').value.trim().length>=2;}
+  return true;
+}
+function paintNav(){
+  const list=stepList(),i=list.indexOf(curEl);
+  const mains=list.filter(s=>!s.dataset.fu),mi=mains.indexOf(curEl);
+  const doneMains=list.slice(0,i+1).filter(s=>!s.dataset.fu).length;
+  document.getElementById('sp-count').textContent='Question '+doneMains+' of '+mains.length;
+  document.getElementById('sp-bar').style.width=Math.round(doneMains/mains.length*100)+'%';
+  const last=i===list.length-1,nb=document.getElementById('next');
+  document.getElementById('form').classList.toggle('sp-notlast',!last);
+  nb.textContent=last?'Lock in my week':'Next';
+  nb.disabled=!stepOk(curEl);
+  document.getElementById('back').hidden=i<=0;
+  const first=i<=0;
+  document.querySelector('header').style.display=first?'':'none';
+  ['hello','last'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.display=first?'':'none';});
+}
+function goTo(i){
+  const list=stepList();
+  curEl=list[Math.max(0,Math.min(i,list.length-1))];
+  document.querySelectorAll('#form .step').forEach(s=>s.classList.toggle('on',s===curEl));
+  paintNav();
+  window.scrollTo({top:0});
+}
+function fillFu(k){
+  const el=document.querySelector('[data-fu="'+k+'"]'),f=FU[k];if(!el||!f)return;
+  el.querySelector('.mk-sub').textContent=f.ok?'':FU_META[k].sub;
+  const t=el.querySelector('.mk-txt');
+  t.classList.toggle('wait',!!f.loading);
+  t.textContent=f.loading?'Having a look at that':f.text;
+  el.querySelector('.mk-said').innerHTML=f.ok&&!f.loading?'':'You said: <b>'+esc(FU_META[k].said())+'</b>';
+  const inp=el.querySelector('.mk-in');inp.style.display=(f.ok||f.loading)?'none':'';
+  if(curEl===el)paintNav();
+}
+async function askMark(k){
+  const ctx=['Step: '+({focus:'FOCUS',tough:'TOUGHEST DAY',planb:'PLAN B'})[k],'First name: '+(whoName()||'unknown')];
+  if(k==='focus')ctx.push('Their focus for the week: '+document.getElementById('focus').value.trim());
+  if(k==='tough'){ctx.push('Their toughest day: '+FULL[toughest]);const w=document.getElementById('why').value.trim();ctx.push("What's going on that day: "+(w||'they didn\'t say'));}
+  if(k==='planb')ctx.push('Their Plan B: '+document.getElementById('planb').value.trim());
+  ctx.push('Context: training on '+(DAYS.filter(d=>training.has(d)).map(d=>FULL[d]).join(', ')||'not set yet')+'. Focus: '+(FU.focus&&FU.focus.a||document.getElementById('focus').value.trim()));
+  const ctrl=new AbortController();const tm=setTimeout(()=>ctrl.abort(),15000);
+  try{
+    const r=await fetch(API,{method:'POST',signal:ctrl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-opus-4-6',max_tokens:220,system:FU_SYS,messages:[{role:'user',content:ctx.join('\n')}]})});
+    const d=await r.json();clearTimeout(tm);
+    if(d.error||!d.content)return null;
+    const raw=(d.content[0]&&d.content[0].text||'').trim();
+    let o=null;const m=raw.match(/\{[\s\S]*\}/);
+    if(m){try{o=JSON.parse(m[0]);}catch(e){}}
+    if(!o){if(!raw)return null;o={ok:!/\?\s*$/.test(raw),text:raw};}
+    const text=String(o.text||'').replace(/\s*[–—]\s*/g,', ').trim();
+    if(!text)return null;
+    return {ok:!!o.ok,text};
+  }catch(e){clearTimeout(tm);return null;}
+}
+async function next(){
+  if(!curEl||!stepOk(curEl))return;
+  const k=curEl.dataset.k;
+  if(curEl.dataset.fu){const f=FU[curEl.dataset.fu];if(f&&!f.ok)f.a=curEl.querySelector('.mk-in').value.trim();}
+  const list=stepList(),i=list.indexOf(curEl);
+  if(i===list.length-1){checkReady();document.getElementById('submit').click();return;}
+  if(k==='focus'||k==='tough'||k==='planb'){
+    const said=FU_META[k].said();
+    if(!FU[k]||FU[k].orig!==said){
+      FU[k]={orig:said,loading:true};
+      const inp=document.querySelector('[data-fu="'+k+'"] .mk-in');if(inp)inp.value='';
+      fillFu(k);goTo(stepList().indexOf(curEl)+1);
+      const res=await askMark(k);
+      if(!FU[k]||FU[k].orig!==said)return;
+      if(!res){ // Mark AI didn't answer: skip the follow up quietly
+        const wasHere=curEl&&curEl.dataset.fu===k;
+        FU[k]=null;
+        if(wasHere){const l=stepList(),base=[...document.querySelectorAll('#form .step')].find(s=>s.dataset.k===k);goTo(l.indexOf(base)+1);}
+        return;
+      }
+      FU[k]={orig:said,ok:res.ok,text:res.text,q:res.ok?'':res.text};
+      fillFu(k);
+      if(curEl&&curEl.dataset.fu===k&&!res.ok)setTimeout(()=>{const n=curEl.querySelector('.mk-in');if(n)n.focus();},60);
+      return;
+    }
+  }
+  goTo(i+1);
+}
+function back(){const l=stepList(),i=l.indexOf(curEl);if(i>0)goTo(i-1);}
+function fuLog(){
+  const out=[];
+  if(FU.focus&&FU.focus.q)out.push('Mark asked about focus: '+FU.focus.q+' Answer: '+(FU.focus.a||''));
+  if(FU.tough&&FU.tough.q)out.push('Mark asked about '+FULL[toughest]+': '+FU.tough.q+' Answer: '+(FU.tough.a||''));
+  if(FU.planb&&FU.planb.q)out.push('Mark asked about Plan B: '+FU.planb.q+' Answer: '+(FU.planb.a||''));
+  return out.length?' | '+out.join(' | '):'';
+}
 // ---------- go ----------
 document.getElementById('wk-of').textContent='Week of '+WEEK.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
 document.getElementById('food-lbl').textContent='Plan '+FOODLABEL;
@@ -514,6 +707,13 @@ buildDays('tough',false);
 buildScale();
 ['name','focus','promise','m-b','m-l','m-d','planb'].forEach(id=>document.getElementById(id).addEventListener('input',checkReady));
 document.getElementById('submit').addEventListener('click',submit);
+buildSteps();
+document.getElementById('todo').style.display='none';
+document.getElementById('next').addEventListener('click',next);
+document.getElementById('back').addEventListener('click',back);
+document.getElementById('form').addEventListener('input',()=>{if(curEl)paintNav();});
+document.getElementById('form').addEventListener('click',()=>{setTimeout(()=>{if(curEl)paintNav();},0);});
+goTo(0);
 document.getElementById('again').addEventListener('click',resetForm);
 document.getElementById('copy').addEventListener('click',()=>{
   navigator.clipboard.writeText(copyText()).then(()=>{
