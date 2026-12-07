@@ -128,6 +128,8 @@ footer{padding:0 0 40px;text-align:center;font-size:12px;color:#9AA19E}
 .mk-in{margin-top:12px}
 #submit{display:none!important}
 #form.sp-notlast .sp-nav .zc,#form.sp-notlast .sp-nav .zc-msg{display:none!important}
+.sp-saved{margin:16px 0 0;text-align:center;color:#3FD494;font-weight:600}
+#result .sp-back{color:#9BA3A0}
 .r-orig{margin-top:6px;font-size:13.5px;color:var(--sec);padding-left:10px;border-left:2px solid #2A2F33}
 </style>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
@@ -266,6 +268,8 @@ footer{padding:0 0 40px;text-align:center;font-size:12px;color:#9AA19E}
         <button type="button" id="copy">Copy it</button>
         <button type="button" id="again">Done</button>
       </div>
+      <p class="sp-saved" id="sp-saved" hidden>All saved. I'll go through it first thing Monday.</p>
+      <button type="button" class="sp-back" id="redo">Need to change something? Start again</button>
     </div>
 
   </div>
@@ -717,7 +721,23 @@ document.getElementById('back').addEventListener('click',back);
 document.getElementById('form').addEventListener('input',()=>{if(curEl)paintNav();});
 document.getElementById('form').addEventListener('click',()=>{setTimeout(()=>{if(curEl)paintNav();},0);});
 goTo(0);
-document.getElementById('again').addEventListener('click',resetForm);
+(function(){
+  try{
+    const p=JSON.parse(localStorage.getItem(PREPKEY)||'null');
+    if(p&&p.week===WEEKKEY&&p.focus&&p.toughest){
+      let nm='';try{nm=localStorage.getItem(NAMEKEY)||'';}catch(e){}
+      showResult(p,firstName(authName||nm)||'mate');
+      window.scrollTo({top:0});
+    }
+  }catch(e){}
+})();
+// Done keeps their plan on screen (it used to clear it). Logged in: back to HQ.
+document.getElementById('again').addEventListener('click',()=>{
+  if(auth!=='no'&&authToken){location.href='hq.html';return;}
+  document.getElementById('sp-saved').hidden=false;
+  document.getElementById('again').style.display='none';
+});
+document.getElementById('redo').addEventListener('click',resetForm);
 document.getElementById('copy').addEventListener('click',()=>{
   navigator.clipboard.writeText(copyText()).then(()=>{
     const b=document.getElementById('copy');b.textContent='Copied';setTimeout(()=>{b.textContent='Copy it';},2000);
