@@ -82,5 +82,44 @@
 <nav class="bottom"><a href="hq.html"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Home</a><a href="hq-sessions.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z"/></svg>Watch</a><a href="hq-tools.html"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>Tools</a><a href="hq-guides.html" class="on"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></svg>Guides</a><a href="hq-coaching.html"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>Coaching</a></nav>
 <script>(function(){var n=Date.now();document.querySelectorAll('[data-release]').forEach(function(e){if(Date.parse(e.getAttribute('data-release'))>n)e.remove();});})();</script>
 <script src="hq-motion.js?v=1" defer></script>
+<style>
+html body .pdf .pi{width:46px;height:46px;border-radius:13px;background:linear-gradient(145deg,#E9F7F0,#D9F2E6);color:#0F7D55}
+.pdf .pi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script>
+/* Guide icons: matched by guide id, then by words in the title. New guides pick one up automatically. */
+(function(){
+var I={
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="m9 15 2 2 4-4"/>',
+pause:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',
+scale:'<path d="M12 3v18M7 21h10"/><path d="M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0z"/><path d="m19 7-3 7a3 3 0 0 0 6 0z"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+snow:'<path d="M12 2v20M4.5 6.5l15 11M19.5 6.5l-15 11"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/>',
+umbrella:'<path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v7a2 2 0 0 0 4 0"/>',
+fork:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10"/><path d="M17 21V3c-2 1-3 4-3 7h3"/>',
+smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>',
+slides:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/>',
+trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+plate:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',
+hand:'<path d="M8 13V5a1.5 1.5 0 0 1 3 0v6M11 5V3.5a1.5 1.5 0 0 1 3 0V11M14 5a1.5 1.5 0 0 1 3 0v7M17 8a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L4 15.5a1.6 1.6 0 0 1 2.4-2L8 15"/>',
+flame:'<path d="M12 22a6 6 0 0 0 6-6c0-4-3-6-4-10-2 2-3 4-3 6-1-1-2-2-2-3-2 2-3 4-3 7a6 6 0 0 0 6 6z"/>',
+basket:'<path d="M3 9h18l-2 11H5z"/><path d="m8 9 4-6 4 6"/><path d="M9 13v4M15 13v4"/>',
+apple:'<path d="M12 7c-2-1.5-7-1.5-7 5 0 4 3 9 5 9 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-5 5-9 0-6.5-5-6.5-7-5z"/><path d="M12 7c0-2 1-4 3-4"/>',
+book:'<path d="M2 5c3-1 7-1 10 1 3-2 7-2 10-1v14c-3-1-7-1-10 1-3-2-7-2-10-1z"/><path d="M12 6v14"/>',
+moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+sun:'<path d="M12 4v2M4.9 9.9l1.4 1.4M19.1 9.9l-1.4 1.4M2 17h20M7 17a5 5 0 0 1 10 0"/><path d="M5 21h14"/>',
+flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'};
+var BY={moment:'pause',first7:'cal',portion:'scale',mefirst:'user',december:'snow','worst-week':'umbrella','meal-out':'fork',happiness:'smile','trend-tracker':'trend',feelings:'heart',simple:'plate',smartplate:'hand',snacks:'apple',nms:'book',sleep:'moon',morning:'sun',weekend:'flag'};
+var KW=[[/slides/i,'slides'],[/calorie/i,'flame'],[/protein|shop|grocery/i,'basket'],[/snack/i,'apple'],[/sleep/i,'moon'],[/morning/i,'sun'],[/christmas|december/i,'snow'],[/meal out|eating out|restaurant/i,'fork'],[/feeling|emotion/i,'heart'],[/trend|track|progress/i,'trend'],[/week|plan/i,'cal']];
+document.querySelectorAll('.pdf').forEach(function(c){
+  var pi=c.querySelector('.pi');if(!pi)return;
+  var id=(c.id||'').replace(/^pdf-/,''),t=(c.querySelector('.pt')||{}).textContent||'',k=BY[id];
+  if(!k)for(var i=0;i<KW.length;i++){if(KW[i][0].test(t)){k=KW[i][1];break;}}
+  pi.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k||'doc']+'</svg>';
+});
+})();
+</script>
 </body>
 </html>

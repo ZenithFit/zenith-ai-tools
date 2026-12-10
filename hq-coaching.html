@@ -25,7 +25,18 @@
 <div class="kicker">Your coaching</div>
 <h1 class="page">How this <em>works.</em></h1>
 <p class="page-sub">How we work together, and where to go when you&rsquo;re not sure.</p>
-<section class="fx rise" aria-label="Message Mark">
+<style>
+.fx-shine{position:relative;isolation:isolate;box-shadow:0 20px 46px rgba(12,15,17,.26),0 0 0 1px rgba(63,212,148,.25),0 0 34px rgba(63,212,148,.18)!important}
+.fx-shine::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 80% at 100% 100%,rgba(63,212,148,.18),rgba(63,212,148,0) 60%)}
+.fx-shine::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:38%;z-index:3;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.04) 30%,rgba(255,255,255,.16) 50%,rgba(255,255,255,.04) 70%,rgba(255,255,255,0) 100%);transform:translateX(-160%) skewX(-18deg);animation:fxGlint 4.5s cubic-bezier(.4,0,.2,1) 1s infinite}
+.fx-shine>*{position:relative;z-index:1}
+.fx-shine .av{box-shadow:0 0 0 0 rgba(63,212,148,.55);animation:fxPulse 2.6s ease-out infinite}
+.fx-shine .fx-me-foot .fx-pill:first-child{box-shadow:0 0 22px rgba(63,212,148,.45)}
+@keyframes fxGlint{0%{transform:translateX(-160%) skewX(-18deg)}45%,100%{transform:translateX(330%) skewX(-18deg)}}
+@keyframes fxPulse{0%{box-shadow:0 0 0 0 rgba(63,212,148,.55)}70%{box-shadow:0 0 0 12px rgba(63,212,148,0)}100%{box-shadow:0 0 0 0 rgba(63,212,148,0)}}
+@media (prefers-reduced-motion:reduce){.fx-shine::after,.fx-shine .av{animation:none}}
+</style>
+<section class="fx rise fx-shine" aria-label="Message Mark">
   <div class="fx-me"><span class="av" role="img" aria-label="Mark"></span><div><h2>Stuck? Message me.</h2><p>Bad day, tricky week, or you just don&rsquo;t know what to do next. Don&rsquo;t sit on it. Fire it over and I&rsquo;ll get back to you. Need an answer right now? Mark AI&rsquo;s there any time, day or night.</p></div></div>
   <div class="fx-me-foot"><a class="fx-pill" href="https://wa.me/message/DHJN6EF5HJXPA1" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg>Message Mark</a><a class="fx-pill ghost-ai" href="index.html?tool=bot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/></svg>Ask Mark AI</a></div>
 </section>
