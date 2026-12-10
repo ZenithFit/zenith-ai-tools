@@ -47,6 +47,11 @@ html body #mc-list .ws-link,html body .bt-card .ws-link,html body .bt-card .bt-p
 #mc-list.searching~.mc-more,#mc-list.all~.mc-more{display:none}
 .mc-more{display:block;margin:4px auto 6px;background:none;border:0;font:inherit;font-size:14.5px;font-weight:600;color:#0F7D55;cursor:pointer;padding:8px 14px}
 .pod-latest{display:none!important}
+#fx-week .fx-lrow{display:flex;gap:8px;margin-top:10px}
+#fx-week .fx-lrow[hidden]{display:none}
+#fx-week .fx-lrow a{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 8px;border-radius:14px;background:#15191C;border:1px solid #2A3236;color:#FFFFFF;font-weight:600;font-size:14px;text-decoration:none}
+#fx-week .fx-lrow a:hover{border-color:#3FD494}
+#fx-listen.on{background:rgba(63,212,148,.14)}
 #mc-list:not(.searching) .mc-card.mc-hero{display:none!important}
 .bt-card .bt-pills{display:none}
 #fx-week .fx-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -273,20 +278,21 @@ function mcVimeo(el,id){mcCardOn(el);el.innerHTML='<iframe src="https://player.v
     b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Worksheet';
     body.appendChild(b);
   }
-  var lis=document.querySelector('.pod-latest a[href*="spotify"]')||document.querySelector('.pod-latest a.row');
-  if(first&&body&&lis){
-    var l=document.createElement('a');l.className='fx-pill ghost-ai';l.href=lis.href;l.target='_blank';l.rel='noopener';
-    l.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Listen';
-    body.appendChild(l);
+  var sp=document.querySelector('.pod-latest a[href*="spotify"]'),ap=document.querySelector('.pod-latest a[href*="apple"]');
+  var lrow=null;
+  if(first&&body&&(sp||ap)){
+    var ic='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+    lrow=document.createElement('div');lrow.className='fx-lrow';
+    lrow.innerHTML=(sp?'<a href="'+sp.href+'" target="_blank" rel="noopener">'+ic+'Spotify</a>':'')+(ap?'<a href="'+ap.href+'" target="_blank" rel="noopener">'+ic+'Apple Podcasts</a>':'');
   }
   if(first&&body&&first.getAttribute('data-slides')){
     var d=document.createElement('a');d.className='fx-pill ghost-ai zf-slides';d.href=first.getAttribute('data-slides');d.target='_blank';d.rel='noopener';
     d.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4"/><path d="M8 20h8"/></svg>Slides';
     body.appendChild(d);
-  }  if(body){var row=document.createElement('div');row.className='fx-btns';[].forEach.call(body.querySelectorAll('.fx-pill'),function(x){row.appendChild(x);});body.appendChild(row);}
+  }  if(body){var row=document.createElement('div');row.className='fx-btns';[].forEach.call(body.querySelectorAll('.fx-pill'),function(x){row.appendChild(x);});body.appendChild(row);if(lrow)body.appendChild(lrow);}
 
 })();
 </script>
-<script src="hq-motion.js?v=1" defer></script>
+<script src="hq-motion.js?v=2" defer></script>
 </body>
 </html>

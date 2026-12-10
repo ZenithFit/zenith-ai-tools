@@ -32,6 +32,8 @@
     function check(){
       fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():null;}).then(function(v){
         if(!v)return; v=v.trim();
+        // Point every HQ link at this version, so moving between pages never shows an old cached copy
+        [].forEach.call(document.querySelectorAll('a[href]'),function(l){var h=l.getAttribute('href');if(!h||!/^[\w-]+\.html(\?[^#]*)?(#.*)?$/.test(h)||l.target==='_blank')return;try{var u=new URL(h,location.href);u.searchParams.set('v',v);l.setAttribute('href',u.pathname.split('/').pop()+u.search+u.hash);}catch(e){}});
         var have=localStorage.getItem(KEY);
         if(!have){localStorage.setItem(KEY,v);return;}
         if(have!==v){
