@@ -19,7 +19,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Zenith HQ">
-<link rel="stylesheet" href="zf-refresh.css?v=2"><link rel="stylesheet" href="zf-refresh-hq.css?v=2">
+<link rel="stylesheet" href="zf-refresh.css?v=2"><link rel="stylesheet" href="zf-refresh-hq.css?v=3">
 </head>
 <body>
 <header class="tb"><div class="tb-in"><a class="tb-logo" href="hq.html"><img src="zf-logo.png" alt="" width="28" height="28" onerror="this.style.display='none'"><img class="wm" src="zf-wordmark.png" alt="Zenith Fit"></a><button class="tb-out" onclick="zenithLogout()">Log out</button></div></header>
@@ -279,7 +279,7 @@ html body #mc-home .ws-link{margin:12px 6px 0 0!important;padding:9px 14px;font-
   function hero(me){
     me=me||{};
     var msg=(me.message&&me.message.trim())?me.message.trim():fallback;
-    var lines=msg.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
+    var lines=msg.split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);if(lines.length===1){var mm=lines[0].match(/^(.+?[.!?])\s*(?=[A-Z0-9"'])(.+)$/);if(mm)lines=[mm[1],mm[2]];}
     document.getElementById('fx-quote').innerHTML=lines.map(function(x,n){return '<span class="'+(n?'fx-line':'fx-hook')+'">'+esc(x)+'</span>';}).join('');
     var box=document.getElementById('fx-prog'),p=me.hq_programme||'';
     if(!p){box.style.display='none';return;}
@@ -498,7 +498,6 @@ html body #mc-home .ws-link{margin:12px 6px 0 0!important;padding:9px 14px;font-
 })();
 </script>
 <script src="hq-motion.js?v=2" defer></script>
-<script>(function(){function go(){var q=document.getElementById('fx-quote');if(!q||!q.textContent.trim()||q.dataset.zr)return;var w=q.textContent.trim().split(/\s+/),h=Math.ceil(w.length/2);q.dataset.zr=1;q.innerHTML='<span class="zr-dim">'+w.slice(0,h).join(' ')+'</span> '+w.slice(h).join(' ');}setTimeout(go,300);setTimeout(go,1200);setTimeout(go,3000);})();</script>
 <script src="zf-refresh.js?v=1" defer></script>
 <script>/* sharp masterclass thumbnail: HD first, step down if YouTube has no HD version */
 (function(){function go(){[].forEach.call(document.querySelectorAll('.ses-th'),function(el){var m=(el.style.backgroundImage||'').match(/vi\/([^\/]+)\/maxresdefault/);if(!m)return;var t=['maxresdefault','sddefault','hqdefault'],i=0;(function nx(){var u='https://img.youtube.com/vi/'+m[1]+'/'+t[i]+'.jpg',im=new Image();im.onload=function(){if(im.naturalWidth<=120&&i<2){i++;nx();}else el.style.backgroundImage='url('+u+')';};im.onerror=function(){if(i<2){i++;nx();}};im.src=u;})();});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
