@@ -1,0 +1,44 @@
+/* Zenith HQ refresh (Dec 2026): type. Inter Tight throughout (matches the Instagram carousels), quiet capital labels.
+   Loaded on every HQ page and tool. Layout touches live in zf-refresh-hq.css (HQ pages only). */
+
+:root{
+  --slab:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --zr-label:#8C9290;
+  --zr-glass:rgba(255,255,255,.62);
+  --zr-glass-line:rgba(17,17,17,.08);
+}
+
+/* ---------- Type ---------- */
+html body{font-family:var(--sans);font-weight:400;font-size:16px;letter-spacing:-.005em}
+b,strong{font-weight:600}
+
+/* Headlines: Inter Tight ExtraBold, sentence case, tight tracking like the carousels */
+.tb-logo,h1.page,.hi,.card h3,.vid-title,.goal-txt,.ses-t,.std-num,.std-name,.std-close,.q-txt,.fx-prog b,.fx-body h2,.fx-me h2,
+.pc-h,.xt,.a2hs-top h3,.ms-h2,.ms-phones figcaption,.ms-link b,.wel-ov-h,.tour-t,.std-cta-t,.acct-h,
+h1,h2,h3,[style*="var(--slab)"],[style*="Archivo"]{
+  font-family:var(--slab)!important;font-weight:800!important;text-transform:none!important;letter-spacing:-.045em!important;line-height:1!important
+}
+.tb-logo{line-height:1!important;letter-spacing:.02em!important}
+h1.page,.hi{font-size:clamp(34px,9vw,46px)!important;margin-bottom:6px!important}
+.goal-txt{font-size:23px!important}
+.fx-body h2,.pc-h,.ms-h2{font-size:24px!important}
+.fx-me h2{font-size:22px!important}
+.card h3,.vid-title,.ses-t,.std-name,.a2hs-top h3{font-size:18px!important;letter-spacing:-.03em!important}
+.q-txt{font-size:21px!important}
+
+/* The carousel trick: start grey, finish in ink (or white on dark) */
+.zr-dim{color:#A3A9A6}
+/* body copy in buttons and lists stays readable */
+.pill,.fx-pill,.ws-link,.bottom a,input,textarea,select,button{letter-spacing:-.005em}
+.fx .zr-dim,[class*="dark"] .zr-dim{color:#7E8683}
+
+/* Small labels: Inter Tight 600, capitals, wide spacing, quiet grey */
+.ck,.page-eyebrow,.eyebrow,.lbl,.section-lbl,.zr-label{
+  font-family:var(--sans)!important;font-weight:600!important;font-size:12px!important;letter-spacing:.18em!important;
+  text-transform:uppercase!important;color:var(--zr-label)!important
+}
+.ck::before,.section-lbl::before{display:none!important}
+.ck span,.ck a{letter-spacing:.02em!important;text-transform:none!important;font-size:13px!important;color:var(--zr-label)!important}
+.ck{margin-bottom:12px!important}
+

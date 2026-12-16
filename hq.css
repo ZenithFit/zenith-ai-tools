@@ -4,7 +4,7 @@
   --ink:#111111;--body:#4A4F4D;--mut:#7A7F7D;
   --green:#00A86B;--green-h:#008755;--green-lt:#3FD494;
   --glow:linear-gradient(135deg,#DDF5EA 0%,#FFFFFF 62%);--glow-line:#BFE6D2;
-  --slab:'Archivo','Arial Black',system-ui,sans-serif;
+  --slab:'Inter Tight','Arial Black',system-ui,sans-serif;
   --sans:'Inter Tight','DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
   color-scheme:light;
   box-sizing:border-box;

@@ -1,0 +1,114 @@
+/* Zenith HQ refresh (Dec 2026): layout. Grouped cards, glass pills, floating glass tab bar,
+   grain on the Home hero, cooler palette, tap to spin. HQ pages only. */
+
+/* ---------- Space ---------- */
+.main,main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))!important}
+.zc-card,.card{padding:20px!important;margin-bottom:16px!important;box-shadow:0 1px 2px rgba(17,17,17,.03),0 10px 28px rgba(17,17,17,.04)!important;border-color:#E8ECEA!important}
+.page-sub{margin-bottom:26px!important}
+
+/* ---------- Grouped cards with thin dividers ---------- */
+.rows,.zt-rows{background:#FFFFFF!important;border:1px solid #E8ECEA!important;padding:4px 18px!important;box-shadow:0 10px 28px rgba(17,17,17,.04)!important}
+.rows .row,.zt-rows .zt-row{background:none!important;border:0!important;border-top:1px solid #EEF1EF!important;border-radius:0!important;box-shadow:none!important;padding:16px 2px!important}
+.rows .row:first-child,.zt-rows .zt-row:first-child{border-top:0!important}
+
+/* ---------- Glass pills for secondary actions ---------- */
+.pill.ghost,.ws-link,.tb-out,.tb-back,.back-pill,.filters button,.zr-glass{
+  background:var(--zr-glass)!important;color:#111111!important;border:1px solid var(--zr-glass-line)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 4px 14px rgba(17,17,17,.06)!important;font-weight:600!important
+}
+/* Glass on dark */
+.tb-out,.tb-back,.fx-pill.ghost-ai,.fx .pill.ghost,.fx .ws-link{
+  background:rgba(255,255,255,.09)!important;color:#FFFFFF!important;border:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 6px 18px rgba(0,0,0,.25)!important
+}
+.tb-out{padding:7px 15px!important;font-size:13px!important}
+.filters button.on{background:#111111!important;color:#FFFFFF!important;border-color:#111111!important}
+
+/* Main actions stay green */
+.pill:not(.ghost):not(.rated),.fx-pill:not(.ghost-ai){font-family:var(--sans)!important;font-weight:600!important;letter-spacing:.01em}
+
+/* ---------- Floating glass tab bar ---------- */
+.bottom{
+  left:14px!important;right:14px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+  border-radius:30px!important;corner-shape:squircle;padding:6px!important;
+  background:rgba(255,255,255,.82)!important;-webkit-backdrop-filter:blur(20px) saturate(180%)!important;backdrop-filter:blur(20px) saturate(180%)!important;
+  border:1px solid rgba(17,17,17,.07)!important;box-shadow:0 14px 36px rgba(17,17,17,.14),inset 0 1px 0 rgba(255,255,255,.9)!important
+}
+.bottom a{padding:8px 0 7px!important;border-radius:24px;font-family:var(--sans);font-weight:600!important;font-size:11.5px!important;letter-spacing:.02em;color:#8A8F8D!important}
+.bottom a.on{background:rgba(17,17,17,.06);color:#111111!important}
+.bottom a.on:before{display:none!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bottom{background:#FFFFFF!important}}
+
+/* ---------- Grain on the Home hero only ---------- */
+.zr-grain{background:#0B0D0E!important;isolation:isolate}
+.zr-grain::before{content:"";position:absolute;inset:-20%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(60% 30% at 18% 62%,rgba(255,255,255,.13),rgba(255,255,255,0) 70%),
+    radial-gradient(70% 30% at 82% 64%,rgba(255,255,255,.08),rgba(255,255,255,0) 70%),
+    radial-gradient(50% 26% at 40% 92%,rgba(63,212,148,.10),rgba(63,212,148,0) 70%);
+  filter:blur(6px);transform:rotate(-8deg)}
+.zr-grain::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.42;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.zr-grain>*{position:relative;z-index:1}
+
+/* ---------- Home hero ---------- */
+#fx-home.zr-grain .fx-photo{-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent 100%);mask-image:linear-gradient(180deg,#000 50%,transparent 100%);background-color:transparent!important}
+#fx-home.zr-grain .fx-photo::after{background:linear-gradient(180deg,rgba(11,13,14,0) 40%,rgba(11,13,14,.35) 100%)!important}
+#fx-home{border-radius:28px!important;box-shadow:0 24px 50px rgba(11,13,14,.28)!important}
+#fx-home .fx-from{font-family:var(--sans)!important;font-weight:600!important;font-size:12px!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:#8C9290!important}
+#fx-home .fx-quote{font-family:var(--slab)!important;font-weight:800!important;font-size:27px!important;line-height:1.02!important;color:#FFFFFF!important;letter-spacing:-.045em}
+#fx-home .fx-sign{font-weight:500;color:#BFC6C3}
+#fx-home .fx-td{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.kicker{font-family:var(--sans)!important;font-weight:600!important;font-size:12px!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:var(--zr-label)!important;margin-bottom:6px}
+
+.pill,.fx-pill{white-space:nowrap}
+.xt{font-size:26px!important}
+
+/* ---------- Cooler palette: less green ----------
+   Light base goes a touch cooler. Main buttons go ink on light, white on dark.
+   Green is kept to the small arrow, the active tab icon and ticks. */
+:root{--zr-bg:#F2F4F5;--zr-ink:#0E1113}
+html body{background:var(--zr-bg)!important;color:#4B5156}
+html body .zc-card,html body .card,html body .rows,html body .zt-rows{border-color:#E6E9EB!important}
+
+/* main pills on light: ink */
+html body .pill:not(.ghost):not(.rated),html body .zt-pill,html body .tx-btn,html body .tour-go,html body .std-cta-go,html body .acct-save,html body .pdf .save{
+  background:var(--zr-ink)!important;color:#FFFFFF!important;border:1px solid var(--zr-ink)!important;box-shadow:0 8px 20px rgba(14,17,19,.16)!important}
+html body .zt-pill svg{stroke:#3FD494!important}
+/* main pills on dark: white with an ink circle and a green arrow */
+html body .fx-pill:not(.ghost-ai),html body .xp,html body .ref-btn{
+  background:#FFFFFF!important;color:var(--zr-ink)!important;border:0!important;box-shadow:0 10px 24px rgba(0,0,0,.28)!important;border-radius:999px!important}
+html body .ref-btn i,html body .xp i{background:var(--zr-ink)!important}
+html body .ref-btn i::after{border-color:#3FD494!important}
+html body .fx-pill:not(.ghost-ai) svg{color:var(--zr-ink)}
+
+/* glows off */
+html body .ref-card{box-shadow:0 18px 40px rgba(14,17,19,.22)!important;background:#0E1113!important}
+html body .ref-card::before,html body .ref-card::after{opacity:.25}
+html body .ref-k{color:#8C9290!important;font-family:var(--sans)!important;font-weight:600!important;font-size:12px!important;letter-spacing:.18em!important}
+html body .ref-h{font-family:var(--slab)!important;font-weight:800!important;text-transform:none!important;font-size:27px!important;line-height:1.02!important;letter-spacing:-.045em!important}
+html body .ref-btn{font-family:var(--sans)!important;font-weight:600!important}
+
+/* soft green tints become cool grey */
+html body .ic,html body .ms-link-ic,html body .pdf .pi{background:#EEF1F3!important;color:#0E1113!important}
+html body .pill.rated{background:#EEF1F3!important;color:#0E1113!important}
+html body .pill.rated svg{stroke:#2CC486}
+
+/* rate your day bars: ink when filled, outline when empty */
+html body .wk-bar:not(.empty){background:#0E1113!important}
+
+/* ---------- Tap to spin (Marchon badges) ---------- */
+.ic,.bottom a svg,.pdf .pi,.ms-link-ic,.zt-ic,.fx-me .av{transform-style:preserve-3d}
+.zr-spin{animation:zrSpin .75s cubic-bezier(.3,1.4,.5,1)}
+@keyframes zrSpin{0%{transform:perspective(400px) rotateY(0)}100%{transform:perspective(400px) rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.zr-spin{animation:none}}
+
+/* play buttons: white glass, not green */
+html body .fx-play,html body .ses-th:after,html body #mc-list [style*="background:#3FD494"],html body .bt-play>div,html body .tour-play{background:rgba(255,255,255,.92)!important;box-shadow:0 10px 28px rgba(0,0,0,.35)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html body .fx-from{font-family:var(--sans)!important;font-weight:600!important;font-size:12px!important;letter-spacing:.18em!important;text-transform:uppercase!important;color:#8C9290!important}
+
+
+/* Android: solid bar, no blur (keeps HQ fast on Android phones) */
+.zr-android .bottom{background:#FFFFFF!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.zr-android .pill.ghost,.zr-android .ws-link,.zr-android .tb-out,.zr-android .filters button{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

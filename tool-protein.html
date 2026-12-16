@@ -7,7 +7,7 @@
 <title>Protein Finder | Zenith Fit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter+Tight:wght@400;500;600;700&display=swap"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
   :root{
     --green:#00A86B;
@@ -59,7 +59,7 @@
   }
 
   .head h1{
-    font-family:'Archivo',sans-serif;
+    font-family:'Inter Tight',sans-serif;
     font-weight:600;
     text-transform:uppercase;
     color:var(--white);
@@ -82,7 +82,7 @@
 
   label.q{
     display:block;
-    font-family:'Archivo',sans-serif;
+    font-family:'Inter Tight',sans-serif;
     font-weight:600;
     text-transform:uppercase;
     color:var(--heading);
@@ -146,7 +146,7 @@
   .go{
     display:block;
     width:100%;
-    font-family:'Archivo',sans-serif;
+    font-family:'Inter Tight',sans-serif;
     font-weight:600;
     text-transform:uppercase;
     letter-spacing:.06em;
@@ -171,7 +171,7 @@
   .results:empty{margin-top:0;}
 
   .rlabel{
-    font-family:'Archivo',sans-serif;
+    font-family:'Inter Tight',sans-serif;
     font-weight:600;
     text-transform:uppercase;
     color:var(--heading);
@@ -199,7 +199,7 @@
   }
 
   .opt h3{
-    font-family:'Archivo',sans-serif;
+    font-family:'Inter Tight',sans-serif;
     font-weight:600;
     text-transform:uppercase;
     color:var(--heading);
@@ -253,7 +253,7 @@
 
   .cta a{
     display:inline-block;
-    font-family:'Archivo',sans-serif;
+    font-family:'Inter Tight',sans-serif;
     font-weight:600;
     text-transform:uppercase;
     letter-spacing:.06em;
@@ -289,6 +289,7 @@
   }
 </style>
 <link rel="stylesheet" href="zf-ks-skin.css?v=1">
+<link rel="stylesheet" href="zf-refresh.css?v=2">
 </head>
 <body>
 
@@ -531,6 +532,7 @@ setInterval(sendHeight, 800);
 
 <script src="zf-consent.js?v=1"></script>
 <script>if(window.ZFC)ZFC.tick(document.getElementById('go'),{light:true});</script>
-<script src="zf-save.js?v=1" data-targets='#results' defer></script>
+<script src="zf-save.js?v=2" data-targets='#results' defer></script>
+<script src="zf-refresh.js?v=1" defer></script>
 </body>
 </html>

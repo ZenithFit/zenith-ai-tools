@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Weekend Game Plan | Zenith Fit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--green:#00A86B;--green-h:#008755;--green-d:#3FD494;--bg:#F4F4F2;--alt:#FFFFFF;--dark:#111111;--head:#111111;--body:#4A4F4D;--sec:#BFC6C3;--line:#E4E6E4;--shadow:0 14px 40px rgba(17,17,17,.07)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -18,7 +18,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px soli
 
 header{background:var(--bg);color:var(--head);padding:36px 0 26px}
 .brand{font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:2px;color:var(--green);margin-bottom:12px}
-header h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:38px;line-height:1.05;letter-spacing:-0.02em;color:var(--head)}
+header h1{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:38px;line-height:1.05;letter-spacing:-0.02em;color:var(--head)}
 header p{color:var(--body);margin-top:12px;font-size:15px;max-width:380px}
 
 .hello{display:none;margin-bottom:26px;background:var(--alt);border-radius:18px;padding:14px 18px;font-size:15px;color:var(--body);box-shadow:var(--shadow)}
@@ -73,12 +73,13 @@ textarea::placeholder{color:#9AA19E}
 footer{padding:0 0 40px;text-align:center;font-size:12px;color:#9AA19E}
 @media (prefers-reduced-motion:reduce){.chip,.pills button,.submit{transition:none}.dot{animation:none}}
 </style>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="zf-tool-skin.css?v=3">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="zf-tool-skin.css?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Zenith HQ">
+<link rel="stylesheet" href="zf-refresh.css?v=2">
 </head>
 <body>
 <div class="zs-bar"><div class="zs-bar-in"><img src="zf-logo.png" alt="Zenith Fit"><a class="zs-back" href="hq.html" onclick="if(history.length>1){history.back();return false;}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 4 8l6 6"/></svg>Back</a></div></div>
@@ -396,7 +397,8 @@ initSession();
 </script>
 <script src="zf-consent.js?v=1"></script>
 <script>if(window.ZFC)ZFC.tick(document.getElementById('submit'),{light:true});</script>
-<script src="zf-save.js?v=1" data-targets='#result' defer></script>
+<script src="zf-save.js?v=2" data-targets='#result' defer></script>
 <script src="hq-motion.js?v=1" defer></script>
+<script src="zf-refresh.js?v=1" defer></script>
 </body>
 </html>

@@ -6,20 +6,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rate Your Day | Zenith Fit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--green:#00A86B;--green-h:#008755;--green-d:#3FD494;--bg:#F4F4F2;--alt:#FFFFFF;--dark:#111111;--head:#111111;--body:#4A4F4D;--sec:#BFC6C3;--line:#E4E6E4;--shadow:0 14px 40px rgba(17,17,17,.07)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased}
-.oswald{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-0.01em}
+.oswald{font-family:'Inter Tight',sans-serif;font-weight:800;letter-spacing:-0.01em}
 .wrap{max-width:520px;margin:0 auto;padding:0 20px}
 button{font-family:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 
 header{background:var(--bg);color:var(--head);padding:36px 0 26px}
 .brand{font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:2px;color:var(--green);margin-bottom:12px}
-header h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:38px;line-height:1.05;letter-spacing:-0.02em;color:var(--head)}
+header h1{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:38px;line-height:1.05;letter-spacing:-0.02em;color:var(--head)}
 header p{color:var(--body);margin-top:12px;font-size:15px;max-width:380px}
 
 .strip{background:var(--alt);padding:22px 0 18px}
@@ -30,7 +30,7 @@ header p{color:var(--body);margin-top:12px;font-size:15px;max-width:380px}
 .bar-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
 .bar{width:100%;background:#DDE0DE;border-radius:6px 6px 0 0;min-height:6px;transition:height .4s ease}
 .bar.today{background:var(--green)}
-.bar-num{font-family:'Archivo',sans-serif;font-weight:700;font-size:13px;color:var(--head);text-align:center;margin-bottom:4px}
+.bar-num{font-family:'Inter Tight',sans-serif;font-weight:700;font-size:13px;color:var(--head);text-align:center;margin-bottom:4px}
 .bar-lbl{font-size:11px;color:var(--body);text-align:center;margin-top:6px;white-space:nowrap}
 .bar-low{font-size:10px;color:#8A918E;text-align:center;margin-top:2px;white-space:nowrap}
 .pattern{font-size:13px;color:var(--body);margin-top:12px}
@@ -56,7 +56,7 @@ input[type=text]::placeholder{color:#9AA19E}
 
 .q{padding:18px 0;border-top:1px solid var(--line)}
 .q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-.q-label{font-family:'Archivo',sans-serif;font-weight:800;font-size:20px;letter-spacing:-0.01em;color:var(--head)}
+.q-label{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:20px;letter-spacing:-0.01em;color:var(--head)}
 .q-hint{font-size:13px;color:var(--body);margin-bottom:12px}
 .row{display:flex;gap:5px}
 .row button{flex:1;height:38px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--head);font-size:14px;font-weight:500;padding:0;transition:background .12s,color .12s,border-color .12s}
@@ -78,7 +78,7 @@ textarea::placeholder{color:#9AA19E}
 .result{display:none;margin-top:32px;background:var(--dark);color:#fff;border-radius:24px;padding:28px 24px}
 .result.on{display:block}
 .score{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
-.score-num{font-family:'Archivo',sans-serif;font-weight:800;font-size:64px;line-height:1;color:#fff}
+.score-num{font-family:'Inter Tight',sans-serif;font-weight:800;font-size:64px;line-height:1;color:#fff}
 .score-of{font-weight:700;text-transform:uppercase;font-size:14px;letter-spacing:.12em;color:var(--sec)}
 .score-sub{font-size:13px;color:var(--sec);margin-bottom:20px}
 .reply{font-size:16px;line-height:1.55;color:#fff;white-space:pre-wrap}
@@ -93,12 +93,13 @@ footer{padding:0 0 40px;text-align:center;font-size:12px;color:#9AA19E}
 footer button{background:none;border:0;color:#9AA19E;font-size:12px;text-decoration:underline;padding:0}
 @media (prefers-reduced-motion:reduce){.bar,.row button,.submit{transition:none}.dot{animation:none}}
 </style>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="zf-tool-skin.css?v=3">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="zf-tool-skin.css?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Zenith HQ">
+<link rel="stylesheet" href="zf-refresh.css?v=2">
 </head>
 <body>
 <div class="zs-bar"><div class="zs-bar-in"><img src="zf-logo.png" alt="Zenith Fit"><a class="zs-back" href="hq.html" onclick="if(history.length>1){history.back();return false;}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 4 8l6 6"/></svg>Back</a></div></div>
@@ -512,5 +513,6 @@ initPromise();
 <script src="zf-consent.js?v=1"></script>
 <script>if(window.ZFC)ZFC.tick(document.getElementById('submit'),{light:true});</script>
 <script src="hq-motion.js?v=1" defer></script>
+<script src="zf-refresh.js?v=1" defer></script>
 </body>
 </html>

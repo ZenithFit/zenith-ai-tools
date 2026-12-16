@@ -8,8 +8,8 @@
 <title>Your Onboarding | Zenith Fit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter+Tight:wght@400;500;600;700&family=Caveat:wght@600&display=swap"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter+Tight:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter+Tight:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="hq-light.css?v=60">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="hq-light.css?v=61">
 <style>
 /* Onboarding only. Everything else comes from hq.css so it always matches HQ */
 body{padding-bottom:0}
@@ -60,11 +60,11 @@ body{padding-bottom:0}
 .ob-how{list-style:none;counter-reset:h;margin-top:4px}
 .ob-how li{counter-increment:h;display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #333C41;font-size:14.5px;color:#fff}
 .ob-how li:first-child{border-top:0}
-.ob-how li::before{content:counter(h);flex:none;width:28px;height:28px;border-radius:50%;background:rgba(63,212,148,.14);color:#3FD494;font-family:'Archivo',sans-serif;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.ob-how li::before{content:counter(h);flex:none;width:28px;height:28px;border-radius:50%;background:rgba(63,212,148,.14);color:#3FD494;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
 
 /* do one now, like the promise card */
 .ob-now{border-top:3px solid var(--green)}
-.ob-boom{display:none;margin-top:14px;font-family:'Archivo',sans-serif;font-weight:600;font-size:22px;text-transform:uppercase;letter-spacing:.5px;color:#3FD494}
+.ob-boom{display:none;margin-top:14px;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:22px;text-transform:uppercase;letter-spacing:.5px;color:#3FD494}
 .ob-boom.show{display:block;animation:obIn .35s ease}
 .ob-mini{display:inline-flex;align-items:center;background:#00A86B;color:#fff;font-weight:700;font-size:14px;padding:11px 20px;border:0;border-radius:999px;margin-top:6px;box-shadow:0 4px 14px rgba(0,168,107,.25)}
 .ob-mini[disabled]{opacity:.35;box-shadow:none}
@@ -87,11 +87,11 @@ body{padding-bottom:0}
 
 /* promise */
 .ob-promise{position:relative;border-top:3px solid var(--green);padding:24px 22px 22px}
-.ob-promise .h{font-family:'Archivo',sans-serif;font-weight:600;font-size:28px;line-height:1.08;letter-spacing:.5px;text-transform:uppercase;color:#fff;margin-top:4px;padding-right:70px}
+.ob-promise .h{font-family:'Inter Tight',sans-serif;font-weight:600;font-size:28px;line-height:1.08;letter-spacing:.5px;text-transform:uppercase;color:#fff;margin-top:4px;padding-right:70px}
 .ob-promise .h span{color:#3FD494}
 .ob-promise ol{list-style:none;counter-reset:p;margin-top:14px}
 .ob-promise li{counter-increment:p;display:flex;gap:12px;padding:10px 0;border-top:1px solid #333C41;font-size:15px;line-height:1.45;color:#fff}
-.ob-promise li::before{content:counter(p);flex:none;font-family:'Archivo',sans-serif;font-weight:900;font-size:15px;color:#3FD494;width:14px}
+.ob-promise li::before{content:counter(p);flex:none;font-family:'Inter Tight',sans-serif;font-weight:900;font-size:15px;color:#3FD494;width:14px}
 .ob-sig{margin-top:18px}
 .ob-sig-lbl{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8A938F}
 .ob-sig-lbl button{background:none;border:0;color:#3FD494;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase}
@@ -106,12 +106,12 @@ canvas#sig{display:block;width:100%;height:140px;margin-top:8px;background:#1B21
 .ob-hint{text-align:center;font-size:13px;color:var(--mut);margin-top:8px}
 
 /* ===== Marchon direction, Zenith colours ===== */
-:root{--slab:'Archivo','Rockwell',Georgia,serif;--grot:'Inter Tight','DM Sans',system-ui,sans-serif;--bg:#0C0F11;--card:#15191C;--line:#262C30}
+:root{--slab:'Inter Tight','Rockwell',Georgia,serif;--grot:'Inter Tight','DM Sans',system-ui,sans-serif;--bg:#0C0F11;--card:#15191C;--line:#262C30}
 body{font-family:var(--grot);background:radial-gradient(900px 480px at 50% -160px,rgba(0,168,107,.14),rgba(0,168,107,0) 65%) no-repeat,#0C0F11;letter-spacing:-.005em}
 .topline{display:none}
 .topbar{background:#000!important;border-bottom:1px solid #15191C}
 .topbar-in{justify-content:space-between}
-.topbar .logo{font-family:'Archivo',sans-serif;font-weight:900;font-size:17px;letter-spacing:.5px;color:#FFFFFF}
+.topbar .logo{font-family:'Inter Tight',sans-serif;font-weight:900;font-size:17px;letter-spacing:.5px;color:#FFFFFF}
 .topbar .logo b{color:#FFFFFF}
 .ob-step-pill{background:#15191C;border-color:#262C30;font-family:var(--grot)}
 .kicker{font-family:var(--grot);font-weight:500;font-size:19px;letter-spacing:-.01em;text-transform:none;color:#3FD494;margin-bottom:8px}
@@ -252,7 +252,7 @@ canvas#sig{background:#F4F6F5;border-color:#C9D1CD}
 .ob-dark .ob-tl span{color:#BFC6C3}
 .ob-dark .ob-tl li::after{background:#2A3236}
 .ob-final{padding:24px 22px}
-.ob-final-h{font-family:var(--slab,'Archivo',Georgia,serif);font-weight:800;text-transform:uppercase;color:#FFFFFF;font-size:26px;line-height:1.08;margin-bottom:10px}
+.ob-final-h{font-family:var(--slab,'Inter Tight',Georgia,serif);font-weight:800;text-transform:uppercase;color:#FFFFFF;font-size:26px;line-height:1.08;margin-bottom:10px}
 .ob-final-h .first-name{color:#3FD494!important}
 .ob-final p{color:#BFC6C3;font-size:15px;line-height:1.5;margin:8px 0}
 .ob-final .ob-hint{color:#8A938F;text-align:left}
@@ -296,7 +296,7 @@ canvas#sig{background:#F4F6F5;border-color:#C9D1CD}
 .vid-card.vid-big .vid-title{margin-top:0}
 @media (min-width:700px){.vid-card.vid-big{margin:0 0 14px!important}}
 
-/* v2 (24 Oct 2026): website match. White Archivo headlines, green only on things you tap, glow on the main button */
+/* v2 (24 Oct 2026): website match. White Inter Tight headlines, green only on things you tap, glow on the main button */
 /* Brand rule: #111111 headlines on light sections, white only on dark ones */
 h1.page,.hi,.ob-promise .h{color:#111111!important;letter-spacing:-.02em!important;line-height:.98!important}
 .ob-hero h1.page{color:#FFFFFF!important}
@@ -328,7 +328,7 @@ html.ob-wait .ob-step{visibility:hidden}
 .ob-how .ob-pgrid{margin-top:12px}
 .ob-mic{background:#FFFFFF;border:1px solid #E3E7E5;border-radius:14px;padding:12px 14px;font-size:15.5px;line-height:1.5;margin:14px 0 4px}
 .ob-mic b{color:#111111}
-.ob-std h3{font-family:Archivo,Arial,sans-serif;font-weight:800;text-transform:uppercase;font-size:17px;letter-spacing:-.01em;margin:16px 0 6px;color:inherit}
+.ob-std h3{font-family:Inter Tight,Arial,sans-serif;font-weight:800;text-transform:uppercase;font-size:17px;letter-spacing:-.01em;margin:16px 0 6px;color:inherit}
 .ob-std p{font-size:15.5px;line-height:1.55;margin:0 0 6px}
 .ob-std ul{margin:0;padding-left:20px}
 .ob-std li{font-size:15.5px;line-height:1.5;margin:4px 0}
@@ -341,8 +341,8 @@ html.ob-wait .ob-step{visibility:hidden}
 .ob-ccard{position:relative;overflow:hidden;background:#0C0F11;border-radius:24px;padding:26px 24px 22px;color:#FFFFFF;box-shadow:0 18px 40px rgba(12,15,17,.25)}
 .ob-ccard::before{content:"";position:absolute;width:520px;height:520px;right:-260px;top:-300px;border-radius:50%;background:radial-gradient(50% 50% at 50% 50%,rgba(63,212,148,.34),rgba(63,212,148,0) 70%);pointer-events:none}
 .ob-ccard>*{position:relative}
-.cc-brand{font-family:Archivo,Arial,sans-serif;font-weight:800;letter-spacing:.18em;font-size:13px;color:#3FD494;margin-bottom:18px}
-.cc-name{font-family:Archivo,Arial,sans-serif;font-weight:800;text-transform:uppercase;font-size:28px;line-height:1.05;letter-spacing:-.02em;margin-bottom:18px}
+.cc-brand{font-family:Inter Tight,Arial,sans-serif;font-weight:800;letter-spacing:.18em;font-size:13px;color:#3FD494;margin-bottom:18px}
+.cc-name{font-family:Inter Tight,Arial,sans-serif;font-weight:800;text-transform:uppercase;font-size:28px;line-height:1.05;letter-spacing:-.02em;margin-bottom:18px}
 .cc-lbl{font-size:13px;color:#9BA3A0;margin-bottom:3px}
 .cc-goal{font-size:19px;line-height:1.35;font-weight:600;margin-bottom:16px}
 .cc-date{font-size:16px;margin-bottom:16px}
@@ -360,6 +360,7 @@ html.ob-wait .ob-step{visibility:hidden}
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Zenith HQ">
+<link rel="stylesheet" href="zf-refresh.css?v=2"><link rel="stylesheet" href="zf-refresh-hq.css?v=2">
 </head>
 <body>
 <header class="tb"><div class="tb-in"><span class="tb-logo"><img src="zf-logo.png" alt="" width="28" height="28" onerror="this.style.display='none'">ZENITH FIT</span><span class="ob-step-pill" id="count">Step 1 of 4</span></div></header>
@@ -508,7 +509,7 @@ html.ob-wait .ob-step{visibility:hidden}
     <svg class="ob-seal" viewBox="0 0 100 100" aria-hidden="true">
       <defs><path id="sc" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0"/></defs>
       <circle cx="50" cy="50" r="47" fill="#1B2126" stroke="#3FD494" stroke-width="2"/>
-      <text font-family="Archivo, Arial, sans-serif" font-size="10.5" letter-spacing="3.2" fill="#3FD494" font-weight="600"><textPath href="#sc">ZENITH FIT • ALL IN • ZENITH FIT • ALL IN •</textPath></text>
+      <text font-family="Inter Tight, Arial, sans-serif" font-size="10.5" letter-spacing="3.2" fill="#3FD494" font-weight="600"><textPath href="#sc">ZENITH FIT • ALL IN • ZENITH FIT • ALL IN •</textPath></text>
       <circle cx="50" cy="50" r="18" fill="#00A86B"/>
       <path d="M41 50.5l6 6 12-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
@@ -930,8 +931,8 @@ html.ob-wait .ob-step{visibility:hidden}
     x.fillStyle = '#0C0F11'; x.fillRect(0,0,W,H);
     var g = x.createRadialGradient(W-60, 80, 0, W-60, 80, 760); g.addColorStop(0,'rgba(63,212,148,.40)'); g.addColorStop(1,'rgba(63,212,148,0)'); x.fillStyle = g; x.fillRect(0,0,W,H);
     var L = 96, y = 170;
-    x.fillStyle = '#3FD494'; x.font = '800 40px Archivo, Arial, sans-serif'; if(x.letterSpacing !== undefined) x.letterSpacing = '8px'; x.fillText('ZENITH FIT', L, y); if(x.letterSpacing !== undefined) x.letterSpacing = '0px';
-    y += 150; x.fillStyle = '#FFFFFF'; x.font = '800 92px Archivo, Arial, sans-serif';
+    x.fillStyle = '#3FD494'; x.font = '800 40px Inter Tight, Arial, sans-serif'; if(x.letterSpacing !== undefined) x.letterSpacing = '8px'; x.fillText('ZENITH FIT', L, y); if(x.letterSpacing !== undefined) x.letterSpacing = '0px';
+    y += 150; x.fillStyle = '#FFFFFF'; x.font = '800 92px Inter Tight, Arial, sans-serif';
     wrapLines(x, (S.name||'').toUpperCase(), W-2*L).slice(0,2).forEach(function(l){ x.fillText(l, L, y); y += 100; });
     y += 60; x.fillStyle = '#9BA3A0'; x.font = '500 38px "Inter Tight", Arial, sans-serif'; x.fillText('My goal', L, y);
     y += 70; x.fillStyle = '#FFFFFF'; x.font = '600 56px "Inter Tight", Arial, sans-serif';
@@ -1058,5 +1059,6 @@ html.ob-wait .ob-step{visibility:hidden}
   }
 })();
 </script>
+<script src="zf-refresh.js?v=1" defer></script>
 </body>
 </html>

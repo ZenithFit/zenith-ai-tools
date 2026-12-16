@@ -1,7 +1,7 @@
 /* Zenith tools skin v2 (Oct 2026): matches the new website. Archivo capitals, Inter Tight body,
    light base, dark moments with the green glow, glow pill on the one main action.
    Used by Rate Your Day, Weekend Game Plan, Sunday Prep and Goal Builder. */
-:root{--zs-head:'Archivo','Helvetica Neue',Arial,sans-serif;--zs-sans:'Inter Tight',system-ui,-apple-system,sans-serif;
+:root{--zs-head:'Inter Tight','Helvetica Neue',Arial,sans-serif;--zs-sans:'Inter Tight',system-ui,-apple-system,sans-serif;
 --zs-black:#0C0F11;--zs-card:#15191C;--zs-glow:#3FD494;--zs-line:#E3E8E6;
 --zs-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233FD494' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E")}
 html,body{font-family:var(--zs-sans)!important}

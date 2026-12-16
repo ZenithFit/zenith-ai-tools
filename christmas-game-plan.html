@@ -9,10 +9,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg:#07090A;--card1:#15191C;--card2:#0F1214;--line:rgba(255,255,255,.07);--ink:#FFFFFF;--body:#B9C0BD;--mut:#848C89;--green:#3FD494;--red:#F0646E;--red-d:#D83A48;
-  --slab:'Archivo','Arial Black',system-ui,sans-serif;--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+  --slab:'Inter Tight','Arial Black',system-ui,sans-serif;--sans:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);-webkit-text-size-adjust:100%}
 html,body{margin:0}
@@ -123,6 +123,7 @@ textarea:focus,input.txt:focus,.ev input:focus{outline:none;border-color:var(--g
 .zf-rv.zf-in{opacity:1;transform:none;transition:opacity .55s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
 @media (prefers-reduced-motion:reduce){.zf-rv{opacity:1!important;transform:none!important}*{transition-duration:0s!important}}
 </style>
+<link rel="stylesheet" href="zf-refresh.css?v=2">
 </head>
 <body>
 <header class="tb"><div class="tb-in">
@@ -424,5 +425,6 @@ function openHow(){var b=document.getElementById('vbox');b.innerHTML='<iframe sr
 function closeHow(){document.getElementById('vbox').innerHTML='';document.getElementById('vmod').classList.add('hide');document.body.style.overflow='';}
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeHow();});
 </script>
+<script src="zf-refresh.js?v=1" defer></script>
 </body>
 </html>
