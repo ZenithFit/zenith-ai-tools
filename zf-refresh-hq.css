@@ -122,3 +122,18 @@ html body .fx-from{font-family:var(--sans)!important;font-weight:600!important;f
 html.zr-shell-on,html.zr-shell-on body{height:100%;overflow:hidden;overscroll-behavior:none}
 #zr-shell{position:fixed;top:0;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
 html.zr-shell-on .bottom{transform:none!important;-webkit-transform:none!important;will-change:auto!important;z-index:60!important}
+
+/* ---------- Glass bubble tab bar (safe now the page itself doesn't scroll on iPhone) ---------- */
+html body .bottom{
+  left:14px!important;right:14px!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+  border-radius:30px!important;padding:6px!important;
+  background:rgba(255,255,255,.78)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(180%)!important;backdrop-filter:blur(30px) saturate(180%)!important;
+  border:1px solid rgba(255,255,255,.7)!important;
+  box-shadow:0 14px 36px rgba(17,17,17,.16),0 2px 6px rgba(17,17,17,.06),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(17,17,17,.04)!important;
+  transform:none!important;-webkit-transform:none!important;will-change:auto!important
+}
+html body .bottom a.on{background:rgba(255,255,255,.75)!important;box-shadow:0 2px 8px rgba(17,17,17,.08),inset 0 1px 0 #FFFFFF}
+html.zr-android body .bottom{background:rgba(255,255,255,.96)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html body .bottom{background:rgba(255,255,255,.96)!important}}
+html body .bottom a:not(.on){color:#5E6467!important}
