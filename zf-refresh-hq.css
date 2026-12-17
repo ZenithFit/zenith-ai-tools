@@ -117,3 +117,8 @@ html body .fx-from{font-family:var(--sans)!important;font-weight:600!important;f
 /* Android: solid bar, no blur (keeps HQ fast on Android phones) */
 .zr-android .bottom{background:#FFFFFF!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .zr-android .pill.ghost,.zr-android .ws-link,.zr-android .tb-out,.zr-android .filters button{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* iPhone shell (see zf-refresh.js): page never scrolls, the box inside does */
+html.zr-shell-on,html.zr-shell-on body{height:100%;overflow:hidden;overscroll-behavior:none}
+#zr-shell{position:fixed;top:0;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+html.zr-shell-on .bottom{transform:none!important;-webkit-transform:none!important;will-change:auto!important;z-index:60!important}
