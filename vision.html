@@ -69,7 +69,7 @@ textarea::placeholder,input::placeholder{color:#7D8581}
 .chip:active,.tile:active{transform:scale(.97)}
 .chip.on,.tile.on{background:var(--dark);color:#fff;border-color:var(--g);box-shadow:0 0 0 3px rgba(63,212,148,.22)}
 .tiles{display:flex;flex-direction:column;gap:10px}
-.tile{display:flex;flex-direction:column;gap:3px;text-align:left;min-height:62px;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(12,15,17,.06);color:var(--ink);transition:transform .12s ease}
+.tile{display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:left;min-height:62px;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(12,15,17,.06);color:var(--ink);transition:transform .12s ease}
 .tile b{font-size:16px;font-weight:600}
 .tile span{font-size:13.5px;line-height:1.4;opacity:.75}
 .date{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(12,15,17,.06)}
@@ -158,9 +158,9 @@ const Q=[
       '<label class="field">When<input type="text" data-d="'+i+'" data-f="when" autocomplete="off" enterkeyhint="done" placeholder="Month or date" value="'+esc(d.when)+'"></label></div>').join('')+
       (A.big_dates.length<8?'<button type="button" class="addpill" id="addDate">+ Add another date</button>':'')},
   {label:'YOUR TRAINING',h:'Anything changed with injuries, niggles or kit?',help:'',
-    body:()=>tiles('changes',[['same','Nope, all the same','Carry on as we are'],['changed',"Yes, something's changed",'Tell me below']])+area('changes_detail',"What's changed?",true)},
+    body:()=>tiles('changes',[['same','Nope, all good',''],['changed',"Yes, something's changed",'']])+area('changes_detail',"What's changed?",true)},
   {label:'YOUR FOOD',h:'How do you want to handle food in 2027?',help:"No wrong answer. We'll build your plan around whatever you'll actually stick to.",
-    body:()=>tiles('food',[['keep','Keep it as it is',"What I'm doing now is working"],['track','Start tracking calories','Numbers in the app, logged daily'],['smart_plate','Go simpler with the Smart Plate','Photos and the plate, no numbers']])},
+    body:()=>tiles('food',[['keep','Keep it as it is',"What I'm doing now is working"],['track','Start tracking calories','Numbers in the app, logged daily'],['smart_plate','Follow the Smart Plate method','Photos and the plate, no numbers']])},
   {label:'YOUR PROMISE',h:"What's the one promise you're making to yourself for 2027?",help:'Something you can keep every single day, even on your worst week.',
     body:()=>area('promise','I promise myself that...',true)},
   {label:'FROM ME',h:'Anything you really want from me this year?',help:'More pushing, more check ins on a certain day, help with something specific. Tell me.',
@@ -173,7 +173,7 @@ let sending=false;
 function area(k,ph,sm){return '<textarea class="big'+(sm?' sm':'')+'" data-t="'+k+'" aria-label="'+esc(ph)+'" placeholder="'+esc(ph)+'">'+esc(A[k])+'</textarea>';}
 function line(k,label,ph){return '<label class="field">'+esc(label)+'<input type="text" data-t="'+k+'" autocomplete="off" enterkeyhint="done" placeholder="'+esc(ph)+'" value="'+esc(A[k])+'"></label>';}
 function chips(k,opts){return '<div class="chips">'+opts.map(v=>{const on=A[k].indexOf(v)>=0;return '<button type="button" class="chip'+(on?' on':'')+'" data-m="'+k+'" data-v="'+esc(v)+'" aria-pressed="'+on+'">'+esc(v)+'</button>';}).join('')+'</div>';}
-function tiles(k,opts){return '<div class="tiles">'+opts.map(o=>{const on=A[k]===o[0];return '<button type="button" class="tile'+(on?' on':'')+'" data-s="'+k+'" data-v="'+o[0]+'" aria-pressed="'+on+'"><b>'+esc(o[1])+'</b><span>'+esc(o[2])+'</span></button>';}).join('')+'</div>';}
+function tiles(k,opts){return '<div class="tiles">'+opts.map(o=>{const on=A[k]===o[0];return '<button type="button" class="tile'+(on?' on':'')+'" data-s="'+k+'" data-v="'+o[0]+'" aria-pressed="'+on+'"><b>'+esc(o[1])+'</b>'+(o[2]?'<span>'+esc(o[2])+'</span>':'')+'</button>';}).join('')+'</div>';}
 
 function save(){if(TEST||step>=12)return;try{localStorage.setItem(SAVEKEY,JSON.stringify({a:A,step:step,at:Date.now()}));}catch(e){}}
 function clearSave(){try{localStorage.removeItem(SAVEKEY);}catch(e){}}
