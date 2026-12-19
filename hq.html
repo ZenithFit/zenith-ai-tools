@@ -435,6 +435,13 @@ html body #mc-home .ws-link{margin:12px 6px 0 0!important;padding:9px 14px;font-
     var wk=w.getFullYear()+'-'+String(w.getMonth()+1).padStart(2,'0')+'-'+String(w.getDate()).padStart(2,'0');
     var done=false;try{var l=JSON.parse(localStorage.getItem('zf_checkin_last')||'null');done=!!(l&&l.week===wk);}catch(e){}
     if(done){lab.textContent='Done this week \u2713';box.classList.add('done');return;}
+    // New Year week: check in Wednesday 30th and Thursday 31st only. Delete after 3 Jan 2027.
+    var k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    if(k>='2026-12-28'&&k<='2027-01-03'){
+      if(k==='2026-12-30'){lab.textContent='Open now. Tap to do it';return;}
+      if(k==='2026-12-31'){lab.textContent='Last day. Tap to do it';return;}
+      lab.textContent=k<'2026-12-30'?'Opens Wednesday':'Next one Thursday 7th';box.removeAttribute('href');box.style.cursor='default';box.setAttribute('aria-disabled','true');return;
+    }
     if(!open){lab.textContent='Opens Thursday';box.removeAttribute('href');box.style.cursor='default';box.setAttribute('aria-disabled','true');return;}
     if(dow===4)lab.textContent='Open now. Tap to do it';
     else if(dow===5&&d.getHours()<15)lab.textContent='Today by 3pm. Tap to do it';

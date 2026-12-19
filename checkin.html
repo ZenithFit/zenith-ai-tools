@@ -358,10 +358,13 @@ function clean(s){return (s||'').trim().replace(/\s+/g,' ');}
 function nameOk(s){return clean(s).split(' ').filter(p=>p.length>=2).length>=2;}
 function emailOk(s){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean(s));}
 function first(s){return clean(s).split(' ')[0]||'';}
-function isOpen(){const d=new Date().getDay();return d===4||d===5||d===6||d===0;}
+// New Year week (28 Dec 2026 to 3 Jan 2027): check in moved to Wednesday 30th and Thursday 31st only. Delete after 3 Jan 2027.
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function special(){const k=ymd(new Date());if(k<'2026-12-28'||k>'2027-01-03')return null;return {open:k==='2026-12-30'||k==='2026-12-31',before:k<'2026-12-30'};}
+function isOpen(){const sp=special();if(sp)return sp.open;const d=new Date().getDay();return d===4||d===5||d===6||d===0;}
 function weekKey(){const d=new Date();const day=d.getDay();const shift=day===5?0:day===6?-1:day===0?-2:5-day;d.setDate(d.getDate()+shift);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function stamp(){return new Date().toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});}
-function late(){const d=new Date(),day=d.getDay();return (day===5&&d.getHours()>=15)||day===6||day===0;}
+function late(){if(special())return false;const d=new Date(),day=d.getDay();return (day===5&&d.getHours()>=15)||day===6||day===0;}
 
 // ---------- answers (v3, Dec 2026: overall and redo questions out, monthly score in) ----------
 const A={name:'',email:'',lastPromise:'',lastQuestion:'',planned:null,stepTarget:null,
@@ -550,7 +553,7 @@ function render(){
     if(doneThis){
       h='<div class="hero done"><div class="in">'+
         '<span class="eyebrow">'+hi+'</span><h1>Checked in</h1>'+
-        '<p>You\'ve done your check in for this week. Your next one opens on Thursday.</p>'+
+        '<p>You\'ve done your check in for this week. Your next one opens on Thursday'+(special()?' 7th January':'')+'.</p>'+
         (doneThis.next?'<div class="donebox"><span class="k">YOUR PROMISE FOR NEXT WEEK</span><p>'+esc(doneThis.next)+'</p></div>':'')+
         '<a class="glow" href="hq.html" style="margin-top:6px;text-decoration:none">BACK TO HQ'+ARROW+'</a>'+
         '<button type="button" id="redo" style="background:none;border:0;color:rgba(255,255,255,.75);font:500 14px Inter Tight,sans-serif;text-decoration:underline;margin-top:14px;padding:8px;cursor:pointer">Something gone wrong? Do it again</button>'+
@@ -561,7 +564,7 @@ function render(){
       return;
     }
     h='<div class="hero"><div class="in">'+
-      '<span class="eyebrow">FRIDAY CHECK IN</span><h1>'+hiName+'</h1>'+
+      '<span class="eyebrow">'+(special()?'CHECK IN':'FRIDAY CHECK IN')+'</span><h1>'+hiName+'</h1>'+
       (open
         ?'<p>Let\'s have a look at your week. Be honest with it. That\'s how I can really help you.</p><p>It\'s going to take about 3 minutes. Most answers are just one tap of a button.</p>'+
          (draft
@@ -569,10 +572,10 @@ function render(){
             '<span class="small">You\'re part way through. Your answers are saved.</span>'+
             '<button type="button" class="restart" id="restart">Start again instead</button>'
            :'<button type="button" class="glow pulse" id="start" style="margin-top:10px">START CHECK IN'+ARROW+'<span class="sheen" aria-hidden="true"></span></button>'+
-            '<span class="small">Due by 3pm Friday.</span>'+
+            '<span class="small">'+(special()?'Due by Thursday night this week.':'Due by 3pm Friday.')+'</span>'+
             (TEST?'<span class="small">TEST MODE. Nothing here counts as a real check in.</span>':'')+
             (auth==='no'&&known?'<button type="button" class="restart" id="notme">Not '+esc(first(A.name))+'? Tap here</button>':''))
-        :'<p>Your check in opens on Thursday morning and stays open until Sunday night.</p><p>In the meantime, keep logging, keep moving, and keep the promise you made yourself.</p>'+
+        :(special()?(special().before?'<p>This week\'s check in is on Wednesday and Thursday. It opens Wednesday morning and stays open until Thursday night.</p>':'<p>This week\'s check in was on Wednesday and Thursday. Your next one opens on Thursday 7th January.</p>'):'<p>Your check in opens on Thursday morning and stays open until Sunday night.</p>')+'<p>In the meantime, keep logging, keep moving, and keep the promise you made yourself.</p>'+
          '<a class="glow" href="hq.html" style="margin-top:10px;text-decoration:none">BACK TO HQ'+ARROW+'</a>')+
       '</div></div>';
   }
