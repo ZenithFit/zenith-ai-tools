@@ -255,6 +255,64 @@ textarea.big.sm{min-height:110px}
 .lcard{gap:16px}
 </style>
 <link rel="stylesheet" href="zf-refresh.css?v=2">
+<style>
+/* v3 (Dec 2026): dark question header, segment progress, softer cards, new welcome and after send screens */
+.prog{height:64px;padding:14px 20px 6px 14px;gap:12px;background-color:#0C0F11;background-image:radial-gradient(130% 95% at 92% 0%,rgba(63,212,148,.30),rgba(63,212,148,0) 62%);background-size:100% 420px;background-repeat:no-repeat}
+.back{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
+.segs{flex:1;display:flex;gap:4px}
+.segs b{flex:1;height:4px;border-radius:999px;background:rgba(255,255,255,.18);transition:background .3s}
+.segs b.d{background:#fff}
+.count{color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em;min-width:54px;font-variant-numeric:tabular-nums}
+.count i{font-style:normal;color:rgba(255,255,255,.5)}
+.qhead{margin:-22px -22px 4px;padding:12px 22px 28px;border-radius:0 0 30px 30px;display:flex;flex-direction:column;gap:12px;background-color:#0C0F11;background-image:radial-gradient(130% 95% at 92% 0%,rgba(63,212,148,.30),rgba(63,212,148,0) 62%);background-size:100% 420px;background-position:0 -64px;background-repeat:no-repeat;box-shadow:0 18px 40px rgba(12,15,17,.18)}
+.qhead.top0{background-position:0 0;padding-top:26px}
+.qhead h2{color:#fff!important;font-size:26px;line-height:1.08!important}
+.qhead .help{color:rgba(255,255,255,.78)}
+.qhead .eyebrow{color:rgba(255,255,255,.62)!important}
+.app.kb .qhead{margin-top:-14px;padding-bottom:16px;gap:8px}
+.trow{border-color:#E8ECEA;border-radius:20px;box-shadow:0 8px 24px rgba(12,15,17,.06)}
+.trow b .sub2{display:block;margin-top:4px;line-height:1.35;font-size:13px;font-weight:500;color:var(--muted)}
+.tile{border-color:#E8ECEA;border-radius:18px;box-shadow:0 8px 24px rgba(12,15,17,.06)}
+.chip{border-color:#E8ECEA;box-shadow:0 4px 14px rgba(12,15,17,.05)}
+textarea.big{border-color:#E8ECEA;border-radius:20px;box-shadow:0 8px 24px rgba(12,15,17,.06)}
+.talk{border-color:#E8ECEA;border-radius:18px}
+.scorewrap{display:flex;flex-direction:column;gap:8px}
+.scorewrap .rb{min-height:52px;font-size:16px}
+.scorewrap .rb:not(.on){background:#fff}
+.scorewhy{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.scorewhy>b{font-size:17px;font-weight:700;color:var(--ink)}
+/* welcome */
+.hero{display:flex;background-color:#0C0F11;background-image:linear-gradient(180deg,rgba(12,15,17,.34) 0%,rgba(12,15,17,.46) 30%,rgba(12,15,17,.88) 52%,#0C0F11 68%),var(--ph);background-size:cover,auto 135%;background-position:center,var(--pp);background-repeat:no-repeat}
+.hero{--ph:url(checkin-welcome.jpg?v=1);--pp:60% 92%}
+.hero.done{--ph:url(checkin-done.jpg?v=1);--pp:30% 92%}
+.hero .in{position:relative;left:auto;right:auto;bottom:auto;flex:1;padding:40px 22px 34px;justify-content:flex-end;align-items:stretch;text-align:left;gap:16px}
+.hero .eyebrow{color:rgba(255,255,255,.62)!important}
+.hero h1{font-size:54px!important;color:#fff;margin:0 0 4px}
+.hero p{font-size:17px;max-width:none}
+.hero .small{font-size:13.5px}
+.hero .restart{align-self:flex-start;padding-left:0}
+/* after send */
+.lcard{align-items:flex-start;padding:28px 22px 24px;border-radius:24px;gap:14px}
+.lcard:before{left:auto;right:-150px}
+.cdn{position:relative;font-family:'Inter Tight',sans-serif;font-weight:800;font-size:112px;line-height:.95;letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
+.cdn.sm{font-size:40px;line-height:1.1}
+.lcard .lnote{text-align:left;font-size:15.5px;color:rgba(255,255,255,.78)}
+.lfact{text-align:left;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);border-radius:20px;padding:18px}
+.lfact .k{color:rgba(255,255,255,.62)}
+.wcard{border-color:#E8ECEA;box-shadow:0 8px 24px rgba(12,15,17,.06)}
+.reply{font-size:16px}
+.streak{background:#fff;border:1px solid #E8ECEA;box-shadow:0 8px 24px rgba(12,15,17,.06)}
+.streak:after{display:none}
+.streak .big{color:var(--ink);font-weight:800}
+.streak b{color:var(--ink);letter-spacing:.14em}
+.streak .msg{color:var(--body);font-size:14.5px}
+.streak .d{border-color:#C5CCC8}
+.streak .d.k{background:var(--dark);border-color:var(--dark)}
+.streak .d.now{box-shadow:0 0 0 4px rgba(12,15,17,.1)}
+.res{background:#fff;border:1px solid #E8ECEA;box-shadow:0 8px 24px rgba(12,15,17,.06);color:var(--ink);border-radius:20px}
+.res .th{background:var(--dark);color:#fff}
+.res .rt span{color:var(--body)}
+</style>
 </head>
 <body>
 <div class="app">
@@ -263,8 +321,8 @@ textarea.big.sm{min-height:110px}
     <a class="top-r" id="toBack" href="hq.html">BACK</a>
   </div>
   <div class="prog" id="prog">
-    <button class="back" id="back" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <div class="track"><div class="fill" id="fill"></div></div>
+    <button class="back" id="back" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="segs" id="segs" aria-hidden="true"></div>
     <span class="count" id="count"></span>
   </div>
   <main class="main" id="main"></main>
@@ -305,11 +363,11 @@ function weekKey(){const d=new Date();const day=d.getDay();const shift=day===5?0
 function stamp(){return new Date().toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});}
 function late(){const d=new Date(),day=d.getDay();return (day===5&&d.getHours()>=15)||day===6||day===0;}
 
-// ---------- answers (v2, Nov 2026) ----------
+// ---------- answers (v3, Dec 2026: overall and redo questions out, monthly score in) ----------
 const A={name:'',email:'',lastPromise:'',lastQuestion:'',planned:null,stepTarget:null,
   proud:'',promise:'',blockers:[],blockerText:'',struggle:[],struggleText:'',sessions:'',steps:'',food:'',foodQ:'',water:'',
-  lastWeekend:'',railsWhy:[],weekendText:'',sleep:'',energy:'',stress:'',light:'',going:'',
-  moment:'',instead:'',lastq:'',on:[],trip:'',next:'',when:'',sure:null,need:''};
+  lastWeekend:'',railsWhy:[],weekendText:'',sleep:'',energy:'',stress:'',light:'',
+  lastq:'',on:[],trip:'',next:'',when:'',sure:null,need:'',score:null,scoreWhy:''};
 const MULTI={blockers:1,railsWhy:1,on:1,struggle:1};
 let known=false;
 try{const w=JSON.parse(localStorage.getItem(WHOKEY)||'null');if(w&&w.name&&w.email){A.name=w.name;A.email=w.email;known=true;}}catch(e){}
@@ -325,24 +383,31 @@ if(TEST){
   A.lastQuestion=none?'':"When last weekend went off track, what was the first thing that slipped, before the food?";
   A.planned=3;A.stepTarget=8000;
 }
-const DRAFTKEY='zf_checkin_draft2';
+const DRAFTKEY='zf_checkin_draft3';
 let draft=null;
 try{const dr=JSON.parse(localStorage.getItem(DRAFTKEY)||'null');if(dr&&dr.week===weekKey()&&dr.screen&&dr.a)draft=dr;else localStorage.removeItem(DRAFTKEY);}catch(e){}
 let doneThis=TEST?null:(localHist.find(h=>h&&h.week===weekKey())||null);
 let pastWeeks=localHist.filter(h=>h&&h.week&&h.week!==weekKey()).sort((x,y)=>String(y.week).localeCompare(String(x.week)));
 
-const SECTION={proud:'FIRST UP',promise:'LAST WEEK',blocker:'LAST WEEK',numbers:'THE NUMBERS',weekend:'LAST WEEKEND',rails:'LAST WEEKEND',loose:'LAST WEEKEND',feel:'THE NUMBERS',
-  light:'THE HONEST BIT',going:'THE HONEST BIT',struggle:'THE HONEST BIT',moment:'THE HONEST BIT',lastq:'THE HONEST BIT',ahead:'LOOKING AHEAD',next:'LOOKING AHEAD',need:'LAST ONE'};
-const SKIP={moment:"NOTHING I'D CHANGE",lastq:'SKIP THIS ONE'};
+const SECTION={who:'FIRST THINGS FIRST',proud:'FIRST UP',promise:'LAST WEEK',blocker:'LAST WEEK',numbers:'THE NUMBERS',weekend:'LAST WEEKEND',rails:'LAST WEEKEND',loose:'LAST WEEKEND',feel:'THE NUMBERS',
+  light:'THIS WEEK',struggle:'THIS WEEK',lastq:'THIS WEEK',ahead:'LOOKING AHEAD',next:'LOOKING AHEAD',score:'ONE FOR ME',need:'LAST ONE'};
+const SKIP={lastq:'SKIP THIS ONE'};
 const STEPS=['Under 4,000','4,000 to 6,000','6,000 to 8,000','8,000 to 10,000','10,000 to 12,000','Over 12,000'];
 
+// The score out of 10 shows once a month: the check in week of the first Friday of the month, starting Fri 8 Jan 2027.
+// ?score=1 forces it on for a look, and the ?test=1 link shows it too.
+// January 2027 is the one exception: its first Friday is New Year's Day, so that month it runs on Fri 8 Jan instead.
+const SCORE_FROM='2027-01-08';
+function scoreWeek(){if(params.has('score')||params.get('test')==='1')return true;const wk=weekKey();return wk===SCORE_FROM||(wk>SCORE_FROM&&Number(wk.slice(8))<=7);}
 function order(){
   const o=['welcome'];
   if(auth==='no'&&!known)o.push('who');
   o.push('proud','promise');
   if(A.promise==='Partly'||A.promise==='No')o.push('blocker');
-  o.push('numbers','feel','weekend','light','going','struggle','moment');
-  o.push('ahead','next','need','done');
+  o.push('numbers','feel','weekend','light','struggle');
+  o.push('ahead','next');
+  if(scoreWeek())o.push('score');
+  o.push('need','done');
   return o;
 }
 let screen='welcome';
@@ -411,12 +476,12 @@ function canNext(){
     case 'proud':return clean(A.proud).length>1;
     case 'promise':return !!A.promise;
     case 'blocker':return A.blockers.length>0;
-    case 'numbers':return A.sessions!==''&&A.steps!==''&&A.food!==''&&!!A.foodQ;
+    case 'numbers':return A.sessions!==''&&A.steps!==''&&A.food!==''&&!!A.foodQ&&!!A.water;
     case 'weekend':return !!A.lastWeekend;
     case 'rails':return A.railsWhy.length>0;
-    case 'feel':return !!(A.sleep&&A.energy&&A.stress&&A.water);
+    case 'feel':return !!(A.sleep&&A.energy&&A.stress);
     case 'light':return !!A.light;
-    case 'going':return !!A.going;
+    case 'score':return !!A.score;
     case 'ahead':return A.on.length>0;
     case 'struggle':return A.struggle.length>0;
     case 'next':return clean(A.next).length>2;
@@ -465,24 +530,26 @@ function chips(k,opts){
 function row(k,opts,cols){
   return '<div class="r8" style="grid-template-columns:repeat('+cols+',minmax(0,1fr))">'+opts.map(v=>{const on=isOn(k,v);return '<button type="button" class="rb'+(on?' on':'')+'" data-k="'+k+'" data-v="'+esc(v)+'" aria-pressed="'+on+'">'+esc(v)+'</button>';}).join('')+'</div>';
 }
-function head(title,help){return '<span class="eyebrow">'+SECTION[screen]+'</span><h2>'+esc(title)+'</h2>'+(help?'<p class="help">'+esc(help)+'</p>':'');}
+function head(title,help){return '<div class="qhead'+(screen==='who'?' top0':'')+'"><span class="eyebrow">'+SECTION[screen]+'</span><h2>'+esc(title)+'</h2>'+(help?'<p class="help">'+esc(help)+'</p>':'')+'</div>';}
 function area(k,ph,small){return '<textarea class="big'+(small?' sm':'')+'" data-t="'+k+'" autocomplete="off" name="zf-'+k+'" aria-label="'+esc(ph)+'" placeholder="'+esc(ph)+'">'+esc(A[k])+'</textarea>';}
 function line(k,label,ph){return '<label class="field">'+esc(label)+'<input type="text" data-t="'+k+'" autocomplete="off" name="zf-'+k+'" enterkeyhint="done" placeholder="'+esc(ph)+'" value="'+esc(A[k])+'"></label>';}
 
 function render(){
   const qs=questions();const qi=qs.indexOf(screen);
   $('prog').classList.toggle('on',qi>=0);
-  if(qi>=0){$('fill').style.width=Math.round((qi+1)/qs.length*100)+'%';$('count').textContent=(qi+1)+' / '+qs.length;}
+  if(qi>=0){$('segs').innerHTML=qs.map((q,i)=>'<b'+(i<=qi?' class="d"':'')+'></b>').join('');$('count').innerHTML=String(qi+1).padStart(2,'0')+' <i>/ '+qs.length+'</i>';}
   $('bar').classList.toggle('on',screen!=='welcome');
   $('toBack').classList.toggle('hide',!(screen==='welcome'||screen==='done'));
   let h='';
 
   if(screen==='welcome'){
     const open=isOpen()||TEST;
-    const hi=auth!=='no'?'HEY '+esc(first(authName).toUpperCase()):(known?'HEY '+esc(first(A.name).toUpperCase()):'HEY THERE');
+    const who1=auth!=='no'?first(authName):(known?first(A.name):'');
+    const hi=who1?'HEY '+esc(who1.toUpperCase()):'HEY THERE';
+    const hiName=who1?'Hey '+esc(who1):'Hey there';
     if(doneThis){
-      h='<div class="hero"><img src="checkin-hero.jpg" alt=""><div class="shade"></div><div class="in">'+
-        '<span class="hi">'+hi+'</span><h1>CHECKED IN</h1>'+
+      h='<div class="hero done"><div class="in">'+
+        '<span class="eyebrow">'+hi+'</span><h1>Checked in</h1>'+
         '<p>You\'ve done your check in for this week. Your next one opens on Thursday.</p>'+
         (doneThis.next?'<div class="donebox"><span class="k">YOUR PROMISE FOR NEXT WEEK</span><p>'+esc(doneThis.next)+'</p></div>':'')+
         '<a class="glow" href="hq.html" style="margin-top:6px;text-decoration:none">BACK TO HQ'+ARROW+'</a>'+
@@ -493,8 +560,8 @@ function render(){
       $('prog').classList.remove('on');$('bar').classList.remove('on');$('toBack').classList.remove('hide');
       return;
     }
-    h='<div class="hero"><img src="checkin-hero.jpg" alt=""><div class="shade"></div><div class="in">'+
-      '<span class="hi">'+hi+'</span><h1>CHECK IN</h1>'+
+    h='<div class="hero"><div class="in">'+
+      '<span class="eyebrow">FRIDAY CHECK IN</span><h1>'+hiName+'</h1>'+
       (open
         ?'<p>Let\'s have a look at your week. Be honest with it. That\'s how I can really help you.</p><p>It\'s going to take about 3 minutes. Most answers are just one tap of a button.</p>'+
          (draft
@@ -510,8 +577,7 @@ function render(){
       '</div></div>';
   }
   else if(screen==='who'){
-    h='<div class="screen"><span class="eyebrow">FIRST THINGS FIRST</span><h2>Who\'s checking in?</h2>'+
-      '<p class="help">Use the same email you use for the Zenith Fit app so I know it\'s you.</p>'+
+    h='<div class="screen">'+head("Who's checking in?","Use the same email you use for the Zenith Fit app so I know it's you.")+
       '<label class="field">Full name<input type="text" id="f-name" autocomplete="name" enterkeyhint="next" placeholder="Joe Bloggs" value="'+esc(A.name)+'"></label>'+
       '<label class="field">Email<input type="email" id="f-email" autocomplete="email" inputmode="email" enterkeyhint="done" placeholder="joe@example.com" value="'+esc(A.email)+'"></label>'+
       '<div class="warn" id="who-warn">First and last name, and the email you use with Mark, please.</div>'+
@@ -521,8 +587,7 @@ function render(){
     h='<div class="screen">'+head('What do you feel went really well this week?','1 or 2 things.')+talkCard()+area('proud','Got my session done even though...')+'</div>';
   }
   else if(screen==='promise'){
-    h='<div class="screen"><span class="eyebrow">'+SECTION.promise+'</span>'+
-      '<h2>Did you do what you said you were going to do last week?</h2>'+
+    h='<div class="screen">'+head('Did you do what you said you were going to do last week?')+
       tiles('promise',['Yes','Partly','No'],3,17)+
       '<p class="sub">Partly and No are fine answers. They tell us where to look.</p>'+
       '</div>';
@@ -533,11 +598,12 @@ function render(){
   }
   else if(screen==='numbers'){
     h='<div class="screen">'+head('Your week in numbers')+'<div class="trio">'+
-      '<div class="trow"><b>Sessions completed so far this week'+(A.planned?' <span>'+esc(A.planned)+' planned</span>':'')+'</b>'+row('sessions',['0','1','2','3','4','5+'],6)+'</div>'+
+      '<div class="trow"><b>Sessions completed so far this week'+(A.planned?' <span>'+esc(A.planned)+' planned</span>':'')+'<span class="sub2">Your programme, classes, runs, anything counts</span></b>'+row('sessions',['0','1','2','3','4','5+'],6)+'</div>'+
       '<div class="trow"><b>Average daily steps'+(A.stepTarget?' <span>target '+Number(A.stepTarget).toLocaleString('en-GB')+'</span>':'')+'</b>'+row('steps',STEPS,2)+
         '<div class="r8" style="grid-template-columns:minmax(0,1fr)"><button type="button" class="rb'+(A.steps==="Don't track"?' on':'')+'" data-k="steps" data-v="Don\'t track">I don\'t track my steps</button></div></div>'+
       '<div class="trow"><b>Days you logged your food <span>photos count</span></b>'+row('food',['0','1','2','3','4','5','6','7'],8)+'</div>'+
-      '<div class="trow"><b>How was the quality of your food this week?</b>'+row('foodQ',['Really good','Mostly good','Hit and miss','Poor'],2)+'</div>'+
+      '<div class="trow"><b>How would you rate the quality of your food this week?</b>'+row('foodQ',['Really good','Mostly good','Hit and miss','Poor'],2)+'</div>'+
+      '<div class="trow"><b>Water <span>did you hit your target?</span></b>'+row('water',['Most days','Some days','Rarely'],3)+'</div>'+
       '</div></div>';
   }
   else if(screen==='weekend'){
@@ -558,27 +624,17 @@ function render(){
       '<div class="trow"><b>Sleep</b>'+row('sleep',['Good','Okay','Poor'],3)+'</div>'+
       '<div class="trow"><b>Energy</b>'+row('energy',['Good','Okay','Poor'],3)+'</div>'+
       '<div class="trow"><b>Stress <span>outside of this</span></b>'+row('stress',['Low','Some','High'],3)+'</div>'+
-      '<div class="trow"><b>Water <span>did you hit your target?</span></b>'+row('water',['Most days','Some days','Rarely'],3)+'</div>'+
       '</div></div>';
   }
   else if(screen==='light'){
     h='<div class="screen">'+head('How do you think this week went?')+listTiles('light',[
       {l:'Green',s:'Had a really good week. Did pretty much exactly what I said I wanted to do.',dot:'#3FD494'},
       {l:'Amber',s:'A bit indifferent. Some days were good, some days were bad.',dot:'#F2B33D'},
-      {l:'Red',s:'No, I really struggled this week.',dot:'#E5484D'}],true)+'</div>';
-  }
-  else if(screen==='going'){
-    h='<div class="screen">'+head('How do you feel things are going overall for you right now?',"The bigger picture, not just this week. How you feel in yourself, your clothes, your energy, your habits, and what you're building long term.")+listTiles('going',[
-      {l:'Really well',s:"I'm happy with where I'm at",dot:'#3FD494'},
-      {l:'Steady',s:'Ticking along and keeping on track',dot:'#F2B33D'},
-      {l:'Not where I want to be',s:"I'm doing the work but something's not clicking",dot:'#E5484D'}])+'</div>';
+      {l:'Red',s:'Tough week. I really struggled with it.',dot:'#E5484D'}],true)+'</div>';
   }
   else if(screen==='struggle'){
     h='<div class="screen">'+head('What was the biggest struggle for you this week? (if any)')+
       chips('struggle',['Food','Training','Steps','Sleep','Stress','Alcohol','Time','Motivation','Something else','None, it was fine'])+'<p class="help">Give me more context on this if you\'d like to share more.</p>'+area('struggleText','A bit more context...',true)+'</div>';
-  }
-  else if(screen==='moment'){
-    h='<div class="screen">'+head('If you could redo one moment this week, what would it be?')+area('moment','Thursday night after...',true)+line('instead','What would you do instead?','Next time I would...')+'</div>';
   }
   else if(screen==='lastq'){
     h='<div class="screen"><span class="eyebrow">'+SECTION.lastq+'</span><h2>Last week I asked you a question</h2>'+
@@ -593,17 +649,21 @@ function render(){
     h='<div class="screen">'+head("What's the one promise you're going to keep for yourself this week?","To keep progressing, or to get back on track. One thing, specific and countable, that you'll definitely do.")+
       line('next',"I promise I'll",'Pre log my food every night')+line('when','When exactly?','Which days, what time')+'</div>';
   }
+  else if(screen==='score'){
+    const low=!!A.score&&A.score<=8;
+    h='<div class="screen">'+head('Out of 10, how likely would you be to recommend working with me to a friend?')+
+      '<div class="scorewrap">'+row('score',['1','2','3','4','5'],5)+row('score',['6','7','8','9','10'],5)+'</div>'+
+      '<div class="scorewhy'+(low?'':' hide')+'" id="scoreWhy"><b>What would make it a 10?</b><p class="help">Tell me what I need to change, add or do better. Anything at all.</p>'+area('scoreWhy','It would help if...',true)+'</div></div>';
+  }
   else if(screen==='need'){
-    h='<div class="screen last">'+head('Is there anything you need from me this week, or in general?',"Optional. If it needs me, I'll pick it up with you myself.")+talkCard()+area('need','Could we look at...')+'</div>';
+    h='<div class="screen last">'+head('Anything you want to ask me?',"Optional. If it needs me, I'll pick it up with you myself.")+talkCard()+area('need','Could we look at...')+'</div>';
   }
   else if(screen==='done'){
     const fn=auth==='no'?first(A.name):first(authName);
-    h='<div class="screen" style="gap:14px;padding-top:20px">'+
-      '<div class="dcard"><div class="ok" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3FD494" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Check in complete</h2><p id="dmsg">Thanks '+esc(fn)+'. Just hang around for 20 seconds and you\'ll get your instant feedback.</p></div>'+
-      '<div class="lcard" id="planload" role="status" aria-live="polite"><div class="lring"><img src="zf-logo.png" alt=""></div><div class="lk">YOUR INSTANT FEEDBACK</div><div class="lbig">Hang around for <span id="lsec">20</span> seconds</div><div class="lnote">Stay on this page. It\'s on its way.</div><div class="lfact"><span class="k">WHILE YOU WAIT</span><p>'+esc(waitLine())+'</p></div></div>'+
-            streakCard()+
-      '<div class="wcard wait" id="result"><div><div class="ttl">Your instant feedback</div><p class="sub" style="margin-top:4px">This is your instant feedback. You\'ll be getting your main feedback from Mark ASAP.</p></div>'+
-      '<div id="reply" class="loading"><i></i>Writing your feedback</div></div>'+
+    h='<div class="screen" style="gap:14px">'+
+      '<div class="qhead top0"><span class="eyebrow" id="deb">CHECK IN SENT</span><h2 id="dttl">Your instant feedback is on its way</h2><p class="help" id="dmsg">Thanks '+esc(fn)+'. Just hang around for 20 seconds and you\'ll get your instant response.</p></div>'+
+      '<div class="lcard" id="planload" role="status" aria-live="polite"><div class="cdn" id="lsec">20</div><div class="lnote">Stay on this page. It\'s on its way.</div><div class="lfact"><span class="k">WHILE YOU WAIT</span><p>'+esc(waitLine())+'</p></div></div>'+
+      '<div class="wcard wait" id="result"><div id="reply" class="loading"><i></i>Writing your feedback</div></div>'+
       '<div id="after"></div></div>';
   }
   main.innerHTML=h;
@@ -644,6 +704,7 @@ function bind(){
     const keep={lastPromise:A.lastPromise,lastQuestion:A.lastQuestion,planned:A.planned,stepTarget:A.stepTarget,name:A.name,email:A.email};
     Object.assign(A,draft.a);
     ['blockers','railsWhy','on','struggle'].forEach(k=>{if(!Array.isArray(A[k]))A[k]=[];});
+    A.score=Number(A.score)||null;
     // what the server told us today beats what was saved in the draft
     Object.keys(keep).forEach(k=>{if(keep[k])A[k]=keep[k];});
     const o=order();const to=o.indexOf(draft.screen)>0&&draft.screen!=='done'?draft.screen:o[1];
@@ -659,7 +720,8 @@ function bind(){
       b.classList.toggle('on');b.setAttribute('aria-pressed',b.classList.contains('on'));
       syncBar();return;
     }
-    A[k]=k==='sure'?Number(v):v;
+    A[k]=(k==='sure'||k==='score')?Number(v):v;
+    if(k==='score'){const sw=$('scoreWhy');if(sw)sw.classList.toggle('hide',!(A.score<=8));}
     main.querySelectorAll('[data-k="'+k+'"]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});
     syncBar();
     if(b.dataset.auto)setTimeout(()=>go(1),650);
@@ -681,16 +743,18 @@ $('next').onclick=()=>{
   if(screen==='who'){A.name=clean(A.name);A.email=clean(A.email).toLowerCase();try{localStorage.setItem(WHOKEY,JSON.stringify({name:A.name,email:A.email}));}catch(e){}loadStart();}
   go(1);
 };
-$('skip').onclick=()=>{dropKeyboard();if(screen==='moment'){A.moment='';A.instead='';}if(screen==='lastq')A.lastq='';go(1);};
+$('skip').onclick=()=>{dropKeyboard();if(screen==='lastq')A.lastq='';go(1);};
 
 // ---------- the instant feedback, written by the Worker with their history ----------
 function fmtReply(t){return esc(t).replace(/^(\d\. [^\n]{2,40})$/gm,'<b>$1</b>');}
 async function askFeedback(entry){
+  // The monthly score is for Mark only. It never goes to the AI that writes the instant feedback.
+  const forAI=Object.assign({},entry);delete forAI.score;delete forAI.scoreWhy;
   const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),60000);
   try{
     const headers={'Content-Type':'application/json'};
     if(auth!=='no'&&authToken)headers.Authorization='Bearer '+authToken;
-    const r=await fetch(API+'/checkin/reply',{method:'POST',signal:ctl.signal,headers,body:JSON.stringify({name:auth==='no'?A.name:clean(authName),email:A.email||'',data:entry})});
+    const r=await fetch(API+'/checkin/reply',{method:'POST',signal:ctl.signal,headers,body:JSON.stringify({name:auth==='no'?A.name:clean(authName),email:A.email||'',data:forAI})});
     const d=await r.json();
     if(!r.ok||d.error||!d.reply)throw new Error(d.error||'No reply');
     return d;
@@ -708,18 +772,19 @@ $('submit').onclick=async()=>{
   submitted=true;
   const partly=A.promise==='Partly'||A.promise==='No';
   const wk=A.lastWeekend;
-  const entry={v:2,week:weekKey(),submitted:new Date().toISOString(),late:late(),
+  const hasScore=order().indexOf('score')>=0&&!!A.score;
+  const entry={v:3,week:weekKey(),submitted:new Date().toISOString(),late:late(),
     proud:clean(A.proud),lastPromise:A.lastPromise,promiseKept:A.promise,
     blockers:partly?A.blockers.slice():[],blockerText:partly?clean(A.blockerText):'',
     sessions:A.sessions,steps:A.steps,foodDays:A.food,foodQuality:A.foodQ,water:A.water,
     lastWeekend:wk,railsWhy:[],weekendText:clean(A.weekendText),
-    sleep:A.sleep,energy:A.energy,stress:A.stress,light:A.light,going:A.going,
+    sleep:A.sleep,energy:A.energy,stress:A.stress,light:A.light,
     struggle:A.struggle.slice(),struggleText:clean(A.struggleText),
-    moment:clean(A.moment),instead:clean(A.instead),
     lastQuestion:A.lastQuestion,lastqAnswer:A.lastQuestion?clean(A.lastq):'',
     weekendOn:A.on.slice(),trip:clean(A.trip),next:clean(A.next),when:clean(A.when),sure:A.sure,need:clean(A.need)};
+  if(hasScore){entry.score=A.score;entry.scoreWhy=A.score<=8?clean(A.scoreWhy):'';}
   // kept so anything reading the old shape still works
-  entry.well=entry.proud;entry.hard=entry.moment;entry.weekend=entry.weekendOn.join(', ')+(entry.trip?'. '+entry.trip:'');
+  entry.well=entry.proud;entry.weekend=entry.weekendOn.join(', ')+(entry.trip?'. '+entry.trip:'');
   if(TEST)entry.test=true;
   if(!TEST){try{localStorage.setItem(LASTKEY,JSON.stringify({week:entry.week,next:entry.next}));}catch(e){}}
   clearDraft();
@@ -736,7 +801,7 @@ $('submit').onclick=async()=>{
   const who=auth==='no'?A.name:clean(authName);
   logToSheets({
     field1_label:'Name',field1_value:who+(TEST?' (TEST)':''),
-    field2_label:'Traffic light',field2_value:A.light+' | Feels: '+A.going+(R.noRun>=3?' | '+R.noRun+' NOs IN A ROW':''),
+    field2_label:'Traffic light',field2_value:A.light+(R.noRun>=3?' | '+R.noRun+' NOs IN A ROW':''),
     field3_label:'Numbers',field3_value:'Promise '+A.promise+' | Sessions '+A.sessions+' | Steps '+A.steps+' | Food days '+A.food+' | Food quality '+A.foodQ+' | Water '+A.water+' | Last weekend '+wk+' | Sleep '+A.sleep+' | Energy '+A.energy+' | Stress '+A.stress
   },[
     'Week of '+entry.week+' | Submitted '+stamp()+(R.streak>1?' | Promise streak '+R.streak:'')+(entry.late?' (after 3pm Friday)':'')+' | '+(auth==='no'?'Not logged in, email '+A.email:'HQ account'),
@@ -744,20 +809,24 @@ $('submit').onclick=async()=>{
     (entry.blockers.length||entry.blockerText?'Got in the way: '+entry.blockers.join(', ')+(entry.blockerText?'. '+entry.blockerText:''):''),
     (entry.weekendText||entry.railsWhy.length?'Last weekend: '+entry.railsWhy.join(', ')+(entry.weekendText?'. '+entry.weekendText:''):''),
     'Biggest struggle: '+(entry.struggle.join(', ')||'none')+(entry.struggleText?'. '+entry.struggleText:''),
-    'One moment: '+(entry.moment||'none')+(entry.instead?' | Instead: '+entry.instead:''),
     (entry.lastQuestion?'Asked last week: '+entry.lastQuestion+' | Answer: '+(entry.lastqAnswer||'skipped'):''),
-    'This weekend: '+entry.weekend,'Needs from Mark: '+(entry.need||'nothing'),
+    'This weekend: '+entry.weekend,'Asked Mark: '+(entry.need||'nothing'),
+    (hasScore?'Score out of 10: '+entry.score+(entry.scoreWhy?' | To make it a 10: '+entry.scoreWhy:''):''),
     'Next week\'s promise: '+entry.next+(entry.when?' ('+entry.when+')':'')
   ].filter(x=>x!=='').join('\n'));
+  // The monthly score gets its own row too, so every score for the month sits together in the Sheet.
+  if(hasScore)logToSheets({field1_label:'Name',field1_value:who+(TEST?' (TEST)':''),field2_label:'Score out of 10',field2_value:String(entry.score),field3_label:'Week',field3_value:entry.week},'To make it a 10: '+(entry.scoreWhy||'nothing written'),'Monthly Score');
   main.classList.add('out');await new Promise(r=>setTimeout(r,220));
   screen='done';render();main.scrollTop=0;requestAnimationFrame(()=>main.classList.remove('out'));
   $('home').classList.add('hide');$('bar').classList.remove('on');
 
-  let secs=20;const tick=setInterval(()=>{secs--;const el=$('lsec');if(!el){clearInterval(tick);return;}if(secs>0)el.textContent=secs;else{clearInterval(tick);const lb=el.parentNode;if(lb)lb.textContent='Nearly there';}},1000);
+  let secs=20;const tick=setInterval(()=>{secs--;const el=$('lsec');if(!el){clearInterval(tick);return;}if(secs>0)el.textContent=secs;else{clearInterval(tick);el.classList.add('sm');el.textContent='Nearly there';}},1000);
   let fb=null,failed=false;
   try{fb=await askFeedback(entry);}catch(e){failed=true;}
   clearInterval(tick);
-  const dm=$('dmsg');if(dm)dm.textContent='Thanks '+(auth==='no'?first(A.name):first(authName))+'. Really appreciate you being honest with it.';
+  const dm=$('dmsg');if(dm)dm.textContent="Really appreciate you being honest with it. You'll be getting your main feedback from Mark ASAP.";
+  const dt=$('dttl');if(dt)dt.textContent='Thanks '+(auth==='no'?first(A.name):first(authName));
+  const de=$('deb');if(de)de.textContent='YOUR INSTANT FEEDBACK';
   const finalPromise=(fb&&fb.promise)||entry.next;
   if(!TEST&&fb){
     try{localStorage.setItem(LASTKEY,JSON.stringify({week:entry.week,next:finalPromise,question:fb.question||''}));}catch(e){}
@@ -776,7 +845,7 @@ $('submit').onclick=async()=>{
   const af=$('after');
   if(af){
     let x='';
-    if(!(fb&&fb.hold))x+='<div class="pcard"><span class="k">YOUR PROMISE FOR NEXT WEEK</span><p>'+esc(finalPromise)+'</p></div>';
+    if(!(fb&&fb.hold))x+='<div class="pcard"><span class="k">YOUR PROMISE FOR NEXT WEEK</span><p>'+esc(finalPromise)+'</p></div>'+streakCard();
     if(fb&&fb.resource&&fb.resource.url){const pdf=/\.pdf$/i.test(fb.resource.url);
       x+='<a class="res" href="'+esc(fb.resource.url)+'"'+(pdf?' target="_blank" rel="noopener"':'')+'><span class="th">'+esc(fb.resource.kind||'GUIDE')+'</span><span class="rt"><b>'+esc(fb.resource.title)+'</b><span>'+esc(fb.resource.sub||'')+'</span></span></a>';}
     af.innerHTML=x;
