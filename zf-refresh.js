@@ -8,12 +8,35 @@
     var t=e.target.closest&&e.target.closest(SEL);if(!t)return;
     spin(t.matches('.bottom a')?(t.querySelector('svg')||t):t);
   },{passive:true});
-  // Let the tab icon finish its turn before the page changes
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('.bottom a');
-    if(!a||a.classList.contains('on')||e.metaKey||e.ctrlKey||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-    e.preventDefault();var h=a.href;setTimeout(function(){location.href=h;},320);
-  });
+  // Sliding pill: tap a tab and the highlight slides across to it, like Instagram
+  var bar=document.querySelector('nav.bottom');
+  if(bar){
+    var tabs=[].slice.call(bar.querySelectorAll('a'));
+    var pill=document.createElement('span');pill.className='zr-pill';bar.insertBefore(pill,bar.firstChild);
+    bar.classList.add('zr-has-pill');
+    var calm=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function place(i,anim){var a=tabs[i];if(!a||!a.offsetWidth)return;pill.style.transition=anim&&!calm?'':'none';pill.style.width=a.offsetWidth+'px';pill.style.transform='translate3d('+a.offsetLeft+'px,0,0)';pill.style.opacity='1';}
+    var cur=tabs.findIndex(function(a){return a.classList.contains('on');});
+    var from=-1;try{from=parseInt(sessionStorage.getItem('zr_tab_from'),10);sessionStorage.removeItem('zr_tab_from');}catch(e){}
+    function start(){
+      if(cur<0){pill.style.opacity='0';return;}
+      if(from>=0&&from!==cur&&tabs[from]){place(from,false);void pill.offsetWidth;requestAnimationFrame(function(){requestAnimationFrame(function(){place(cur,true);});});}
+      else place(cur,false);
+    }
+    if(document.readyState==='complete')start();else window.addEventListener('load',start);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place(cur,false);});
+    window.addEventListener('resize',function(){place(cur,false);});
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('.bottom a');
+      if(!a||e.metaKey||e.ctrlKey)return;
+      var i=tabs.indexOf(a);if(i===cur){e.preventDefault();return;}
+      e.preventDefault();
+      try{sessionStorage.setItem('zr_tab_from',String(cur));}catch(x){}
+      tabs.forEach(function(t){t.classList.remove('on');});a.classList.add('on');
+      place(i,true);cur=i;
+      var h=a.href;setTimeout(function(){location.href=h;},calm?0:360);
+    });
+  }
 })();
 
 /* iPhone: keep the bottom tab bar pinned.
