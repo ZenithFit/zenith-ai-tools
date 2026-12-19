@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your 2027 Vision Plan | Zenith Fit</title>
+<meta name="description" content="Your 2027 Vision Plan. About 5 minutes.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* 2027 Vision Plan (19 Dec 2026). Same look as the Friday check in v3. */
+:root{color-scheme:light only;--g:#3FD494;--ink:#111111;--dark:#0C0F11;--bg:#F4F6F5;--line:#E8ECEA;--body:#4A524E;--muted:#5A625E}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Inter Tight',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;position:relative}
+@media(min-width:520px){.app{box-shadow:0 0 0 1px rgba(12,15,17,.06),0 30px 80px rgba(12,15,17,.12)}}
+.hide{display:none!important}
+
+/* top bar */
+.top{flex-shrink:0;background:#000;padding:env(safe-area-inset-top,0px) 18px 0;height:calc(60px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:8px;display:block}
+.brand span{font-weight:600;font-size:13px;letter-spacing:.2em;color:#fff}
+.top-r{font-size:11px;font-weight:600;letter-spacing:.18em;color:#9AA39F;text-decoration:none;display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
+
+/* progress */
+.prog{flex-shrink:0;display:none;align-items:center;gap:12px;height:64px;padding:14px 20px 6px 14px;background-color:#0C0F11;background-image:radial-gradient(130% 95% at 92% 0%,rgba(63,212,148,.30),rgba(63,212,148,0) 62%);background-size:100% 420px;background-repeat:no-repeat}
+.prog.on{display:flex}
+.back{width:44px;height:44px;flex-shrink:0;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center}
+.segs{flex:1;display:flex;gap:4px}
+.segs b{flex:1;height:4px;border-radius:999px;background:rgba(255,255,255,.18);transition:background .3s}
+.segs b.d{background:#fff}
+.count{color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em;min-width:54px;text-align:right;font-variant-numeric:tabular-nums}
+.count i{font-style:normal;color:rgba(255,255,255,.5)}
+
+/* screen */
+.main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;transition:opacity .25s ease}
+.main.out{opacity:0}
+.screen{flex:1;display:flex;flex-direction:column;gap:16px;padding:22px 22px 20px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+h1,h2{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.01em}
+.help{font-size:15.5px;line-height:1.55;color:var(--body)}
+.qhead{margin:-22px -22px 4px;padding:12px 22px 28px;border-radius:0 0 30px 30px;display:flex;flex-direction:column;gap:12px;background-color:#0C0F11;background-image:radial-gradient(130% 95% at 92% 0%,rgba(63,212,148,.30),rgba(63,212,148,0) 62%);background-size:100% 420px;background-position:0 -64px;background-repeat:no-repeat;box-shadow:0 18px 40px rgba(12,15,17,.18)}
+.qhead h2{color:#fff!important;font-size:26px;line-height:1.08!important}
+.qhead .help{color:rgba(255,255,255,.78)}
+.qhead .eyebrow{color:rgba(255,255,255,.62)!important}
+
+/* answers */
+textarea.big{width:100%;min-height:150px;border:1px solid var(--line);border-radius:20px;background:#fff;padding:18px;font-size:16px;line-height:1.55;color:var(--ink);resize:none;box-shadow:0 8px 24px rgba(12,15,17,.06)}
+textarea.big.sm{min-height:104px}
+textarea::placeholder,input::placeholder{color:#7D8581}
+.field{display:flex;flex-direction:column;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.field input{width:100%;height:54px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 16px;font-size:16px;font-weight:400;color:var(--ink);box-shadow:0 4px 14px rgba(12,15,17,.04)}
+.ctx{font-size:14.5px;font-weight:500;color:var(--body);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:600;color:var(--ink);box-shadow:0 4px 14px rgba(12,15,17,.05);transition:transform .12s ease}
+.chip:active,.tile:active{transform:scale(.97)}
+.chip.on,.tile.on{background:var(--dark);color:#fff;border-color:var(--g);box-shadow:0 0 0 3px rgba(63,212,148,.22)}
+.tiles{display:flex;flex-direction:column;gap:10px}
+.tile{display:flex;flex-direction:column;gap:3px;text-align:left;min-height:62px;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(12,15,17,.06);color:var(--ink);transition:transform .12s ease}
+.tile b{font-size:16px;font-weight:600}
+.tile span{font-size:13.5px;line-height:1.4;opacity:.75}
+.date{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(12,15,17,.06)}
+.date .field input{box-shadow:none}
+.addpill{align-self:flex-start;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:600;color:var(--ink);box-shadow:0 4px 14px rgba(12,15,17,.05)}
+
+/* bottom bar */
+.bar{flex-shrink:0;display:none;flex-direction:column;gap:10px;padding:12px 22px calc(22px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(244,246,245,0) 0%,var(--bg) 30%)}
+.bar.on{display:flex}
+.bar.dk{background:var(--dark)}
+.glow{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;height:60px;padding:0 9px 0 28px;border:none;border-radius:999px;background:linear-gradient(180deg,#62E7AE 0%,#3FD494 55%,#2FC383 100%);color:var(--dark);font-weight:700;font-size:15px;letter-spacing:.1em;text-decoration:none;box-shadow:0 10px 28px rgba(63,212,148,.42),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .12s,opacity .2s}
+.glow:active{transform:scale(.98)}
+.glow:disabled{opacity:.45;cursor:default}
+.glow .arr{width:42px;height:42px;border-radius:999px;background:var(--dark);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.err{display:none;font-size:14.5px;font-weight:600;color:#B3261E;text-align:center}
+.err.on{display:block}
+
+/* welcome and done */
+.hero{flex:1;display:flex;color:#fff;background-color:#0C0F11}
+.hero.photo{background-image:linear-gradient(180deg,rgba(12,15,17,.10) 0%,rgba(12,15,17,.30) 28%,rgba(12,15,17,.86) 50%,#0C0F11 64%),url(vision-welcome.jpg?v=1);background-size:cover,100% auto;background-position:center,50% -70px;background-repeat:no-repeat}
+.hero.done{background-image:radial-gradient(130% 70% at 92% 0%,rgba(63,212,148,.30),rgba(63,212,148,0) 62%)}
+.hero .in{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;padding:40px 22px 30px}
+.hero.done .in{justify-content:center}
+.hero .eyebrow{color:rgba(255,255,255,.62)!important}
+.hero h1{font-size:54px;line-height:1;color:#fff}
+.hero p{font-size:17px;line-height:1.55;color:rgba(255,255,255,.86)}
+.hero .small{font-size:13.5px;color:rgba(255,255,255,.62)}
+@media(max-height:700px){.hero h1{font-size:44px}.hero p{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="zf-refresh.css?v=2">
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="brand" href="hq.html" aria-label="Zenith HQ"><img src="zf-logo.png" alt=""><span>ZENITH FIT</span></a>
+    <a class="top-r" href="hq.html">HQ</a>
+  </div>
+  <div class="prog" id="prog">
+    <button class="back" id="back" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="segs" id="segs" aria-hidden="true"></div>
+    <span class="count" id="count"></span>
+  </div>
+  <main class="main" id="main"></main>
+  <div class="bar" id="bar">
+    <button class="glow" id="next" type="button"><span id="nextTxt">NEXT</span><span class="arr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3FD494" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></button>
+    <div class="err" id="err" role="alert">That didn't send. Give it another go.</div>
+  </div>
+</div>
+
+<script>
+const API='https://zenith-fit.mark-5a5.workers.dev';
+const params=new URLSearchParams(location.search);
+const NAME=(params.get('name')||'').trim().replace(/\s+/g,' ').slice(0,60);
+const FIRST=NAME.split(' ')[0]||'';
+const EMAIL=(params.get('email')||'').trim().toLowerCase().slice(0,200);
+const TEST=params.has('test');
+// Progress is kept on this phone, per person, until they send it.
+const SAVEKEY='zf_vision2027_'+(EMAIL||FIRST.toLowerCase()||'anon');
+const ARROW='<span class="arr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3FD494" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>';
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+const A={vision:'',feel:[],feel_extra:'',goal:'',why:'',future_self:'',obstacles:[],obstacles_extra:'',ninety_days:'',
+  big_dates:[{what:'',when:''},{what:'',when:''}],changes:'',changes_detail:'',food:'',promise:'',from_mark:''};
+
+// The 12 questions, word for word from the brief.
+const Q=[
+  {label:'THE VISION',h:"Picture this: it's December 2027. Where do you want to be? What does that look like?",help:"How you look, how you feel, what you're doing that you weren't doing before.",
+    body:()=>area('vision','Paint the picture...')},
+  {label:'THE VISION',h:'How do you want to feel day to day?',help:'Pick as many as you like.',
+    body:()=>chips('feel',['Confident','Energetic','In control','Strong','Fit','Calm','Proud','Comfortable in my clothes','Something else'])+'<p class="ctx">Anything else you want to add?</p>'+area('feel_extra','A bit more...',true)},
+  {label:'THE GOAL',h:"What's your number one goal for 2027?",help:'If you only achieved one thing this year, what would it be?',
+    body:()=>line('goal','Your goal','One line is plenty...')},
+  {label:'THE GOAL',h:'Why does that matter to you?',help:'Go deeper than the first answer. The real reason is usually the second or third one.',
+    body:()=>area('why','The real reason...')},
+  {label:'THE GOAL',h:'Picture the version of you who hits that goal',help:'What do they do differently to you right now? Think about how they eat, how often they train, how they handle a busy week, a weekend away or a bad day.',
+    body:()=>area('future_self',"They're someone who...")},
+  {label:'THE PLAN',h:"What's most likely to get in the way, so we can plan for it?",help:'Pick as many as you like. Knowing it now means we can plan around it.',
+    body:()=>chips('obstacles',['Weekends','Evenings','Alcohol','Work','Family','Motivation dips','Holidays','Injuries','Stress','Something else'])+'<p class="ctx">Give me a bit of context if you want to.</p>'+area('obstacles_extra','A bit more context...',true)},
+  {label:'YOUR FIRST 90 DAYS',h:'By the end of March, what would make you proud?',help:'Think 90 days, not 12 months. What would you be made up with?',
+    body:()=>area('ninety_days','By the end of March...')},
+  {label:'THE PLAN',h:'Any big dates in 2027?',help:'Holidays, weddings, birthdays, events. Anything you want to be ready for.',
+    body:()=>A.big_dates.map((d,i)=>'<div class="date">'+
+      '<label class="field">What<input type="text" data-d="'+i+'" data-f="what" autocomplete="off" enterkeyhint="next" placeholder="Wedding, holiday, birthday..." value="'+esc(d.what)+'"></label>'+
+      '<label class="field">When<input type="text" data-d="'+i+'" data-f="when" autocomplete="off" enterkeyhint="done" placeholder="Month or date" value="'+esc(d.when)+'"></label></div>').join('')+
+      (A.big_dates.length<8?'<button type="button" class="addpill" id="addDate">+ Add another date</button>':'')},
+  {label:'YOUR TRAINING',h:'Anything changed with injuries, niggles or kit?',help:'',
+    body:()=>tiles('changes',[['same','Nope, all the same','Carry on as we are'],['changed',"Yes, something's changed",'Tell me below']])+area('changes_detail',"What's changed?",true)},
+  {label:'YOUR FOOD',h:'How do you want to handle food in 2027?',help:"No wrong answer. We'll build your plan around whatever you'll actually stick to.",
+    body:()=>tiles('food',[['keep','Keep it as it is',"What I'm doing now is working"],['track','Start tracking calories','Numbers in the app, logged daily'],['smart_plate','Go simpler with the Smart Plate','Photos and the plate, no numbers']])},
+  {label:'YOUR PROMISE',h:"What's the one promise you're making to yourself for 2027?",help:'Something you can keep every single day, even on your worst week.',
+    body:()=>area('promise','I promise myself that...',true)},
+  {label:'FROM ME',h:'Anything you really want from me this year?',help:'More pushing, more check ins on a certain day, help with something specific. Tell me.',
+    body:()=>area('from_mark','Anything at all...')},
+];
+
+let step=-1; // -1 welcome, 0 to 11 questions, 12 done
+let sending=false;
+
+function area(k,ph,sm){return '<textarea class="big'+(sm?' sm':'')+'" data-t="'+k+'" aria-label="'+esc(ph)+'" placeholder="'+esc(ph)+'">'+esc(A[k])+'</textarea>';}
+function line(k,label,ph){return '<label class="field">'+esc(label)+'<input type="text" data-t="'+k+'" autocomplete="off" enterkeyhint="done" placeholder="'+esc(ph)+'" value="'+esc(A[k])+'"></label>';}
+function chips(k,opts){return '<div class="chips">'+opts.map(v=>{const on=A[k].indexOf(v)>=0;return '<button type="button" class="chip'+(on?' on':'')+'" data-m="'+k+'" data-v="'+esc(v)+'" aria-pressed="'+on+'">'+esc(v)+'</button>';}).join('')+'</div>';}
+function tiles(k,opts){return '<div class="tiles">'+opts.map(o=>{const on=A[k]===o[0];return '<button type="button" class="tile'+(on?' on':'')+'" data-s="'+k+'" data-v="'+o[0]+'" aria-pressed="'+on+'"><b>'+esc(o[1])+'</b><span>'+esc(o[2])+'</span></button>';}).join('')+'</div>';}
+
+function save(){if(TEST||step>=12)return;try{localStorage.setItem(SAVEKEY,JSON.stringify({a:A,step:step,at:Date.now()}));}catch(e){}}
+function clearSave(){try{localStorage.removeItem(SAVEKEY);}catch(e){}}
+let resumed=false;
+try{const d=JSON.parse(localStorage.getItem(SAVEKEY)||'null');if(d&&d.a&&!TEST){Object.assign(A,d.a);if(!Array.isArray(A.big_dates)||!A.big_dates.length)A.big_dates=[{what:'',when:''},{what:'',when:''}];if(typeof d.step==='number'&&d.step>=0&&d.step<12){step=d.step;resumed=true;}}}catch(e){}
+
+const $=id=>document.getElementById(id);
+const main=$('main');
+
+function render(){
+  const q=step>=0&&step<12;
+  $('prog').classList.toggle('on',q);
+  $('bar').classList.add('on');
+  $('bar').classList.toggle('dk',!q);
+  $('err').classList.remove('on');
+  if(q){
+    $('segs').innerHTML=Q.map((_,i)=>'<b'+(i<=step?' class="d"':'')+'></b>').join('');
+    $('count').innerHTML=String(step+1).padStart(2,'0')+' <i>/ 12</i>';
+    const x=Q[step];
+    main.innerHTML='<div class="screen"><div class="qhead"><span class="eyebrow">'+x.label+'</span><h2>'+esc(x.h)+'</h2>'+(x.help?'<p class="help">'+esc(x.help)+'</p>':'')+'</div>'+x.body()+'</div>';
+    $('nextTxt').textContent=step===11?'SEND MY VISION PLAN':'NEXT';
+  }else if(step<0){
+    main.innerHTML='<div class="hero photo"><div class="in">'+
+      '<span class="eyebrow">YOUR 2027 VISION PLAN</span><h1>'+(FIRST?'Hey '+esc(FIRST):'Hey there')+'</h1>'+
+      "<p>Right, let's get 2027 planned. This is all about where you're going, not where you've been.</p>"+
+      "<p>It takes about 5 minutes. Some of it's one tap, and the bits where you write are worth a bit of thought.</p>"+
+      '<span class="small">Back to me by Wednesday 30th December.</span>'+
+      (TEST?'<span class="small">TEST MODE. Nothing here gets sent.</span>':'')+
+      '</div></div>';
+    $('nextTxt').textContent="LET'S GO";
+  }else{
+    main.innerHTML='<div class="hero done"><div class="in">'+
+      '<span class="eyebrow">DONE</span><h1>'+(FIRST?'All done, '+esc(FIRST):'All done')+'</h1>'+
+      "<p>Mark's going to use this to help build your personalised plan going into the new year.</p>"+
+      '<p>Thank you very much.</p></div></div>';
+    $('bar').innerHTML='<a class="glow" href="hq.html">BACK TO HQ'+ARROW+'</a>';
+  }
+  bind();
+}
+
+function bind(){
+  main.querySelectorAll('[data-t]').forEach(f=>{f.oninput=()=>{A[f.dataset.t]=f.value;save();};});
+  main.querySelectorAll('[data-d]').forEach(f=>{f.oninput=()=>{A.big_dates[+f.dataset.d][f.dataset.f]=f.value;save();};});
+  main.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.m,v=b.dataset.v,i=A[k].indexOf(v);
+    if(i>=0)A[k].splice(i,1);else A[k].push(v);
+    b.classList.toggle('on',i<0);b.setAttribute('aria-pressed',i<0);save();
+  });
+  main.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.s;A[k]=A[k]===b.dataset.v?'':b.dataset.v;
+    main.querySelectorAll('[data-s="'+k+'"]').forEach(x=>{const on=A[k]===x.dataset.v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});save();
+  });
+  const ad=$('addDate');
+  if(ad)ad.onclick=()=>{A.big_dates.push({what:'',when:''});save();render();const ins=main.querySelectorAll('[data-f="what"]');const last=ins[ins.length-1];if(last){last.scrollIntoView({block:'center'});last.focus();}};
+}
+
+function go(to){
+  const a=document.activeElement;if(a&&a.blur)a.blur();
+  main.classList.add('out');
+  setTimeout(()=>{step=to;save();render();main.scrollTop=0;requestAnimationFrame(()=>main.classList.remove('out'));},200);
+}
+
+function payload(){
+  const t=s=>String(s||'').trim();
+  return {name:NAME,email:EMAIL,vision:t(A.vision),feel:A.feel.slice(),feel_extra:t(A.feel_extra),goal:t(A.goal),why:t(A.why),
+    future_self:t(A.future_self),obstacles:A.obstacles.slice(),obstacles_extra:t(A.obstacles_extra),ninety_days:t(A.ninety_days),
+    big_dates:A.big_dates.map(d=>({what:t(d.what),when:t(d.when)})).filter(d=>d.what||d.when),
+    changes:A.changes,changes_detail:t(A.changes_detail),food:A.food,promise:t(A.promise),from_mark:t(A.from_mark)};
+}
+
+async function send(){
+  if(sending)return;
+  sending=true;
+  const btn=$('next');btn.disabled=true;$('nextTxt').textContent='SENDING...';$('err').classList.remove('on');
+  let ok=false;
+  try{
+    if(TEST){await new Promise(r=>setTimeout(r,600));ok=true;}
+    else{
+      const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),20000);
+      const r=await fetch(API+'/vision',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(payload())});
+      clearTimeout(tm);
+      const d=await r.json().catch(()=>({}));
+      ok=r.ok&&d.ok===true;
+    }
+  }catch(e){ok=false;}
+  sending=false;btn.disabled=false;
+  if(ok){clearSave();go(12);}
+  else{$('nextTxt').textContent='SEND MY VISION PLAN';$('err').classList.add('on');}
+}
+
+$('next').onclick=()=>{
+  if(step<0)go(0);
+  else if(step<11)go(step+1);
+  else if(step===11)send();
+};
+$('back').onclick=()=>{if(step>0)go(step-1);else if(step===0)go(-1);};
+
+// Coming back part way through: straight back to where they left off.
+render();
+</script>
+<script src="zf-refresh.js?v=3" defer></script>
+</body>
+</html>
