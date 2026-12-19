@@ -40,6 +40,170 @@
   </div>
 </section>
 
+<!-- ========== Weekly video from Mark (replaces the quote at the top while it's live) ==========
+     Each week: drop the new mp4 and cover in, then change ZF_WEEKLY below. Times are UK time written as UTC (fine Oct to Mar, use +01:00 in summer).
+     Outside the from/until window the normal quote card shows. Add ?weekly=preview to the HQ link to see it early. -->
+<script>
+window.ZF_WEEKLY={
+  id:'2026-12-21',
+  from:'2026-12-21T06:45:00Z',
+  until:'2026-12-28T06:45:00Z',
+  title:'Christmas week',
+  len:'2:02',
+  video:'weekly-2026-12-21.mp4',
+  cover:'weekly-2026-12-21-cover.jpg',
+  poster:'weekly-2026-12-21-first.jpg',
+  guide:{title:'The Christmas Smart Plate',sub:'Your plate for Christmas week. 4 pages.',href:'christmas-smart-plate.pdf'}
+};
+</script>
+<style>
+#fx-home.wv-on{display:block!important;min-height:0!important}
+#fx-home.wv-on .fx-photo,#fx-home.wv-on .fx-msg{display:none!important}
+.wv{position:relative;width:100%;aspect-ratio:1080/880;overflow:hidden;background:#0C0F11;margin:0 auto;transition:aspect-ratio .45s cubic-bezier(.32,.72,0,1)}
+.wv-cover,.wv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.wv-cover{object-position:50% 30%;transition:opacity .3s}
+.wv video{opacity:0;background:#0C0F11;transition:opacity .3s}
+.wv::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,15,17,.2) 0%,rgba(12,15,17,0) 25%,rgba(12,15,17,0) 55%,#0C0F11 100%);transition:opacity .3s}
+.wv-tap{position:absolute;inset:0;z-index:2;border:0;background:transparent;padding:0;cursor:pointer}
+.wv-chip{position:absolute;z-index:3;top:14px;left:14px;display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);color:#fff;font:600 11px 'Inter Tight',sans-serif;letter-spacing:.16em;pointer-events:none}
+.wv-chip i{width:7px;height:7px;border-radius:50%;background:#3FD494;box-shadow:0 0 0 3px rgba(63,212,148,.25)}
+.wv.seen .wv-chip i{display:none}
+.wv-len{position:absolute;z-index:3;top:14px;right:14px;height:30px;padding:0 11px;border-radius:999px;background:rgba(12,15,17,.55);color:#fff;font:600 12px 'Inter Tight',sans-serif;display:flex;align-items:center;pointer-events:none}
+.wv-play{position:absolute;z-index:3;left:50%;top:48%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);pointer-events:none;transition:opacity .2s}
+.wv-play::after{content:"";margin-left:5px;border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.wv:not(.on) .wv-ctl,.wv:not(.on) .wv-x{display:none!important}
+.wv-btn{width:40px;height:40px;flex-shrink:0;border-radius:50%;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;cursor:pointer;padding:0}
+.wv-x{position:absolute;z-index:4;top:14px;right:14px}
+.wv-ctl{position:absolute;z-index:4;left:14px;right:14px;bottom:14px;align-items:center;gap:10px}
+.wv-bar{flex:1;height:22px;display:flex;align-items:center;cursor:pointer;border:0;background:none;padding:0}
+.wv-bar span{display:block;width:100%;height:4px;border-radius:9px;background:rgba(255,255,255,.28);overflow:hidden}
+.wv-bar b{display:block;height:100%;width:0;background:#3FD494;border-radius:9px}
+.wv-t{color:#fff;font:600 12px 'Inter Tight',sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wv.on{aspect-ratio:9/16}
+.wv.on .wv-cover{opacity:0}
+.wv.on video{opacity:1}
+.wv.on::after{background:linear-gradient(180deg,rgba(12,15,17,.35) 0%,rgba(12,15,17,0) 14%,rgba(12,15,17,0) 84%,rgba(12,15,17,.6) 100%)}
+.wv.on .wv-len{display:none}
+.wv.on .wv-ctl{display:flex}
+.wv.on .wv-x{display:grid}
+.wv.on .wv-play{opacity:0}
+.wv.on.paused .wv-play{opacity:1}
+.wv-txt{position:relative;z-index:1;padding:2px 20px 6px;color:#fff}
+.wv-txt p{margin:0;font:600 11px 'Inter Tight',sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.66)}
+.wv-txt h2{margin:8px 0 6px!important;font:800 32px/1 'Inter Tight',sans-serif!important;letter-spacing:-.045em!important;color:#fff!important;text-transform:none!important}
+.wv-txt .wv-sub{font:500 15px/1.4 'Inter Tight',sans-serif;color:rgba(255,255,255,.8)}
+.wv-done{color:#3FD494;font-weight:700}
+@media(min-width:700px){.wv{max-width:560px}.wv.on{max-width:min(100%,calc(78vh * 9 / 16))}}
+.sp{display:flex;align-items:center;gap:14px;margin:14px 0;padding:14px 14px 14px 16px;background:#fff;border-radius:20px;box-shadow:0 1px 0 rgba(17,17,17,.04),0 8px 24px rgba(12,15,17,.06);text-decoration:none;color:#111}
+.sp-ic{flex-shrink:0;width:46px;height:46px;border-radius:14px;background:#7A1E24;display:grid;place-items:center}
+.sp b{display:block;font:700 16px 'Inter Tight',sans-serif;letter-spacing:-.01em}
+.sp small{display:block;margin-top:2px;font:500 13.5px 'Inter Tight',sans-serif;color:#5A625E}
+.sp em{margin-left:auto;flex-shrink:0;font-style:normal;height:36px;padding:0 16px;border-radius:999px;background:#0E1113;color:#fff;display:flex;align-items:center;font:700 13.5px 'Inter Tight',sans-serif}
+.wv-ov{position:fixed;inset:0;z-index:400;background:rgba(12,15,17,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
+.wv-ov.in{opacity:1}
+.wv-sheet{width:100%;max-width:520px;background:#0C0F11;background-image:radial-gradient(120% 80% at 90% 0%,rgba(63,212,148,.28),rgba(63,212,148,0) 60%);border-radius:28px 28px 0 0;padding:14px 22px calc(26px + env(safe-area-inset-bottom,0px));color:#fff;transform:translateY(30px);transition:transform .35s cubic-bezier(.32,.72,0,1)}
+.wv-ov.in .wv-sheet{transform:none}
+.wv-grab{width:40px;height:5px;border-radius:9px;background:rgba(255,255,255,.25);margin:0 auto 18px}
+.wv-row{display:flex;gap:16px;align-items:center}
+.wv-th{flex-shrink:0;width:104px;height:104px;border-radius:16px;background:#222 50% 30%/cover no-repeat;position:relative;overflow:hidden}
+.wv-th::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-40%,-50%);border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
+.wv-sheet .k{margin:0;font:600 11px 'Inter Tight',sans-serif;letter-spacing:.2em;color:rgba(255,255,255,.62)}
+.wv-sheet h3{margin:8px 0 6px;font:800 26px/1.04 'Inter Tight',sans-serif;letter-spacing:-.04em;color:#fff;text-transform:none}
+.wv-sheet .s{margin:0;font:500 15px/1.45 'Inter Tight',sans-serif;color:rgba(255,255,255,.78)}
+.wv-go{margin-top:22px;width:100%;height:60px;border:0;border-radius:999px;display:flex;align-items:center;justify-content:space-between;padding:0 9px 0 28px;background:linear-gradient(180deg,#62E7AE,#3FD494 55%,#2FC383);color:#0C0F11;font:700 15px 'Inter Tight',sans-serif;letter-spacing:.1em;box-shadow:0 10px 28px rgba(63,212,148,.42);cursor:pointer}
+.wv-go span{width:42px;height:42px;border-radius:50%;background:#0C0F11;display:grid;place-items:center}
+.wv-go span::after{content:"";margin-left:4px;border-left:12px solid #3FD494;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.wv-later{display:block;margin:14px auto 0;padding:8px 16px;background:none;border:0;color:rgba(255,255,255,.72);font:600 14px 'Inter Tight',sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.wv,.wv-sheet,.wv-ov{transition:none}}
+</style>
+<script>
+(function(){
+  var W=window.ZF_WEEKLY;if(!W||!W.video)return;
+  var now=Date.now(),preview=/[?&]weekly=preview/.test(location.search);
+  if(!preview&&(now<Date.parse(W.from)||now>=Date.parse(W.until)))return;
+  var home=document.getElementById('fx-home');if(!home)return;
+  var API='https://zenith-fit.mark-5a5.workers.dev',TOOL='Weekly Video Watched';
+  var KEY='zf_wv_'+W.id,SKEY='zf_wv_sheet_'+W.id;
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  var seen=ls(KEY)==='1';
+  var ICON_PAUSE='<svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>';
+  var ICON_PLAY='<svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+  var ICON_SOUND='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/></svg>';
+  var ICON_MUTE='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>';
+
+  home.classList.add('wv-on');
+  var wrap=document.createElement('div');
+  wrap.innerHTML='<div class="wv'+(seen?' seen':'')+'" id="wv">'+
+    '<img class="wv-cover" src="'+esc(W.cover)+'" alt="">'+
+    '<video playsinline webkit-playsinline preload="none" poster="'+esc(W.poster||W.cover)+'" src="'+esc(W.video)+'"></video>'+
+    '<button type="button" class="wv-tap" id="wvTap" aria-label="Play this week\u2019s video from Mark"></button>'+
+    '<span class="wv-chip"><i></i><span id="wvChip">'+(seen?'WATCHED':'NEW')+'</span></span>'+
+    '<span class="wv-len">'+esc(W.len)+'</span><span class="wv-play" aria-hidden="true"></span>'+
+    '<button type="button" class="wv-btn wv-x" id="wvX" aria-label="Close the video"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+
+    '<div class="wv-ctl"><button type="button" class="wv-btn" id="wvPP" aria-label="Pause">'+ICON_PAUSE+'</button>'+
+    '<button type="button" class="wv-bar" id="wvBar" aria-label="Skip to a point in the video"><span><b id="wvFill"></b></span></button>'+
+    '<span class="wv-t" id="wvT">0:00 / '+esc(W.len)+'</span>'+
+    '<button type="button" class="wv-btn" id="wvM" aria-label="Mute">'+ICON_SOUND+'</button></div>'+
+    '</div><div class="wv-txt"><p>THIS WEEK FROM MARK</p><h2>'+esc(W.title)+'</h2><div class="wv-sub" id="wvSub"></div></div>';
+  home.insertBefore(wrap,home.firstChild);
+  if(W.guide&&W.guide.href){
+    home.insertAdjacentHTML('afterend','<a class="sp" href="'+esc(W.guide.href)+'" target="_blank" rel="noopener"><span class="sp-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><span><b>'+esc(W.guide.title)+'</b><small>'+esc(W.guide.sub)+'</small></span><em>Open</em></a>');
+  }
+  var box=document.getElementById('wv'),v=box.querySelector('video'),sub=document.getElementById('wvSub');
+  function setSub(){sub.innerHTML=seen?'<span class="wv-done">\u2713 Watched</span> Tap to watch again':esc(W.len.split(':')[0])+' minutes. Watch this before you start the week.';}
+  setSub();
+  function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+  function markSeen(){
+    if(seen)return;seen=true;ls(KEY,'1');box.classList.add('seen');document.getElementById('wvChip').textContent='WATCHED';setSub();
+    var t=ls('zenith_token');
+    if(t)fetch(API+'/entries',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+t},body:JSON.stringify({tool:TOOL,data:{id:W.id,title:W.title}})}).catch(function(){});
+  }
+  function open(){
+    box.classList.add('on');box.classList.remove('paused');
+    var p=v.play();if(p&&p.catch)p.catch(function(){box.classList.add('paused');});
+  }
+  function close(){v.pause();box.classList.remove('on','paused');}
+  document.getElementById('wvTap').onclick=function(){
+    if(!box.classList.contains('on')){open();return;}
+    if(v.paused){v.play();}else{v.pause();}
+  };
+  document.getElementById('wvX').onclick=close;
+  document.getElementById('wvPP').onclick=function(){if(v.paused)v.play();else v.pause();};
+  document.getElementById('wvM').onclick=function(){v.muted=!v.muted;this.innerHTML=v.muted?ICON_MUTE:ICON_SOUND;this.setAttribute('aria-label',v.muted?'Unmute':'Mute');};
+  document.getElementById('wvBar').onclick=function(e){var r=this.getBoundingClientRect();if(v.duration)v.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*v.duration;};
+  v.addEventListener('play',function(){box.classList.remove('paused');var b=document.getElementById('wvPP');b.innerHTML=ICON_PAUSE;b.setAttribute('aria-label','Pause');});
+  v.addEventListener('pause',function(){if(box.classList.contains('on'))box.classList.add('paused');var b=document.getElementById('wvPP');b.innerHTML=ICON_PLAY;b.setAttribute('aria-label','Play');});
+  v.addEventListener('timeupdate',function(){
+    if(v.duration){document.getElementById('wvFill').style.width=(100*v.currentTime/v.duration)+'%';document.getElementById('wvT').textContent=fmt(v.currentTime)+' / '+fmt(v.duration);if(v.currentTime/v.duration>=.85)markSeen();}
+  });
+  v.addEventListener('ended',function(){markSeen();close();v.currentTime=0;});
+
+  // Watched on another phone? Check the account so the NEW tag and the pop up don't show again
+  var tok=ls('zenith_token');
+  var synced=tok?fetch(API+'/entries?tool='+encodeURIComponent(TOOL)+'&limit=20',{headers:{'Authorization':'Bearer '+tok}}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+    var hit=d&&d.entries&&d.entries.some(function(e){var x=e.data;if(typeof x==='string'){try{x=JSON.parse(x);}catch(err){x={};}}return x&&x.id===W.id;});
+    if(hit&&!seen){seen=true;ls(KEY,'1');box.classList.add('seen');document.getElementById('wvChip').textContent='WATCHED';setSub();}
+  }).catch(function(){}):Promise.resolve();
+
+  // First open of the week: one pop up, only if not watched, and never on top of the welcome video
+  synced.then(function(){
+    if(seen||ls(SKEY)==='1'||ls('zf_welcome_seen')!=='1')return;
+    ls(SKEY,'1');
+    var ov=document.createElement('div');ov.className='wv-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','wvH');
+    ov.innerHTML='<div class="wv-sheet"><div class="wv-grab"></div><div class="wv-row"><div class="wv-th" style="background-image:url('+esc(W.cover)+')"></div><div><p class="k">MARK\u2019S MESSAGE FOR THE WEEK</p><h3 id="wvH">Watch this before you start the week</h3><p class="s">'+esc(W.title)+'. '+esc(W.len.split(':')[0])+' minutes.</p></div></div>'+
+      '<button type="button" class="wv-go" id="wvGo">WATCH NOW<span></span></button><button type="button" class="wv-later" id="wvLater">Later</button></div>';
+    document.body.appendChild(ov);
+    requestAnimationFrame(function(){ov.classList.add('in');});
+    function shut(){ov.classList.remove('in');setTimeout(function(){ov.remove();},260);}
+    document.getElementById('wvLater').onclick=shut;
+    ov.addEventListener('click',function(e){if(e.target===ov)shut();});
+    document.getElementById('wvGo').onclick=function(){shut();box.scrollIntoView({block:'start',behavior:'smooth'});open();};
+    setTimeout(function(){var g=document.getElementById('wvGo');if(g)g.focus();},350);
+  });
+})();
+</script>
+
 <section class="tx-call" id="tx-call" style="display:none" aria-label="Your monthly review">
   <p class="tx-k">Zenith Transformation</p>
   <h2 class="tx-h">Your monthly review</h2>
