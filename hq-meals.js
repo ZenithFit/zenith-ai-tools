@@ -51,12 +51,44 @@ function render(){
   $('mgPH').textContent=fmt(st.level)+' calories \u00b7 '+(st.diet==='standard'?'Standard':NAME[st.diet]);
   var dn={standard:'Standard',vegetarian:'Vegetarian',vegan:'Vegan'}[st.diet];$('mgPdf').href='Meal-Guide-'+st.level+'-'+dn+'.pdf';$('mgPdf').setAttribute('download','Zenith Fit '+st.level+' '+dn+' Meal Guide.pdf');
   document.title=fmt(st.level)+' calorie guide | Zenith HQ';
+  if($('mgShop'))shop();
 }
 $('mgLevels').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.level=+b.getAttribute('data-l');lset('zf_meal_level',st.level);chips();render();});
 $('mgDiet').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.diet=b.getAttribute('data-d');lset('zf_meal_diet',st.diet);chips();render();});
 $('mgDays').addEventListener('click',function(e){var b=e.target.closest('.mg-rb');if(!b)return;var c=b.nextElementSibling,o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true');c.hidden=o;});
 $('mgAvoid').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.getAttribute('data-a'),i=avoid.indexOf(a);if(i>=0)avoid.splice(i,1);else avoid.push(a);lset('zf_meal_avoid',avoid.join(','));render();});
 $('mgTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.day=+b.getAttribute('data-i');render();});
+/* Shopping list: everything across the 3 days, after swaps and foods I don't eat. Ticks saved per guide on this phone. */
+var SN={'bacon medallions':'bacon medallion','bagel thins':'bagel thin','eggs':'egg','rice cakes':'rice cake','slices wholemeal toast':'slice wholemeal toast','wholemeal pittas':'wholemeal pitta','wholemeal wraps':'wholemeal wrap','frozen berries':'berries','veg':'mixed veg'};
+var SL={'bacon medallion':['Bacon medallions'],'bagel thin':['Bagel thins'],'egg':['Eggs'],'rice cake':['Rice cakes'],'slice wholemeal toast':['Wholemeal bread','slices'],'wholemeal pitta':['Wholemeal pittas'],'wholemeal wrap':['Wholemeal wraps'],'tin of tuna':['Tins of tuna'],'berries':['Berries, fresh or frozen'],'protein yoghurt':['Protein yoghurts'],'apple':['Apples'],'medium banana':['Bananas'],'light hot chocolate':['Light hot chocolate sachets']};
+var AI=[['Meat, fish and veggie protein',/chicken|beef|mince|bacon|tuna|salmon|tofu|tempeh|seitan|quorn|edamame/],['Dairy and eggs',/^(?!.*(peanut|coconut)).*(egg|milk|yoghurt|cheese|skyr|cottage|feta|halloumi|hummus)/],['Fruit and veg',/berr|apple|banana|veg|salad|spinach|mushroom|potato/],['Bread and cupboard',/./]];
+var tick={};try{tick=JSON.parse(ls('zf_shop_ticks')||'{}')}catch(e){tick={}}
+function skey(){return st.diet+'-'+st.level}
+function shopItems(){
+  var days=D.guides[skey()]||[],map={},order=[];
+  days.forEach(function(d,i){d.meals.forEach(function(o){var m=resolve(i,o).m;m.desc.split(/,\s*/).forEach(function(x){
+    x=x.trim();if(!x)return;var r=x.match(/^(\d+(?:\.\d+)?)\s*(g|ml|kg)?\s+(.*)$/i),q=r?+r[1]:0,u=r?(r[2]||'').toLowerCase():'',n=(r?r[3]:x).replace(/\(dry\)/i,'').trim().toLowerCase();
+    n=SN[n]||n;var k=n+'|'+u;if(!map[k]){map[k]={n:n,u:u,q:0};order.push(k)}map[k].q+=q;});});});
+  var G=AI.map(function(a){return{t:a[0],r:a[1],it:[]}});
+  order.forEach(function(k){var it=map[k];for(var i=0;i<G.length;i++)if(G[i].r.test(it.n)){G[i].it.push(it);break}});
+  return G.filter(function(g){return g.it.length});
+}
+function label(it){var L=SL[it.n];if(L)return L[0];var s=it.n.replace(/\bgreek\b/,'Greek');return s.charAt(0).toUpperCase()+s.slice(1)}
+function amt(it){if(!it.q)return'';if(it.u==='g'||it.u==='ml'){return it.q>=1000?(Math.round(it.q/100)/10)+(it.u==='g'?'kg':'l'):it.q+it.u}var L=SL[it.n];return L&&L[1]?it.q+' '+L[1]:'x'+it.q}
+function shop(){
+  var G=shopItems(),t=tick[skey()]||{},n=0;
+  $('mgShopList').innerHTML=G.map(function(g){return '<div class="mg-sg"><h5>'+esc(g.t)+'</h5>'+g.it.map(function(it){n++;var id=it.n+'|'+it.u;return '<button type="button" class="mg-si" data-k="'+esc(id)+'" aria-pressed="'+(!!t[id])+'"><i></i><span>'+esc(label(it))+'</span><em>'+esc(amt(it))+'</em></button>'}).join('')+'</div>'}).join('');
+  $('mgShopSub').textContent=n+' items for '+fmt(st.level)+' calories, '+NAME[st.diet].toLowerCase();
+}
+$('mgShopList').addEventListener('click',function(e){var b=e.target.closest('.mg-si');if(!b)return;var k=b.getAttribute('data-k'),s=skey(),on=b.getAttribute('aria-pressed')!=='true';tick[s]=tick[s]||{};if(on)tick[s][k]=1;else delete tick[s][k];b.setAttribute('aria-pressed',on);lset('zf_shop_ticks',JSON.stringify(tick));});
+$('mgShopClear').addEventListener('click',function(){delete tick[skey()];lset('zf_shop_ticks',JSON.stringify(tick));shop();});
+$('mgShopCopy').addEventListener('click',function(){
+  var txt='Shopping list, '+fmt(st.level)+' calories\n'+shopItems().map(function(g){return '\n'+g.t+'\n'+g.it.map(function(it){var a=amt(it);return '- '+label(it)+(a?' ('+a+')':'')}).join('\n')}).join('\n');
+  var b=this,done=function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy list'},1800)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,function(){fb()})}else fb();
+  function fb(){var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
+});
+
 chips();render();
 /* Assigned guide: Mark sets a "Meal Guide" entry {level,diet} on the client's account. Latest wins. ?all=1 always shows the picker. */
 var t=ls('zenith_token'),API='https://zenith-fit.mark-5a5.workers.dev';
