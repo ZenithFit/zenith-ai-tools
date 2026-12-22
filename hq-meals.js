@@ -26,6 +26,7 @@ function render(){
   $('mgVegNote').textContent=st.diet==='vegetarian'?' Check your cheese is vegetarian (no animal rennet), most supermarket own brands are.':st.diet==='vegan'?' Check your bread, wraps and dark chocolate say vegan on the pack. Plant protein is lower than meat, so the protein powder and soya yoghurt are doing a lot of work here.':'';
   if(st.mine){$('mgMineT').textContent=fmt(st.level)+' calories';$('mgMineD').textContent=NAME[st.diet]==='Everything'?'Your guide':NAME[st.diet];}
   $('mgPH').textContent=fmt(st.level)+' calories \u00b7 '+(st.diet==='standard'?'Standard':NAME[st.diet]);
+  var dn={standard:'Standard',vegetarian:'Vegetarian',vegan:'Vegan'}[st.diet];$('mgPdf').href='Meal-Guide-'+st.level+'-'+dn+'.pdf';$('mgPdf').setAttribute('download','Zenith Fit '+st.level+' '+dn+' Meal Guide.pdf');
   document.title=fmt(st.level)+' calorie guide | Zenith HQ';
 }
 $('mgLevels').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.level=+b.getAttribute('data-l');lset('zf_meal_level',st.level);chips();render();});
