@@ -15,16 +15,39 @@ function chips(){
   $('mgLevels').innerHTML=LV.map(function(l){return '<button data-l="'+l+'"'+(l===st.level?' class="on"':'')+'>'+fmt(l)+'</button>'}).join('');
   [].forEach.call($('mgDiet').children,function(b){b.classList.toggle('on',b.getAttribute('data-d')===st.diet)});
 }
+var AV=[['eggs','Eggs'],['fish','Fish'],['dairy','Dairy'],['pork','Pork'],['beef','Beef'],['chicken','Chicken or turkey'],['mushrooms','Mushrooms'],['peanuts','Peanut butter'],['soya','Tofu or soya']];
+var avoid=(ls('zf_meal_avoid')||'').split(',').filter(Boolean);
+var ALLOW={standard:['standard','vegetarian','vegan'],vegetarian:['vegetarian','vegan'],vegan:['vegan']};
+function ok(m){return !(m.tags||[]).some(function(t){return avoid.indexOf(t)>=0})}
+function pool(slot){var seen={},out=[];ALLOW[st.diet].forEach(function(d){(D.guides[d+'-'+st.level]||[]).forEach(function(day){day.meals.forEach(function(m){if(m.slot===slot&&!seen[m.title]){seen[m.title]=1;out.push(m)}})})});return out}
+function resolve(i,orig){
+  var P=pool(orig.slot);
+  if(ok(orig)) return {m:orig,sw:false,auto:false};
+  var c=P.filter(ok).sort(function(x,y){return Math.abs(x.k-orig.k)-Math.abs(y.k-orig.k)})[0];
+  return c?{m:c,sw:true,auto:true}:{m:orig,sw:false,auto:false,warn:true};
+}
+function avoidRow(){
+  $('mgAvoid').innerHTML=AV.map(function(a){return '<button data-a="'+a[0]+'" aria-pressed="'+(avoid.indexOf(a[0])>=0)+'">'+esc(a[1])+'</button>'}).join('');
+  $('mgAvoidN').textContent=avoid.length?'We\u2019ve swapped out anything with '+avoid.map(function(x){for(var i=0;i<AV.length;i++)if(AV[i][0]===x)return AV[i][1].toLowerCase()}).join(', ')+'.':'Tick anything you don\u2019t eat and we\u2019ll swap it out for you.';
+}
+function mealHTML(i,orig){
+  var r=resolve(i,orig),m=r.m,R=(window.ZF_RECIPES||{})[m.title];
+  return '<div class="mg-m'+(r.sw?' sw':'')+'"><div class="mg-slot">'+esc(m.slot)+(r.sw?'<span class="mg-swt">Swapped</span>':'')+'</div><div class="mg-mb"><h4>'+esc(m.title)+'</h4><p>'+esc(m.desc)+'</p>'+(r.warn?'<p class="mg-warn">Contains something you don\u2019t eat. Use the swaps below or Create a Meal.</p>':'')+
+  (R?'<button class="mg-rb" aria-expanded="false"><span>How to make it</span><em>'+esc(R.t)+'</em><i></i></button><div class="mg-rc" hidden><ol>'+R.s.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'+(R.tip?'<p class="mg-tip"><b>Tip</b>'+esc(R.tip)+'</p>':'')+'</div>':'')+
+  '</div><div class="mg-n"><b>'+m.k+'</b><span>'+m.p+'g protein</span></div></div>';
+}
 function render(){
   var days=D.guides[st.diet+'-'+st.level]; if(!days) return;
+  avoidRow();
+  var tp=0;
   $('mgDays').innerHTML=days.map(function(d,i){
-    return '<section class="mg-day'+(i===st.day?' on':'')+'"><div class="mg-dh"><h3>Day '+(i+1)+'</h3><div class="mg-pills"><span class="g">'+fmt(d.k)+' cals</span><span>'+d.p+'g protein</span></div></div>'+
-    d.meals.map(function(m){var R=(window.ZF_RECIPES||{})[m.title];return '<div class="mg-m"><div class="mg-slot">'+esc(m.slot)+'</div><div class="mg-mb"><h4>'+esc(m.title)+'</h4><p>'+esc(m.desc)+'</p>'+(R?'<button class="mg-rb" aria-expanded="false"><span>How to make it</span><em>'+esc(R.t)+'</em><i></i></button><div class="mg-rc" hidden><ol>'+R.s.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'+(R.tip?'<p class="mg-tip"><b>Tip</b>'+esc(R.tip)+'</p>':'')+'</div>':'')+'</div><div class="mg-n"><b>'+m.k+'</b><span>'+m.p+'g protein</span></div></div>'}).join('')+'</section>';
+    var ms=d.meals.map(function(o){return resolve(i,o).m}),K=ms.reduce(function(a,m){return a+m.k},0),P=ms.reduce(function(a,m){return a+m.p},0);tp+=P;
+    return '<section class="mg-day'+(i===st.day?' on':'')+'"><div class="mg-dh"><h3>Day '+(i+1)+'</h3><div class="mg-pills"><span class="g">'+fmt(K)+' cals</span><span>'+P+'g protein</span></div></div>'+d.meals.map(function(o){return mealHTML(i,o)}).join('')+'</section>';
   }).join('');
   [].forEach.call($('mgTabs').children,function(b,i){b.classList.toggle('on',i===st.day)});
   $('mgSwaps').innerHTML=D.swaps[st.diet].map(function(g){return '<div class="mg-sw"><h4>'+esc(g[0])+'</h4>'+g[1].map(function(r){return '<div class="mg-sr">'+esc(r[0])+'<span>'+r[1]+' cals &middot; '+r[2]+'g protein</span></div>'}).join('')+'</div>'}).join('');
   $('mgVegNote').textContent=st.diet==='vegetarian'?' Check your cheese is vegetarian (no animal rennet), most supermarket own brands are.':st.diet==='vegan'?' Check your bread, wraps and dark chocolate say vegan on the pack. Plant protein is lower than meat, so the protein powder and soya yoghurt are doing a lot of work here.':'';
-  $('mgHeroN').textContent=fmt(st.level);$('mgHeroP').textContent=Math.round(days.reduce(function(a,d){return a+d.p},0)/days.length)+'g';$('mgHeroD').textContent=NAME[st.diet];$('mgHeroTag').textContent=st.mine?'Set by Mark':'Your guide';$('mgChange').hidden=!st.mine;
+  $('mgHeroN').textContent=fmt(st.level);$('mgHeroP').textContent=Math.round(tp/days.length)+'g';$('mgHeroD').textContent=NAME[st.diet];$('mgHeroTag').textContent=st.mine?'Set by Mark':'Your guide';$('mgChange').hidden=!st.mine;
   $('mgPH').textContent=fmt(st.level)+' calories \u00b7 '+(st.diet==='standard'?'Standard':NAME[st.diet]);
   var dn={standard:'Standard',vegetarian:'Vegetarian',vegan:'Vegan'}[st.diet];$('mgPdf').href='Meal-Guide-'+st.level+'-'+dn+'.pdf';$('mgPdf').setAttribute('download','Zenith Fit '+st.level+' '+dn+' Meal Guide.pdf');
   document.title=fmt(st.level)+' calorie guide | Zenith HQ';
@@ -32,6 +55,7 @@ function render(){
 $('mgLevels').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.level=+b.getAttribute('data-l');lset('zf_meal_level',st.level);chips();render();});
 $('mgDiet').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.diet=b.getAttribute('data-d');lset('zf_meal_diet',st.diet);chips();render();});
 $('mgDays').addEventListener('click',function(e){var b=e.target.closest('.mg-rb');if(!b)return;var c=b.nextElementSibling,o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',o?'false':'true');c.hidden=o;});
+$('mgAvoid').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var a=b.getAttribute('data-a'),i=avoid.indexOf(a);if(i>=0)avoid.splice(i,1);else avoid.push(a);lset('zf_meal_avoid',avoid.join(','));render();});
 $('mgTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;st.day=+b.getAttribute('data-i');render();});
 chips();render();
 /* Assigned guide: Mark sets a "Meal Guide" entry {level,diet} on the client's account. Latest wins. ?all=1 always shows the picker. */
