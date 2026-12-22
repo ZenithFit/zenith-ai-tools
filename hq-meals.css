@@ -1,5 +1,5 @@
 .mg{--mgd:#15191C}
-.mg-mine[hidden],.mg-pick[hidden]{display:none!important}
+.mg-pick[hidden],.mg-ghost[hidden]{display:none!important}
 .mg-mine{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:radial-gradient(320px 220px at 105% -20%,rgba(63,212,148,.28),rgba(63,212,148,0) 65%),linear-gradient(165deg,#15191C,#0C0F11);color:#fff;border-radius:24px;padding:22px 24px;margin:18px 0 6px}
 .mg-mine-l small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9FDCBF}
 .mg-mine-l b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:6px}
@@ -59,11 +59,33 @@
   .mg-mine-l b{font-size:26px}
   .mg-chips button{min-width:0;flex:1 0 calc(25% - 8px);padding:10px 6px}
 }
+.mg-rb{display:inline-flex;align-items:center;gap:8px;margin-top:10px;border:1px solid #CFE9DC;background:#EEF8F3;color:#0F7D55;border-radius:999px;padding:7px 12px 7px 14px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer}
+.mg-rb em{font-style:normal;font-weight:600;color:#4B8F72;font-size:12.5px}
+.mg-rb i{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.mg-rb[aria-expanded="true"] i{transform:rotate(-135deg) translateY(-1px)}
+.mg-rc{margin-top:10px;background:#F6F8F7;border-radius:16px;padding:14px 16px 14px 14px}
+.mg-rc ol{margin:0;padding-left:22px;color:#2B3330;font-size:14.5px;line-height:1.5}
+.mg-rc li{margin:0 0 8px;padding-left:4px}
+.mg-rc li::marker{color:#1E9E68;font-weight:800}
+.mg-tip{margin:10px 0 0!important;font-size:14px!important;color:#2B3330!important;background:#fff;border:1px solid #E4E8E6;border-radius:12px;padding:10px 12px}
+.mg-tip b{display:block;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#1E9E68;margin-bottom:2px}
+.mg-hero{position:relative;overflow:hidden;border-radius:28px;padding:22px 24px 20px;margin:18px 0 6px;color:#fff;background:radial-gradient(420px 300px at 100% -10%,rgba(63,212,148,.42),rgba(63,212,148,0) 62%),radial-gradient(300px 220px at -10% 120%,rgba(63,212,148,.16),rgba(63,212,148,0) 60%),linear-gradient(160deg,#171C1F 0%,#0C0F11 70%)}
+.mg-hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:34px}
+.mg-hero-top small{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#3FD494}
+.mg-big{display:flex;align-items:flex-end;gap:12px;margin:8px 0 18px}
+.mg-big b{font-family:var(--slab,inherit);font-weight:800;font-size:76px;line-height:.86;letter-spacing:-.045em;background:linear-gradient(180deg,#FFFFFF 30%,#9FE9C6 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mg-big span{font-size:15px;font-weight:600;line-height:1.2;color:#BFC8C4;padding-bottom:6px}
+.mg-hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mg-hero-stats div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:10px 12px}
+.mg-hero-stats b{display:block;font-size:16px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg-hero-stats span{display:block;font-size:11.5px;color:#9AA4A0;margin-top:1px}
+.mg-ghost{padding:7px 14px!important;font-size:13px!important}
+@media (max-width:380px){.mg-big b{font-size:64px}.mg-hero-stats b{font-size:14.5px}}
 .mg-ph{display:none}
 @media print{
   @page{size:A4;margin:14mm 14mm 16mm}
   .mg-ph{display:block;font-size:18px;font-weight:800;color:#1E9E68;margin:0 0 4px}
-  header,.tb,aside,.side,nav.bottom,.mg-pick,.mg-tabs,.mg-print,.mg-ghost,.mg-mine,.zf-back,.back-pill,.kicker,#mgSub{display:none!important}
+  header,.tb,aside,.side,nav.bottom,.mg-pick,.mg-tabs,.mg-print,.mg-ghost,.mg-hero,.zf-back,.back-pill,.kicker,#mgSub{display:none!important}
   html,body,.shell,.content,main{background:#fff!important;background-image:none!important}
   body::before,body::after,.shell::before,.shell::after{display:none!important}
   body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -82,4 +104,5 @@
   .mg-sw{padding:2px 12px;border-radius:12px;break-inside:avoid}.mg-sw h4{font-size:9.5px;margin:8px 0 0}
   .mg-sr{font-size:11.5px;padding:5px 0}.mg-sr span{font-size:10.5px}
   .mg-note{font-size:10.5px;margin:10px 0 0}
+  .mg-rb,.mg-rc{display:none!important}
 }

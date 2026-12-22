@@ -18,7 +18,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Zenith HQ">
 <link rel="stylesheet" href="zf-refresh.css?v=2"><link rel="stylesheet" href="zf-refresh-hq.css?v=8">
-<link rel="stylesheet" href="hq-meals.css?v=2">
+<link rel="stylesheet" href="hq-meals.css?v=4">
 </head>
 <body>
 <header class="tb"><div class="tb-in"><a class="tb-logo" href="hq.html"><img src="zf-logo.png" alt="" width="28" height="28" onerror="this.style.display='none'"><img class="wm" src="zf-wordmark.png" alt="Zenith Fit"></a><button class="tb-out" onclick="zenithLogout()">Log out</button></div></header>
@@ -30,9 +30,14 @@
 <div class="mg-ph" id="mgPH"></div>
 <p class="page-sub" id="mgSub">3 example days at your calories, plus swaps. Mix and match, pre log it the night before, job done.</p>
 
-<div class="mg-mine" id="mgMine" hidden>
-  <div class="mg-mine-l"><small>Set by Mark</small><b id="mgMineT">1,600 calories</b><span id="mgMineD">Standard</span></div>
-  <a class="mg-ghost" href="https://wa.me/message/DHJN6EF5HJXPA1" target="_blank" rel="noopener">Need a change? Message Mark</a>
+<div class="mg-hero" id="mgHero">
+  <div class="mg-hero-top"><small id="mgHeroTag">Your guide</small><a class="mg-ghost" id="mgChange" href="https://wa.me/message/DHJN6EF5HJXPA1" target="_blank" rel="noopener" hidden>Need a change?</a></div>
+  <div class="mg-big"><b id="mgHeroN">1,600</b><span>calories<br>a day</span></div>
+  <div class="mg-hero-stats">
+    <div><b id="mgHeroP">130g</b><span>protein</span></div>
+    <div><b id="mgHeroD">Everything</b><span>how you eat</span></div>
+    <div><b>3 days</b><span>to pick from</span></div>
+  </div>
 </div>
 
 <div class="mg-pick" id="mgPick">
@@ -113,6 +118,7 @@ document.querySelectorAll('.pdf').forEach(function(c){
 </script>
 <script src="zf-refresh.js?v=3" defer></script>
 <script src="meals-data.js?v=1"></script>
-<script src="hq-meals.js?v=2"></script>
+<script src="recipes-data.js?v=1"></script>
+<script src="hq-meals.js?v=4"></script>
 </body>
 </html>
