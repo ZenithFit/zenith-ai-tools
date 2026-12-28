@@ -123,12 +123,15 @@ textarea::placeholder,input::placeholder{color:#7D8581}
 <script>
 const API='https://zenith-fit.mark-5a5.workers.dev';
 const params=new URLSearchParams(location.search);
-const NAME=(params.get('name')||'').trim().replace(/\s+/g,' ').slice(0,60);
-const FIRST=NAME.split(' ')[0]||'';
-const EMAIL=(params.get('email')||'').trim().toLowerCase().slice(0,200);
+const URLNAME=(params.get('name')||'').trim().replace(/\s+/g,' ').slice(0,60);
+const URLEMAIL=(params.get('email')||'').trim().toLowerCase().slice(0,200);
+let NAME=URLNAME,EMAIL=URLEMAIL;
+// No name in the link: ask for it on the first screen, so nothing ever comes through nameless.
+try{if(!NAME){NAME=(localStorage.getItem('zf_vision_name')||'').slice(0,60);EMAIL=EMAIL||(localStorage.getItem('zf_vision_email')||'').slice(0,200);}}catch(e){}
+let FIRST=NAME.split(' ')[0]||'';
 const TEST=params.has('test');
 // Progress is kept on this phone, per person, until they send it.
-const SAVEKEY='zf_vision2027_'+(EMAIL||FIRST.toLowerCase()||'anon');
+const SAVEKEY='zf_vision2027_'+(URLEMAIL||URLNAME.split(' ')[0].toLowerCase()||'anon');
 const ARROW='<span class="arr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3FD494" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>';
 
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -188,7 +191,7 @@ function render(){
   $('prog').classList.toggle('on',q);
   $('bar').classList.add('on');
   $('bar').classList.toggle('dk',!q);
-  $('err').classList.remove('on');
+  $('err').classList.remove('on');$('err').textContent="That didn't send. Give it another go.";
   if(q){
     $('segs').innerHTML=Q.map((_,i)=>'<b'+(i<=step?' class="d"':'')+'></b>').join('');
     $('count').innerHTML=String(step+1).padStart(2,'0')+' <i>/ 12</i>';
@@ -200,6 +203,8 @@ function render(){
       '<span class="eyebrow">YOUR 2027 VISION PLAN</span><h1>'+(FIRST?'Hey '+esc(FIRST):'Hey there')+'</h1>'+
       "<p>Right, let's get 2027 planned. This is all about where you're going, not where you've been.</p>"+
       "<p>It takes about 5 minutes. Some of it's one tap, and the bits where you write are worth a bit of thought.</p>"+
+      (URLNAME?'':'<label class="field" style="margin-top:18px;color:rgba(255,255,255,.8)">Your full name<input type="text" id="whoName" autocomplete="name" enterkeyhint="next" placeholder="First and last name" value="'+esc(NAME)+'"></label>'+
+       '<label class="field" style="color:rgba(255,255,255,.8)">Your email<input type="email" id="whoEmail" autocomplete="email" enterkeyhint="done" placeholder="The one you signed up with" value="'+esc(EMAIL)+'"></label>')+
       '<span class="small">Back to me by Thursday 31st December.</span>'+
       (TEST?'<span class="small">TEST MODE. Nothing here gets sent.</span>':'')+
       '</div></div>';
@@ -261,13 +266,27 @@ async function send(){
   }catch(e){ok=false;}
   sending=false;btn.disabled=false;
   if(ok){clearSave();go(12);}
-  else{$('nextTxt').textContent='SEND MY VISION PLAN';$('err').classList.add('on');}
+  else{$('nextTxt').textContent='SEND MY VISION PLAN';$('err').textContent="That didn't send. Give it another go.";$('err').classList.add('on');}
 }
 
+function setWho(){
+  if(URLNAME)return true;
+  const n=($('whoName')?$('whoName').value:NAME).trim().replace(/\s+/g,' ').slice(0,60);
+  const e=($('whoEmail')?$('whoEmail').value:EMAIL).trim().toLowerCase().slice(0,200);
+  if(n.length<2||n.indexOf(' ')<0){$('err').textContent='Pop your first and last name in first.';$('err').classList.add('on');if($('whoName'))$('whoName').focus();return false;}
+  NAME=n;EMAIL=e;FIRST=n.split(' ')[0];
+  try{localStorage.setItem('zf_vision_name',NAME);localStorage.setItem('zf_vision_email',EMAIL);}catch(x){}
+  return true;
+}
+function answered(){const p=payload();return [p.vision,p.goal,p.why,p.future_self,p.ninety_days,p.promise].filter(Boolean).length>=2;}
 $('next').onclick=()=>{
-  if(step<0)go(0);
+  if(step<0){if(setWho())go(0);}
   else if(step<11)go(step+1);
-  else if(step===11)send();
+  else if(step===11){
+    if(!NAME){step=-1;render();setWho();return;}
+    if(!answered()){$('err').textContent='Looks like most of your answers are empty. Go back and fill them in before you send.';$('err').classList.add('on');return;}
+    send();
+  }
 };
 $('back').onclick=()=>{if(step>0)go(step-1);else if(step===0)go(-1);};
 
