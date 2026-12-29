@@ -89,15 +89,11 @@ function render(){
   var mix=[0,0,0],n=0;DAYS.forEach(function(d){if(d.mix){n++;for(var i=0;i<3;i++)mix[i]+=d.mix[i]}});
   var pc=EN.OPTS[opt()],off=null;
   if(n){for(var i=0;i<3;i++){var a=mix[i]/n;if(Math.abs(a-pc[i])>.06&&(!off||Math.abs(a-pc[i])>off.d))off={i:i,d:Math.abs(a-pc[i]),low:a<pc[i]}}}
-  var offEl=$('mgOff');
+  S.offText='';
   if(off&&!(S.settings&&S.settings.lock)){
     var w=['protein','carbs','fats'][off.i];
-    offEl.textContent='With how you eat, we can\u2019t quite get your '+w+' as '+(off.low?'high':'low')+' as '+name(OPTS,opt()).toLowerCase()+' wants. We\u2019ve got it as close as we can, and your '+(nn?'portions are':'calories are')+' still spot on.';
-    offEl.hidden=false;
-  }else offEl.hidden=true;
-  var first=lg==='track'?['Pre log it','Tomorrow\u2019s food goes in the app tonight.']:lg==='none'?['Plan it','Know tomorrow\u2019s meals before you go to bed.']:['Take a photo of it','Every meal, before you eat it. That\u2019s your log.'];
-  if(nn&&lg==='track')first=['Plan it','Know tomorrow\u2019s meals before you go to bed.'];
-  $('mgHow').innerHTML='<div><b>'+first[0]+'</b><span>'+first[1]+'</span></div><div><b>Mix and match</b><span>Swap any meal and the rest of the day moves with it.</span></div><div><b>Protein first</b><span>Build every meal around the protein.</span></div>';
+    S.offText='With how you eat, we can\u2019t quite get your '+w+' as '+(off.low?'high':'low')+' as '+name(OPTS,opt()).toLowerCase()+' wants. We\u2019ve got it as close as we can, and your '+(nn?'portions are':'calories are')+' still spot on.';
+  }
   renderDays();shop();
   $('mgNote').innerHTML=nn
     ?'<b>Your hand is your guide.</b> Palm for protein, cupped hand for carbs like rice and pasta, fist for potatoes and veg, thumb for fats like cheese and peanut butter. It\u2019s built to your size, so it works.'+(CH.avoid.length?' Got an allergy? Always check the label.':'')
@@ -185,7 +181,7 @@ function openChange(){
     '<div class="mg-card"><h3>What do you eat?</h3><p>Switch any time. Your guide changes straight away.</p><div class="mg-seg" data-g="diet">'+DIETS.map(function(d){return '<button type="button" data-v="'+d[0]+'">'+d[1]+'</button>'}).join('')+'</div></div>'+
     '<div class="mg-card"><h3>Foods I don\u2019t eat</h3><p>Tick anything and it comes out of your meals, your swaps and your shopping list.</p><div class="mg-chips" data-g="avoid">'+AVOID.map(function(a){return '<button type="button" data-v="'+a[0]+'">'+a[1]+'</button>'}).join('')+'</div><p class="mg-al">Got an allergy? Always check the label. Recipes change and brands differ.</p></div>'+
     (locked?'':'<div class="mg-card"><h3>How your '+(nn?'food is':'calories are')+' made up</h3><p>'+(nn?'Same portions on all 4. This just changes what\u2019s on the plate.':'Same calories on all 4. This just changes what\u2019s on the plate.')+'</p>'+OPTS.map(function(o){return '<button type="button" class="mg-op" data-v="'+o[0]+'"><b>'+o[1]+'</b><span>'+o[2]+'</span></button>'}).join('')+
-      '<p class="mg-fine">'+(nn?'Your portions are what drive fat loss. This just changes what\u2019s on your plate, so pick the one you\u2019ll stick to.':'Your calories are what drive fat loss. This just changes what they\u2019re made up of, so pick the one you\u2019ll stick to.')+'</p><p class="mg-tiny">Got diabetes, kidney problems or anything else you see a doctor for? Check with them before you change this.</p></div>')+
+      (S.offText?'<p class="mg-al">'+S.offText+'</p>':'')+'<p class="mg-fine">'+(nn?'Your portions are what drive fat loss. This just changes what\u2019s on your plate, so pick the one you\u2019ll stick to.':'Your calories are what drive fat loss. This just changes what they\u2019re made up of, so pick the one you\u2019ll stick to.')+'</p><p class="mg-tiny">Got diabetes, kidney problems or anything else you see a doctor for? Check with them before you change this.</p></div>')+
     '<button type="button" class="mg-glow" data-save><span>Save my changes</span><i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>';
   var w=sheet(h,'mg-full'),root=w.querySelector('.mg-sh');
   function paint(){

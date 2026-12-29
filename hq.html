@@ -166,7 +166,7 @@ window.ZF_WEEKLY=[
     home.insertAdjacentHTML('afterend','<a class="sp" href="'+esc(W.guide.href)+'" target="_blank" rel="noopener"><span class="sp-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span><span><b>'+esc(W.guide.title)+'</b><small>'+esc(W.guide.sub)+'</small></span><em>Open</em></a>');
   }
   var box=document.getElementById('wv'),v=box.querySelector('video'),sub=document.getElementById('wvSub');
-  function setSub(){sub.innerHTML=seen?'<span class="wv-done">\u2713 Watched</span> Tap to watch again':esc(W.len.split(':')[0])+(W.len.split(':')[0]==='1'?' minute':' minutes'). Watch this before you start the week.';}
+  function setSub(){sub.innerHTML=seen?'<span class="wv-done">\u2713 Watched</span> Tap to watch again':esc(W.len.split(':')[0])+(W.len.split(':')[0]==='1'?' minute':' minutes')+'. Watch this before you start the week.';}
   setSub();
   function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
   function markSeen(){
@@ -206,7 +206,7 @@ window.ZF_WEEKLY=[
     if(seen||ls(SKEY)==='1'||ls('zf_welcome_seen')!=='1')return;
     ls(SKEY,'1');
     var ov=document.createElement('div');ov.className='wv-ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-labelledby','wvH');
-    ov.innerHTML='<div class="wv-sheet"><div class="wv-grab"></div><div class="wv-row"><div class="wv-th" style="background-image:url('+esc(W.cover)+')"></div><div><p class="k">MARK\u2019S MESSAGE FOR THE WEEK</p><h3 id="wvH">Watch this before you start the week</h3><p class="s">'+esc(W.title)+'. '+esc(W.len.split(':')[0])+(W.len.split(':')[0]==='1'?' minute':' minutes').</p></div></div>'+
+    ov.innerHTML='<div class="wv-sheet"><div class="wv-grab"></div><div class="wv-row"><div class="wv-th" style="background-image:url('+esc(W.cover)+')"></div><div><p class="k">MARK\u2019S MESSAGE FOR THE WEEK</p><h3 id="wvH">Watch this before you start the week</h3><p class="s">'+esc(W.title)+'. '+esc(W.len.split(':')[0])+(W.len.split(':')[0]==='1'?' minute':' minutes')+'.</p></div></div>'+
       '<button type="button" class="wv-go" id="wvGo">WATCH NOW<span></span></button><button type="button" class="wv-later" id="wvLater">Later</button></div>';
     document.body.appendChild(ov);
     requestAnimationFrame(function(){ov.classList.add('in');});
