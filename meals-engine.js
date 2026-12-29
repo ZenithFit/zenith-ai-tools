@@ -107,7 +107,11 @@ function solveDay(ms,T,opt){
   var off=[];if(tot[0]>0){var a=[tot[1]*4/tot[0],tot[2]*4/tot[0],tot[3]*9/tot[0]];['protein','carbs','fats'].forEach(function(n,i){if(Math.abs(a[i]-pc[i])>.04)off.push({n:n,low:a[i]<pc[i]})})}
   return {meals:outM,k:K,p:P,target:Math.round(T),gap:!!miss,off:off,mix:tot[0]>0?[tot[1]*4/tot[0],tot[2]*4/tot[0],tot[3]*9/tot[0]]:null};
 }
-function okFor(id,diet,av){var r=resolve(id,av);return r&&r.lvl<=LVL[diet]?r:null}
+function okFor(id,diet,av){
+  var r=resolve(id,av);if(!r||r.lvl>LVL[diet])return null;
+  /* vegan: also swap anything that often hides egg or milk (gluten free bread, dark chocolate) */
+  return diet==='vegan'?resolve(id,(av||[]).concat(['eggs','dairy'])):r;
+}
 function pools(diet,av,slot){
   var prim=[],ext=[];
   D.M.forEach(function(m){if(m[1]!==slot)return;var r=okFor(m[0],diet,av);if(!r)return;(m[3].indexOf(BANK[diet])>=0?prim:ext).push(m[0])});
@@ -138,6 +142,19 @@ function plan(c){
   picks.forEach(function(day){
     var ms=day.map(function(p){return p.id?okFor(p.id,diet,av):null});
     var r=solveDay(ms,c.kcal,c.opt);
+    /* if a day can't land within 25, change one meal they haven't picked themselves */
+    if(!r.gap&&Math.abs(r.k-r.target)>25){
+      var best=null;
+      day.forEach(function(p,si){
+        if(p.state==='user')return;
+        pools(diet,av,SLOTS[si]).prim.forEach(function(id){
+          if((used[SLOTS[si]]||{})[id])return;
+          var t=ms.slice();t[si]=okFor(id,diet,av);var q=solveDay(t,c.kcal,c.opt),g=Math.abs(q.k-q.target);
+          if(!best||g<best.g)best={g:g,si:si,id:id,r:q};
+        });
+      });
+      if(best&&best.g<Math.abs(r.k-r.target)){var bp=day[best.si];if(bp.state!=='auto'){bp.state='auto';bp.def=bp.id}bp.id=best.id;(used[SLOTS[best.si]]=used[SLOTS[best.si]]||{})[best.id]=1;r=best.r}
+    }
     r.meals.forEach(function(m,i){m.state=day[i].state;m.slot=m.slot||SLOTS[i];if(day[i].def)m.def=day[i].def});
     days.push(r);
   });
@@ -168,7 +185,7 @@ function fmt(g,nonum){
   if(f.nq)return f.n;
   if(f.u)return g.q===1?'1 '+f.n:g.q+' '+(f.pl||f.n);
   if(!nonum)return Math.round(g.q)+(f.ml?'ml ':'g ')+f.n;
-  var nm=f.hn||f.nn||f.n.replace(/ \(dry\)/,'');
+  var nm=f.hn||f.nn||f.n.replace(/ \((dry|frozen weight)\)/,'');
   if(!f.h)return nm;
   var a=g.q/f.h[1],h=f.h[0];
   if(f.h[2]){a=Math.max(1,Math.round(a));return a+' '+(a===1?h:plural(h))+' of '+nm}

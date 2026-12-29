@@ -98,7 +98,7 @@ function render(){
   renderDays();shop();
   $('mgNote').innerHTML=nn
     ?'<b>Your hand is your guide.</b> Palm for protein, cupped hand for carbs like rice and pasta, fist for potatoes and veg, thumb for fats like cheese and peanut butter. It\u2019s built to your size, so it works.'+(CH.avoid.length?' Got an allergy? Always check the label.':'')
-    :'Meat and fish weights are raw unless it says cooked. Rice, pasta, oats, noodles and lentils are dry weights. Use cooking spray, and measure any oil. Numbers are close guides, your app will vary a little by brand.'+(CH.avoid.length?' Got an allergy? Always check the label.':'')+(CH.diet==='vegan'?' Check your bread, wraps and chocolate say vegan on the pack.':CH.diet==='vegetarian'?' Check your cheese and pesto say vegetarian.':'');
+    :'Meat and fish weights are raw unless it says cooked. Rice, pasta, oats, noodles and lentils are dry weights, oven chips are frozen. A scoop of protein powder is around 25g and 100 calories. Use cooking spray, and measure any oil. Numbers are close guides, your app will vary a little by brand.'+(CH.avoid.length?' Got an allergy? Always check the label.':'')+(CH.diet==='vegan'?' Check your bread, wraps and chocolate say vegan on the pack.':CH.diet==='vegetarian'?' Check your cheese and pesto say vegetarian.':'');
   document.title='Your meal guide | Zenith HQ';
 }
 function mealHTML(m,di,si){
@@ -150,7 +150,7 @@ function optRow(o,cur,notag){
   return '<button type="button" class="mg-opt'+(cur?' cur':'')+'" data-id="'+o.id+'"><div><h4>'+esc(o.title)+(o.fake&&!notag?' <span class="mg-tag">Fakeaway</span>':'')+'</h4><p>'+esc(cur?'What you\u2019ve got now':shortDesc(o))+'</p></div>'+(nn?'':'<div class="mg-on"><b>'+o.k+'</b><span>'+o.p+'g protein</span></div>')+'</button>';
 }
 function shortDesc(o){
-  var ws=o.ings.filter(function(g){var f=EN.F[g.fid];return (g.q>0||f.nq)&&f.k>0&&['salad','spinach','veg','sfveg','greenveg','herbs','tomatoes','peppers','vegsticks','oil'].indexOf(g.fid)<0}).map(function(g){var f=EN.F[g.fid];return (f.u&&g.q>1?f.pl:EN.fname(g.fid,nonum())).replace(/ \(dry\)/,'').replace(/^(slice|slices) of /,'').replace(/^tbsp /,'').replace(/^tsp /,'')});
+  var ws=o.ings.filter(function(g){var f=EN.F[g.fid];return (g.q>0||f.nq)&&f.k>0&&['salad','spinach','veg','sfveg','greenveg','herbs','tomatoes','peppers','vegsticks','oil'].indexOf(g.fid)<0}).map(function(g){var f=EN.F[g.fid];return (f.u&&g.q>1?f.pl:EN.fname(g.fid,nonum())).replace(/ \((dry|frozen weight)\)/,'').replace(/^(slice|slices) of /,'').replace(/^tbsp /,'').replace(/^tsp /,'')});
   var s=ws.slice(0,4).join(', ');return s.charAt(0).toUpperCase()+s.slice(1);
 }
 function openSwap(di,si){
@@ -202,7 +202,7 @@ function openChange(){
 
 /* ---------- shopping list ---------- */
 var SG=[['p','Meat, fish and veggie protein'],['d','Dairy, eggs and chilled'],['f','Fruit and veg'],['c','Bread and cupboard']];
-var SL={oil:['Olive oil','tsp'],soy:['Soy sauce','tbsp'],tamari:['Tamari','tbsp'],aminos:['Coconut aminos','tbsp'],bread:['Wholemeal bread','slices'],gfbread:['Gluten free bread','slices'],ham:['Sliced ham','slices'],turkslice:['Sliced turkey','slices'],berries:['Berries, fresh or frozen'],herbs:['Lemon and mixed herbs']};
+var SL={oil:['Olive oil','tsp'],soy:['Soy sauce','tbsp'],tamari:['Tamari','tbsp'],aminos:['Coconut aminos','tbsp'],bread:['Wholemeal bread','slices'],gfbread:['Gluten free bread','slices'],efbread:['Gluten and egg free bread','slices'],ham:['Sliced ham','slices'],turkslice:['Sliced turkey','slices'],berries:['Berries, fresh or frozen'],herbs:['Lemon and mixed herbs']};
 function shopItems(){
   var map={},order=[];
   DAYS.forEach(function(d){d.meals.forEach(function(m){if(m.none)return;m.ings.forEach(function(g){
@@ -211,7 +211,7 @@ function shopItems(){
   })})});
   return SG.map(function(s){return {t:s[1],it:order.filter(function(id){return EN.F[id].s===s[0]}).map(function(id){return map[id]})}}).filter(function(g){return g.it.length});
 }
-function label(it){var f=EN.F[it.fid],L=SL[it.fid];if(L)return L[0];var n=f.u?(f.pl||f.n):EN.fname(it.fid,nonum());n=n.replace(/ \(dry\)/,'');return n.charAt(0).toUpperCase()+n.slice(1)}
+function label(it){var f=EN.F[it.fid],L=SL[it.fid];if(L)return L[0];var n=f.u?(f.pl||f.n):EN.fname(it.fid,nonum());n=n.replace(/ \((dry|frozen weight)\)/,'');return n.charAt(0).toUpperCase()+n.slice(1)}
 function amt(it){
   var f=EN.F[it.fid],L=SL[it.fid];if(f.nq||!it.q)return '';
   if(f.u)return L&&L[1]?it.q+' '+L[1]:'x'+it.q;
