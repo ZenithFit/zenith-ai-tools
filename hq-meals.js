@@ -21,7 +21,8 @@ function name(list,id){for(var i=0;i<list.length;i++)if(list[i][0]===id)return l
 
 /* ---------- state ---------- */
 var cache=jget('zf_meal_cache')||{};
-var S={settings:cache.settings||null,loaded:false,day:0};
+var S={settings:cache.settings||null,loaded:false,day:Math.max(0,Math.min(2,parseInt(new URLSearchParams(location.search).get('day')||'0',10)||0))};
+lset('zf_meals_seen','1');
 var CH=jget('zf_meal_choices');
 if(!CH){ /* first time: carry over the old page's picks, then Mark's starting point */
   var oldD=ls('zf_meal_diet'),oldA=(ls('zf_meal_avoid')||'').split(',').filter(Boolean),map={beef:'redmeat',peanuts:'nuts'};

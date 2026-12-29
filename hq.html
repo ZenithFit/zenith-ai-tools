@@ -219,6 +219,61 @@ window.ZF_WEEKLY=[
 })();
 </script>
 
+<section class="mgh" id="mgh" style="display:none" aria-label="Your meal guide"></section>
+<style>
+.mgh{position:relative;overflow:hidden;margin:14px 0;background:#0C0F11;border-radius:22px;padding:18px 18px 16px;color:#fff;box-shadow:0 0 0 1px rgba(63,212,148,.18),0 10px 40px -12px rgba(63,212,148,.45)}
+.mgh::before{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(63,212,148,.28),transparent 70%);pointer-events:none}
+.mgh-k{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11.5px;font-weight:800;letter-spacing:.14em;color:#3FD494;text-transform:uppercase}
+.mgh-new{background:#3FD494;color:#0C0F11;border-radius:999px;padding:3px 9px;font-size:10.5px;letter-spacing:.1em}
+.mgh-n{position:relative;display:flex;align-items:flex-end;gap:10px;margin:8px 0 12px}
+.mgh-n b{font-size:46px;font-weight:800;letter-spacing:-.05em;line-height:.9;color:#fff}
+.mgh-n.w b{font-size:34px}
+.mgh-n span{font-size:14px;color:#BFC8C4;line-height:1.25;padding-bottom:3px}
+.mgh-l{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:2px 14px}
+.mgh-r{display:flex;align-items:baseline;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.08);font-size:15px}
+.mgh-r:first-child{border-top:0}
+.mgh-r small{flex:none;width:82px;color:#9FDCBF;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.mgh-r em{flex:1;font-style:normal;color:#fff;min-width:0}
+.mgh-r i{font-style:normal;color:#BFC8C4;font-size:13.5px}
+.mgh-go{position:relative;display:flex;align-items:center;justify-content:space-between;margin-top:14px;height:54px;border-radius:999px;padding:0 7px 0 22px;background:linear-gradient(180deg,#62E7AE,#3FD494 55%,#2FC383);color:#0C0F11;font-weight:800;letter-spacing:.08em;font-size:13.5px;text-transform:uppercase;text-decoration:none;box-shadow:0 8px 24px rgba(63,212,148,.35)}
+.mgh-go i{width:40px;height:40px;border-radius:50%;background:#0C0F11;display:grid;place-items:center}
+.mgh-go svg{width:18px;height:18px;fill:none;stroke:#3FD494;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<script src="meals-data.js?v=3" defer></script>
+<script src="meals-engine.js?v=1" defer></script>
+<script>
+/* Meal guide card (29 Dec 2026): shows today's meals for anyone Mark has set a meal guide for. Nobody else sees it. */
+document.addEventListener('DOMContentLoaded',function(){
+  var box=document.getElementById('mgh'),EN=window.ZF_MEALENGINE;if(!box||!EN)return;
+  function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function lset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function jget(k){try{return JSON.parse(ls(k)||'null')}catch(e){return null}}
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var DN={standard:'Everything',vegetarian:'Vegetarian',vegan:'Vegan'};
+  function draw(st,ch){
+    if(!st){box.style.display='none';return}
+    ch=ch||{};var nn=st.kcal==null,kcal=nn?1500:st.kcal;
+    var c={diet:ch.diet||st.diet||'standard',avoid:ch.avoid||st.avoid||[],opt:st.lock||ch.opt||'balanced',kcal:kcal,swaps:ch.swaps||{}};
+    var di=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%3,day;
+    try{day=EN.plan(c)[di]}catch(e){return}
+    var rows=day.meals.slice(0,3).map(function(m,i){return '<div class="mgh-r"><small>'+['Breakfast','Lunch','Dinner'][i]+'</small><em>'+esc(m.none?'Pick one in Meals':m.title)+'</em>'+(nn||m.none?'':'<i>'+m.k+'</i>')+'</div>'}).join('');
+    box.innerHTML='<div class="mgh-k"><span>Your meal guide &middot; Set by Mark</span>'+(ls('zf_meals_seen')?'':'<span class="mgh-new">New</span>')+'</div>'+
+      (nn?'<div class="mgh-n w"><b>Real food.</b><span>hand sized portions<br>'+esc(DN[c.diet]||'')+'</span></div>'
+         :'<div class="mgh-n"><b>'+Number(kcal).toLocaleString('en-GB')+'</b><span>calories a day<br>'+esc(DN[c.diet]||'')+'</span></div>')+
+      '<div class="mgh-l">'+rows+'</div>'+
+      '<a class="mgh-go" href="hq-meals.html?day='+di+'">See today&rsquo;s meals<i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>';
+    box.style.display='';
+  }
+  var cache=jget('zf_meal_cache');if(cache&&cache.settings)draw(cache.settings,jget('zf_meal_choices'));
+  var tok=ls('zenith_token');if(!tok)return;
+  fetch('https://zenith-fit.mark-5a5.workers.dev/meals/me',{headers:{'Authorization':'Bearer '+tok}}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d)return;lset('zf_meal_cache',JSON.stringify({settings:d.settings||null}));
+    var loc=jget('zf_meal_choices'),ch=d.choices;if(loc&&(!ch||(loc.at||0)>(ch.at||0)))ch=loc;
+    draw(d.settings||null,ch);
+  }).catch(function(){});
+});
+</script>
+
 <section class="tx-call" id="tx-call" style="display:none" aria-label="Your monthly review">
   <p class="tx-k">Zenith Transformation</p>
   <h2 class="tx-h">Your monthly review</h2>
@@ -351,11 +406,7 @@ window.ZF_WEEKLY=[
   var done=false;document.addEventListener('zf-me',function(e){if(!done){done=true;dayBits(e.detail);}});
 })();
 </script>
-<div class="rows" style="margin:14px 0"><a class="xmas-card" href="christmas-game-plan.html" data-until="2027-01-03T00:00:00Z" data-from="2026-11-14T09:00:00Z" style="display:none"><span class="xk"><svg width="12" height="12" viewBox="0 0 24 24" fill="#F0646E" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.6 4.9L18 21.5 12 17.6 6 21.5l1.6-7.3L2 9.3l7.4-.4z"/></svg>Christmas Game Plan</span><span class="xt">Enjoy Christmas. <em>Own January.</em></span><span class="xs">Plan your whole December in 2 minutes, or get a 60 second plan for tonight&rsquo;s do.</span><span class="xp">Plan my December<b>&rarr;</b></span></a>
-<a class="xmas-card" href="christmas-party-playbook.pdf" target="_blank" rel="noopener" data-until="2027-01-03T00:00:00Z" data-from="2026-11-14T09:00:00Z" style="display:none"><span class="xk"><svg width="12" height="12" viewBox="0 0 24 24" fill="#F0646E" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.6 4.9L18 21.5 12 17.6 6 21.5l1.6-7.3L2 9.3l7.4-.4z"/></svg>Christmas Party Playbook</span><span class="xt">The Christmas <em>Party Playbook.</em></span><span class="xs">Read this before your Christmas night out.</span><span class="xp">Open the playbook<b>&rarr;</b></span></a>
-<style>.xmas-card{position:relative;overflow:hidden;display:block;text-decoration:none;margin:0 0 14px;padding:18px 18px 18px;border-radius:20px;border:1px solid rgba(216,58,72,.45);background:radial-gradient(360px 240px at 0% 0%,rgba(196,40,56,.34),rgba(196,40,56,0) 70%),linear-gradient(160deg,#28101A,#0F1214);box-shadow:0 12px 30px rgba(0,0,0,.35)}.xmas-card .xk{display:flex;align-items:center;gap:7px;color:#F0646E;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}.xmas-card .xt{display:block;font-family:var(--slab);font-weight:800;text-transform:uppercase;color:#fff;font-size:22px;line-height:1.05;margin:7px 0 6px}.xmas-card .xt em{font-style:normal;color:#F0646E}.xmas-card .xs{display:block;color:#B9C0BD;font-size:14.5px;line-height:1.5;margin-bottom:14px}.xmas-card .xp{display:inline-flex;align-items:center;gap:12px;background:#3FD494;color:#0C0F11;font-weight:700;font-size:14.5px;border-radius:999px;padding:8px 8px 8px 16px;box-shadow:0 0 0 5px rgba(63,212,148,.12),0 10px 24px rgba(63,212,148,.26)}.xmas-card .xp b{width:26px;height:26px;border-radius:50%;background:#0C0F11;color:#3FD494;display:flex;align-items:center;justify-content:center}</style>
-<script>(function(){var n=Date.now();document.querySelectorAll('.xmas-card').forEach(function(x){var f=x.getAttribute('data-from'),u=x.getAttribute('data-until');if(u&&Date.parse(u)<=n){x.remove();return;}if(f&&Date.parse(f)<=n)x.style.display='';});})();</script>
-<a class="row" href="hq-app.html"><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><span><span class="rt" style="display:block">Learn the Everfit app</span><span class="rs" style="display:block">Short videos showing you how to use it properly. Tap here.</span></span><span class="chev">&rsaquo;</span></a></div>
+<div class="rows" style="margin:14px 0"><a class="row" href="hq-app.html"><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><span><span class="rt" style="display:block">Learn the Everfit app</span><span class="rs" style="display:block">Short videos showing you how to use it properly. Tap here.</span></span><span class="chev">&rsaquo;</span></a></div>
 <div class="zc-card glow" id="welcome-card" style="display:none"><div class="ck">Start here <span>2 mins</span></div>
 <a class="wel" href="hq-welcome.html"><span class="wel-th"><span class="wel-play"></span></span><span><span class="wel-t" style="display:block">A quick welcome to HQ from me</span><span class="wel-s" style="display:block">Watch once. This card tidies itself away after.</span></span></a></div>
 
