@@ -218,6 +218,25 @@ tr.det td{background:#F7F9F8;padding:16px 18px}
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="Zenith HQ">
+<style>
+/* v25: meal guides per client */
+.mgx-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.mgx-top input{max-width:260px;margin:0}
+.mgx-top span{font-size:12.5px;color:#8A8F8D}
+.mgx td{vertical-align:top}
+.mgx select{font:13.5px inherit;padding:7px 8px;border:1.5px solid #DCE2DF;border-radius:10px;background:#fff;width:auto!important;min-width:118px;max-width:none;margin:0}
+.mgx select.unset{color:#8A8F8D}
+.mgx details{font-size:13px}
+.mgx summary{cursor:pointer;color:#111;font-weight:600;list-style:none;padding:6px 0}
+.mgx summary::-webkit-details-marker{display:none}
+.mgx .av{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;padding:6px 0 2px;min-width:230px}
+.mgx .av label{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:500;margin:0;color:#2A2F2D;text-transform:none!important;letter-spacing:0!important}
+.mgx .av input{width:auto;margin:0}
+.mgx .pk{font-size:12.5px;color:#4A4F4D;line-height:1.45;max-width:230px}
+.mgx .pk b{color:#111}
+.mgx .sv{font-size:12px;color:#00875A;display:block;margin-top:4px;min-height:15px}
+.mgx tr.off{opacity:.5}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -250,6 +269,19 @@ tr.det td{background:#F7F9F8;padding:16px 18px}
       <div class="hint"><span id="msgCount">0</span>/400 &middot; <span id="msgWhen">Not set yet</span>. If you skip a week, last week&rsquo;s stays up.</div>
       <button class="btn" onclick="saveMessage()">Save message</button>
       <div class="msg" id="weekMsgMsg"></div>
+    </div>
+
+    <h2>Meal guides.</h2>
+    <div class="panel">
+      <p class="hint" style="margin:0 0 12px">What each client sees on the Meals page in HQ. <b>Calories</b>: their number, or No numbers for hand sized portions. Anyone on Not set sees the no numbers version with a line saying you&rsquo;re sorting their guide. <b>Logging</b>: Photo or Track changes the wording on their page. <b>Option</b>: lock them to one so they don&rsquo;t see the choice. <b>Starting point</b> is only used until they make their own picks. Changes save straight away.</p>
+      <div class="mgx-top"><input id="mgxQ" type="search" placeholder="Find a client"><span id="mgxN"></span></div>
+      <div class="tablewrap">
+        <table class="mgx">
+          <thead><tr><th>Name</th><th>Calories</th><th>Logging</th><th>Option</th><th>Starting point</th><th>What they&rsquo;ve picked</th></tr></thead>
+          <tbody id="mgxRows"><tr><td colspan="6" style="color:#8A8F8D">Loading...</td></tr></tbody>
+        </table>
+      </div>
+      <div class="msg" id="mgxMsg"></div>
     </div>
 
     <h2>Add a client.</h2>
@@ -332,6 +364,7 @@ tr.det td{background:#F7F9F8;padding:16px 18px}
       document.getElementById('mainArea').classList.remove('hidden');
       loadClients();
       loadMessage();
+      loadMeals();
     } catch (e) {
       sessionStorage.removeItem('zenith_admin_key');
       show('unlockMsg', 'Wrong key. Try again.', false);
@@ -552,6 +585,70 @@ tr.det td{background:#F7F9F8;padding:16px 18px}
       note.textContent = e.message; note.style.color = '#B3402F';
     }
   }
+
+
+  /* v25: meal guides */
+  const MGX_DIET = [['standard','Everything'],['vegetarian','Vegetarian'],['vegan','Vegan']];
+  const MGX_AV = [['dairy','Dairy'],['gluten','Gluten'],['eggs','Eggs'],['fish','Fish'],['shellfish','Shellfish'],['redmeat','Red meat'],['pork','Pork'],['chicken','Chicken or turkey'],['nuts','Nuts'],['soya','Soya'],['mushrooms','Mushrooms']];
+  const MGX_OPT = [['balanced','Balanced'],['protein','Higher protein'],['carbs','Higher carbs'],['fats','Higher fats']];
+  let MGX = [];
+  function mgxName(list, v) { const x = list.find(a => a[0] === v); return x ? x[1] : v; }
+  function mgxPicked(r) {
+    const c = r.choices;
+    if (!c) return '<span style="color:#8A8F8D">Nothing picked yet</span>';
+    const sw = Object.values(c.swaps || {}).reduce((n, o) => n + Object.keys(o || {}).length, 0);
+    const lock = r.settings && r.settings.lock;
+    return '<b>' + esc(mgxName(MGX_DIET, c.diet)) + '</b>' + (lock ? '' : ' &middot; ' + esc(mgxName(MGX_OPT, c.opt))) +
+      '<br>' + (c.avoid && c.avoid.length ? 'No ' + esc(c.avoid.map(a => mgxName(MGX_AV, a).toLowerCase()).join(', ')) : 'Nothing taken out') +
+      '<br>' + sw + ' swap' + (sw === 1 ? '' : 's') + (r.choices_at ? ' &middot; ' + fmtDate(r.choices_at) : '');
+  }
+  function mgxRow(r) {
+    const s = r.settings || {};
+    const set = !!r.settings;
+    let kc = '<option value=""' + (!set ? ' selected' : '') + '>Not set</option><option value="none"' + (set && s.kcal === null ? ' selected' : '') + '>No numbers</option>';
+    for (let k = 1200; k <= 2600; k += 50) kc += '<option value="' + k + '"' + (set && s.kcal === k ? ' selected' : '') + '>' + k.toLocaleString('en-GB') + '</option>';
+    const lg = ['photo','track','none'].map(v => '<option value="' + v + '"' + ((s.log || 'photo') === v ? ' selected' : '') + '>' + ({photo:'Photo',track:'Track',none:'None'})[v] + '</option>').join('');
+    const op = '<option value="">Their choice</option>' + MGX_OPT.map(o => '<option value="' + o[0] + '"' + (s.lock === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('');
+    const dt = MGX_DIET.map(o => '<option value="' + o[0] + '"' + ((s.diet || 'standard') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('');
+    const av = s.avoid || [];
+    const avs = MGX_AV.map(a => '<label><input type="checkbox" value="' + a[0] + '"' + (av.includes(a[0]) ? ' checked' : '') + '>' + a[1] + '</label>').join('');
+    return '<tr data-id="' + r.id + '"' + (r.active ? '' : ' class="off"') + '><td style="font-weight:700">' + esc(r.name) + '<span class="sv"></span></td>' +
+      '<td><select data-f="kcal" class="' + (set ? '' : 'unset') + '">' + kc + '</select></td>' +
+      '<td><select data-f="log"' + (set ? '' : ' disabled') + '>' + lg + '</select></td>' +
+      '<td><select data-f="lock"' + (set ? '' : ' disabled') + '>' + op + '</select></td>' +
+      '<td><select data-f="diet"' + (set ? '' : ' disabled') + '>' + dt + '</select><details><summary>Doesn&rsquo;t eat' + (av.length ? ' (' + av.length + ')' : '') + '</summary><div class="av">' + avs + '</div></details></td>' +
+      '<td class="pk">' + mgxPicked(r) + '</td></tr>';
+  }
+  function mgxRender() {
+    const q = (document.getElementById('mgxQ').value || '').trim().toLowerCase();
+    const list = MGX.filter(r => r.active && (!q || String(r.name).toLowerCase().includes(q)));
+    document.getElementById('mgxRows').innerHTML = list.map(mgxRow).join('') || '<tr><td colspan="6" style="color:#8A8F8D">Nobody matches that.</td></tr>';
+    const n = MGX.filter(r => r.active && r.settings).length, t = MGX.filter(r => r.active).length;
+    document.getElementById('mgxN').textContent = n + ' of ' + t + ' active clients set';
+  }
+  async function loadMeals() {
+    try { MGX = await api('/admin/meals'); mgxRender(); }
+    catch (e) { document.getElementById('mgxRows').innerHTML = '<tr><td colspan="6" style="color:#B3402F">' + esc(e.message) + '. If this says Unknown admin route, the Worker needs updating to v25.</td></tr>'; }
+  }
+  async function mgxSave(tr) {
+    const id = +tr.dataset.id, r = MGX.find(x => x.id === id), sv = tr.querySelector('.sv');
+    const get = f => tr.querySelector('[data-f="' + f + '"]').value;
+    const kcal = get('kcal');
+    sv.textContent = 'Saving...'; sv.style.color = '#8A8F8D';
+    try {
+      let out;
+      if (!kcal) out = await api('/admin/meals', 'POST', { id, clear: true });
+      else out = await api('/admin/meals', 'POST', { id, settings: { kcal: kcal === 'none' ? null : +kcal, log: get('log'), lock: get('lock') || null, diet: get('diet'), avoid: [...tr.querySelectorAll('.av input:checked')].map(i => i.value) } });
+      r.settings = out.settings;
+      const open = tr.querySelector('details') && tr.querySelector('details').open;
+      const tmp = document.createElement('tbody'); tmp.innerHTML = mgxRow(r); const nt = tmp.firstChild; tr.replaceWith(nt);
+      if (open) nt.querySelector('details').open = true;
+      const s2 = nt.querySelector('.sv'); s2.textContent = 'Saved'; setTimeout(() => { s2.textContent = ''; }, 2500);
+      document.getElementById('mgxN').textContent = MGX.filter(x => x.active && x.settings).length + ' of ' + MGX.filter(x => x.active).length + ' active clients set';
+    } catch (e) { sv.textContent = e.message; sv.style.color = '#B3402F'; }
+  }
+  document.getElementById('mgxRows').addEventListener('change', e => { const tr = e.target.closest('tr'); if (tr) mgxSave(tr); });
+  document.getElementById('mgxQ').addEventListener('input', mgxRender);
 
   async function loadMessage() {
     try {
