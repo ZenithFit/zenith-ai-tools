@@ -36,11 +36,12 @@ function startFromSettings(){
   if(!CH.opt)CH.opt='balanced';
 }
 startFromSettings();
-function nonum(){return !S.settings||S.settings.kcal==null}
-function kcal(){return nonum()?NONUM_K:S.settings.kcal}
+/* log 'none' with a calorie target = hidden target: portions are built to it, the numbers never show */
+function nonum(){return !S.settings||S.settings.kcal==null||S.settings.log==='none'}
+function kcal(){return (S.settings&&S.settings.kcal)||NONUM_K}
 function opt(){return (S.settings&&S.settings.lock)||CH.opt||'balanced'}
 function logMode(){return (S.settings&&S.settings.log)||'photo'}
-function cfg(){return {diet:CH.diet,avoid:CH.avoid,opt:opt(),kcal:kcal(),swaps:CH.swaps}}
+function cfg(){return {diet:CH.diet,avoid:CH.avoid,opt:opt(),kcal:kcal(),swaps:CH.swaps,hand:nonum()}}
 
 /* ---------- saving ---------- */
 var tok=ls('zenith_token'),saveT=null;
@@ -97,7 +98,7 @@ function render(){
   }
   renderDays();shop();
   $('mgNote').innerHTML=nn
-    ?'<b>Your hand is your guide.</b> Palm for protein, cupped hand for carbs like rice and pasta, fist for potatoes and veg, thumb for fats like cheese and peanut butter. It\u2019s built to your size, so it works.'+(CH.avoid.length?' Got an allergy? Always check the label.':'')
+    ?'<b>Your hand is your guide.</b> Palm for protein, cupped hand for carbs like rice and pasta, fist for potatoes and veg, thumb for fats like cheese and peanut butter. '+(CH.avoid.length?' Got an allergy? Always check the label.':'')
     :'Meat and fish weights are raw unless it says cooked. Rice, pasta, oats, noodles and lentils are dry weights, oven chips are frozen. A scoop of protein powder is around 25g and 100 calories. Use cooking spray, and measure any oil. Numbers are close guides, your app will vary a little by brand.'+(CH.avoid.length?' Got an allergy? Always check the label.':'')+(CH.diet==='vegan'?' Check your bread, wraps and chocolate say vegan on the pack.':CH.diet==='vegetarian'?' Check your cheese and pesto say vegetarian.':'');
   document.title='Your meal guide | Zenith HQ';
 }

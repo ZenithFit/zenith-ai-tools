@@ -273,7 +273,7 @@ tr.det td{background:#F7F9F8;padding:16px 18px}
 
     <h2>Meal guides.</h2>
     <div class="panel">
-      <p class="hint" style="margin:0 0 12px">What each client sees on the Meals page in HQ. <b>Calories</b>: their number, or No numbers for hand sized portions. Anyone on Not set sees the no numbers version with a line saying you&rsquo;re sorting their guide. <b>Logging</b>: Photo or Track changes the wording on their page. <b>Option</b>: lock them to one so they don&rsquo;t see the choice. <b>Starting point</b> is only used until they make their own picks. Changes save straight away.</p>
+      <p class="hint" style="margin:0 0 12px">What each client sees on the Meals page in HQ. <b>Calories</b>: the number their meals are built to. Anyone on Not set sees the no numbers version with a line saying you&rsquo;re sorting their guide. <b>Logging</b>: Photo or Track changes the wording on their page. <b>Hide numbers</b> keeps their meals built to the calories you set, but they only ever see hand sized portions and never the number. <b>Option</b>: lock them to one so they don&rsquo;t see the choice. <b>Starting point</b> is only used until they make their own picks. Changes save straight away.</p>
       <div class="mgx-top"><input id="mgxQ" type="search" placeholder="Find a client"><span id="mgxN"></span></div>
       <div class="tablewrap">
         <table class="mgx">
@@ -605,9 +605,9 @@ tr.det td{background:#F7F9F8;padding:16px 18px}
   function mgxRow(r) {
     const s = r.settings || {};
     const set = !!r.settings;
-    let kc = '<option value=""' + (!set ? ' selected' : '') + '>Not set</option><option value="none"' + (set && s.kcal === null ? ' selected' : '') + '>No numbers</option>';
+    let kc = '<option value=""' + (!set ? ' selected' : '') + '>Not set</option>' + (set && s.kcal === null ? '<option value="none" selected>No target</option>' : '');
     for (let k = 1200; k <= 2600; k += 50) kc += '<option value="' + k + '"' + (set && s.kcal === k ? ' selected' : '') + '>' + k.toLocaleString('en-GB') + '</option>';
-    const lg = ['photo','track','none'].map(v => '<option value="' + v + '"' + ((s.log || 'photo') === v ? ' selected' : '') + '>' + ({photo:'Photo',track:'Track',none:'None'})[v] + '</option>').join('');
+    const lg = ['photo','track','none'].map(v => '<option value="' + v + '"' + ((s.log || 'photo') === v ? ' selected' : '') + '>' + ({photo:'Photo',track:'Track',none:'Hide numbers'})[v] + '</option>').join('');
     const op = '<option value="">Their choice</option>' + MGX_OPT.map(o => '<option value="' + o[0] + '"' + (s.lock === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('');
     const dt = MGX_DIET.map(o => '<option value="' + o[0] + '"' + ((s.diet || 'standard') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>').join('');
     const av = s.avoid || [];

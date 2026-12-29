@@ -240,7 +240,7 @@ window.ZF_WEEKLY=[
 .mgh-go svg{width:18px;height:18px;fill:none;stroke:#3FD494;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <script src="meals-data.js?v=4" defer></script>
-<script src="meals-engine.js?v=2" defer></script>
+<script src="meals-engine.js?v=3" defer></script>
 <script>
 /* Meal guide card (29 Dec 2026): shows today's meals for anyone Mark has set a meal guide for. Nobody else sees it. */
 document.addEventListener('DOMContentLoaded',function(){
@@ -252,8 +252,8 @@ document.addEventListener('DOMContentLoaded',function(){
   var DN={standard:'Everything',vegetarian:'Vegetarian',vegan:'Vegan'};
   function draw(st,ch){
     if(!st){box.style.display='none';return}
-    ch=ch||{};var nn=st.kcal==null,kcal=nn?1500:st.kcal;
-    var c={diet:ch.diet||st.diet||'standard',avoid:ch.avoid||st.avoid||[],opt:st.lock||ch.opt||'balanced',kcal:kcal,swaps:ch.swaps||{}};
+    ch=ch||{};var nn=st.kcal==null||st.log==='none',kcal=st.kcal||1500;
+    var c={diet:ch.diet||st.diet||'standard',avoid:ch.avoid||st.avoid||[],opt:st.lock||ch.opt||'balanced',kcal:kcal,swaps:ch.swaps||{},hand:nn};
     var di=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)%3,day;
     try{day=EN.plan(c)[di]}catch(e){return}
     var rows=day.meals.slice(0,3).map(function(m,i){return '<div class="mgh-r"><small>'+['Breakfast','Lunch','Dinner'][i]+'</small><em>'+esc(m.none?'Pick one in Meals':m.title)+'</em>'+(nn||m.none?'':'<i>'+m.k+'</i>')+'</div>'}).join('');

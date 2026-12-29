@@ -65,7 +65,7 @@ function solveDay(ms,T,opt){
     }
     m.ings.forEach(function(g){g.q0=g.q});
   });
-  var V=[];live.forEach(function(m,mi){m.ings.forEach(function(g){if(g.mode!=='x'&&g.mx>g.mn){var fo=F[g.fid];V.push({m:mi,g:g,r:per(g.fid),om:fo.u?1:(fo.om||g.st*2)})}})});
+  var V=[];live.forEach(function(m,mi){m.ings.forEach(function(g){if(g.mode!=='x'&&g.mx>g.mn){var fo=F[g.fid];V.push({m:mi,g:g,r:per(g.fid),om:fo.u?1:g.hand?g.st:(fo.om||g.st*2)})}})});
   var mt=live.map(mealTot),tot=[0,0,0,0];mt.forEach(function(t){for(var i=0;i<4;i++)tot[i]+=t[i]});
   var WK=.4;
   function E(tot,mt){
@@ -112,6 +112,22 @@ function okFor(id,diet,av){
   /* vegan: also swap anything that often hides egg or milk (gluten free bread, dark chocolate) */
   return diet==='vegan'?resolve(id,(av||[]).concat(['eggs','dairy'])):r;
 }
+/* No numbers clients: portions move in half hands, so the hands they see are what actually gets added up. */
+function handy(r){
+  if(r)r.ings.forEach(function(g){
+    var f=F[g.fid];if(!f.h||f.u||f.nq||!(f.k>0)||(g.mode==='x'&&!(g.q>0)))return;
+    var st=f.h[2]?f.h[1]:f.h[1]/2,q0=g.q;
+    g.st=st;g.hand=1;
+    g.q=q0>0?Math.max(st,snap(q0,st)):0;
+    if(g.mode==='x'){g.mn=g.mx=g.q;return}
+    g.mn=g.mn>0?Math.max(st,Math.ceil(g.mn/st-.35)*st):0;
+    g.mx=Math.max(g.mn,st,Math.floor(g.mx/st+.35)*st);
+    g.q=Math.min(g.mx,Math.max(g.mn,g.q));
+  });
+  return r;
+}
+function mk(id,c,diet,av){var r=okFor(id,diet,av);return c.hand?handy(r):r}
+function tol(c){return c.hand?60:25}
 function pools(diet,av,slot){
   var prim=[],ext=[];
   D.M.forEach(function(m){if(m[1]!==slot)return;var r=okFor(m[0],diet,av);if(!r)return;(m[3].indexOf(BANK[diet])>=0?prim:ext).push(m[0])});
@@ -140,16 +156,16 @@ function plan(c){
     p.id=fresh[0];(used[slot]=used[slot]||{})[p.id]=1;
   })});
   picks.forEach(function(day){
-    var ms=day.map(function(p){return p.id?okFor(p.id,diet,av):null});
+    var ms=day.map(function(p){return p.id?mk(p.id,c,diet,av):null});
     var r=solveDay(ms,c.kcal,c.opt);
     /* if a day can't land within 25, change one meal they haven't picked themselves */
-    if(!r.gap&&Math.abs(r.k-r.target)>25){
+    if(!r.gap&&Math.abs(r.k-r.target)>tol(c)){
       var best=null;
       day.forEach(function(p,si){
         if(p.state==='user')return;
         pools(diet,av,SLOTS[si]).prim.forEach(function(id){
           if((used[SLOTS[si]]||{})[id])return;
-          var t=ms.slice();t[si]=okFor(id,diet,av);var q=solveDay(t,c.kcal,c.opt),g=Math.abs(q.k-q.target);
+          var t=ms.slice();t[si]=mk(id,c,diet,av);var q=solveDay(t,c.kcal,c.opt),g=Math.abs(q.k-q.target);
           if(!best||g<best.g)best={g:g,si:si,id:id,r:q};
         });
       });
@@ -165,12 +181,12 @@ function options(c,di,si){
   var diet=c.diet in LVL?c.diet:'standard',av=c.avoid||[],slot=SLOTS[si];
   var days=plan(c),day=days[di],curId=day.meals[si].id;
   var P=pools(diet,av,slot),list=P.prim.slice();if(list.length<6)list=list.concat(P.ext);
-  var ms=day.meals.map(function(m){return m&&!m.none?okFor(m.id,diet,av):null});
+  var ms=day.meals.map(function(m){return m&&!m.none?mk(m.id,c,diet,av):null});
   var out=[];
   list.forEach(function(id){
-    if(id===curId)return;var trial=ms.slice();trial[si]=okFor(id,diet,av);
+    if(id===curId)return;var trial=ms.slice();trial[si]=mk(id,c,diet,av);
     var r=solveDay(trial,c.kcal,c.opt),m=r.meals[si],mx=r.mix,pc=OPTS[c.opt]||OPTS.balanced,fit=0;
-    if(!r.gap&&Math.abs(r.k-r.target)>25)return;
+    if(!r.gap&&Math.abs(r.k-r.target)>tol(c))return;
     if(mx)for(var i=0;i<3;i++)fit+=Math.abs(mx[i]-pc[i]);
     out.push({id:id,title:m.title,fake:m.fake,k:m.k,p:m.p,day:r.k,fit:fit+Math.abs(r.k-r.target)/1000,extra:P.prim.indexOf(id)<0,ings:m.ings});
   });
