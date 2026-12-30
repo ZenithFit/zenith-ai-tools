@@ -28,6 +28,35 @@
 <div class="kicker">Meals</div>
 <h1 class="page">Your meal <em>guide.</em></h1>
 <p class="page-sub" id="mgSub"></p>
+<!-- ========== How to video (30 Dec 2026). Swap the mp4, cover and first frame to change it. ========== -->
+<style>
+.mhv{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 14px;padding:12px;border:1px solid rgba(12,15,17,.08);border-radius:22px;background:#fff;cursor:pointer;color:#111;font-family:'Inter Tight',sans-serif;box-shadow:0 6px 20px rgba(12,15,17,.06)}
+.mhv-t{position:relative;flex-shrink:0;width:68px;height:68px;border-radius:14px;background:#0C0F11 url(meal-guide-howto-cover.jpg) center/cover;overflow:hidden;display:grid;place-items:center}
+.mhv-t::before{content:"";position:absolute;inset:0;background:rgba(12,15,17,.42)}
+.mhv-t i{position:relative;width:36px;height:36px;border-radius:50%;background:#3FD494;display:grid;place-items:center;box-shadow:0 0 18px rgba(63,212,148,.55)}
+.mhv-t i::after{content:"";margin-left:3px;border-left:11px solid #0C0F11;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.mhv b{display:block;font-weight:800;font-size:17px;line-height:1.15;letter-spacing:-.03em}
+.mhv small{display:block;margin-top:4px;font-size:14px;line-height:1.35;color:#5b6368}
+.mhv-o{position:fixed;inset:0;z-index:500;background:#0C0F11;display:flex;align-items:center;justify-content:center}
+.mhv-o video{width:100%;height:100%;object-fit:contain;background:#0C0F11}
+.mhv-x{position:absolute;z-index:2;top:calc(14px + env(safe-area-inset-top,0px));right:14px;height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(12,15,17,.75);color:#fff;font:700 14px 'Inter Tight',sans-serif;cursor:pointer}
+</style>
+<button type="button" class="mhv" id="mhv"><span class="mhv-t" aria-hidden="true"><i></i></span><span><b>How to use your meal guide</b><small>Watch this first. 5 minutes.</small></span></button>
+<script>
+(function(){
+  var b=document.getElementById('mhv');if(!b)return;
+  b.onclick=function(){
+    var o=document.createElement('div');o.className='mhv-o';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','How to use your meal guide');
+    o.innerHTML='<button type="button" class="mhv-x">Close</button><video src="meal-guide-howto.mp4" poster="meal-guide-howto-first.jpg" controls playsinline preload="metadata"></video>';
+    document.body.appendChild(o);document.body.style.overflow='hidden';
+    var v=o.querySelector('video'),x=o.querySelector('.mhv-x');
+    function shut(){v.pause();o.remove();document.body.style.overflow='';document.removeEventListener('keydown',key);b.focus()}
+    function key(e){if(e.key==='Escape')shut()}
+    x.onclick=shut;document.addEventListener('keydown',key);x.focus();
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  };
+})();
+</script>
 <div class="mg-hero" id="mgHero"></div>
 <div class="mg-tabs" id="mgTabs" role="tablist"><button class="on" data-i="0" type="button">Day 1</button><button data-i="1" type="button">Day 2</button><button data-i="2" type="button">Day 3</button></div>
 <div id="mgDays"></div>
