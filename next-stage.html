@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Next Phase | Zenith Fit</title>
+<meta name="description" content="Your next phase. About 5 minutes.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Next Stage (30 Dec 2026). Same look as the Vision Plan and Friday check in. */
+:root{color-scheme:light only;--g:#3FD494;--ink:#111111;--dark:#0C0F11;--bg:#F4F6F5;--line:#E8ECEA;--body:#4A524E;--muted:#5A625E}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Inter Tight',system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;position:relative}
+@media(min-width:520px){.app{box-shadow:0 0 0 1px rgba(12,15,17,.06),0 30px 80px rgba(12,15,17,.12)}}
+.hide{display:none!important}
+
+/* top bar */
+.top{flex-shrink:0;background:#000;padding:env(safe-area-inset-top,0px) 18px 0;height:calc(60px + env(safe-area-inset-top,0px));display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:8px;display:block}
+.brand span{font-weight:600;font-size:13px;letter-spacing:.2em;color:#fff}
+.top-r{font-size:11px;font-weight:600;letter-spacing:.18em;color:#9AA39F;text-decoration:none;display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
+
+/* progress */
+.prog{flex-shrink:0;display:none;align-items:center;gap:12px;height:64px;padding:14px 20px 6px 14px;background-color:#0C0F11;background-image:radial-gradient(130% 95% at 92% 0%,rgba(63,212,148,.30),rgba(63,212,148,0) 62%);background-size:100% 420px;background-repeat:no-repeat}
+.prog.on{display:flex}
+.back{width:44px;height:44px;flex-shrink:0;border:1px solid rgba(255,255,255,.2);border-radius:999px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center}
+.segs{flex:1;display:flex;gap:4px}
+.segs b{flex:1;height:4px;border-radius:999px;background:rgba(255,255,255,.18);transition:background .3s}
+.segs b.d{background:#fff}
+.count{color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em;min-width:54px;text-align:right;font-variant-numeric:tabular-nums}
+.count i{font-style:normal;color:rgba(255,255,255,.5)}
+
+/* screen */
+.main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;transition:opacity .25s ease}
+.main.out{opacity:0}
+.screen{flex:1;display:flex;flex-direction:column;gap:16px;padding:22px 22px 20px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+h1,h2{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:-.01em}
+.help{font-size:15.5px;line-height:1.55;color:var(--body)}
+.qhead{margin:-22px -22px 4px;padding:12px 22px 28px;border-radius:0 0 30px 30px;display:flex;flex-direction:column;gap:12px;background-color:#0C0F11;background-image:radial-gradient(130% 95% at 92% 0%,rgba(63,212,148,.30),rgba(63,212,148,0) 62%);background-size:100% 420px;background-position:0 -64px;background-repeat:no-repeat;box-shadow:0 18px 40px rgba(12,15,17,.18)}
+.qhead h2{color:#fff!important;font-size:26px;line-height:1.08!important}
+.qhead .help{color:rgba(255,255,255,.78)}
+.qhead .eyebrow{color:rgba(255,255,255,.62)!important}
+
+/* answers */
+textarea.big{width:100%;min-height:150px;border:1px solid var(--line);border-radius:20px;background:#fff;padding:18px;font-size:16px;line-height:1.55;color:var(--ink);resize:none;box-shadow:0 8px 24px rgba(12,15,17,.06)}
+textarea.big.sm{min-height:104px}
+textarea::placeholder,input::placeholder{color:#7D8581}
+.field{display:flex;flex-direction:column;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.field input{width:100%;height:54px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:0 16px;font-size:16px;font-weight:400;color:var(--ink);box-shadow:0 4px 14px rgba(12,15,17,.04)}
+.ctx{font-size:14.5px;font-weight:500;color:var(--body);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:600;color:var(--ink);box-shadow:0 4px 14px rgba(12,15,17,.05);transition:transform .12s ease}
+.chip:active,.tile:active{transform:scale(.97)}
+.chip.on,.tile.on{background:var(--dark);color:#fff;border-color:var(--g);box-shadow:0 0 0 3px rgba(63,212,148,.22)}
+.tiles{display:flex;flex-direction:column;gap:10px}
+.tile{display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:left;min-height:62px;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(12,15,17,.06);color:var(--ink);transition:transform .12s ease}
+.tile b{font-size:16px;font-weight:600}
+.tile span{font-size:13.5px;line-height:1.4;opacity:.75}
+.date{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 24px rgba(12,15,17,.06)}
+.date .field input{box-shadow:none}
+.addpill{align-self:flex-start;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:15px;font-weight:600;color:var(--ink);box-shadow:0 4px 14px rgba(12,15,17,.05)}
+
+/* bottom bar */
+.bar{flex-shrink:0;display:none;flex-direction:column;gap:10px;padding:12px 22px calc(22px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(244,246,245,0) 0%,var(--bg) 30%)}
+.bar.on{display:flex}
+.bar.dk{background:var(--dark)}
+.glow{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;height:60px;padding:0 9px 0 28px;border:none;border-radius:999px;background:linear-gradient(180deg,#62E7AE 0%,#3FD494 55%,#2FC383 100%);color:var(--dark);font-weight:700;font-size:15px;letter-spacing:.1em;text-decoration:none;box-shadow:0 10px 28px rgba(63,212,148,.42),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .12s,opacity .2s}
+.glow:active{transform:scale(.98)}
+.glow:disabled{opacity:.45;cursor:default}
+.glow .arr{width:42px;height:42px;border-radius:999px;background:var(--dark);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.err{display:none;font-size:14.5px;font-weight:600;color:#B3261E;text-align:center}
+.err.on{display:block}
+
+/* welcome and done */
+.hero{flex:1;display:flex;color:#fff;background-color:#0C0F11}
+.hero.photo{background-image:linear-gradient(180deg,rgba(12,15,17,.10) 0%,rgba(12,15,17,.30) 28%,rgba(12,15,17,.86) 50%,#0C0F11 64%),url(vision-welcome.jpg?v=1);background-size:cover,100% auto;background-position:center,50% -70px;background-repeat:no-repeat}
+.hero.done{background-image:radial-gradient(130% 70% at 92% 0%,rgba(63,212,148,.30),rgba(63,212,148,0) 62%)}
+.hero .in{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;padding:40px 22px 30px}
+.hero.done .in{justify-content:center}
+.hero .eyebrow{color:rgba(255,255,255,.62)!important}
+.hero h1{font-size:54px;line-height:1;color:#fff}
+.hero p{font-size:17px;line-height:1.55;color:rgba(255,255,255,.86)}
+.hero .small{font-size:13.5px;color:rgba(255,255,255,.62)}
+@media(max-height:700px){.hero h1{font-size:44px}.hero p{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.bar:not(.last) .zc,.bar:not(.last) .zc-msg,.bar:not(.last) #submit,.bar.last #next{display:none!important}
+.bar .zc{margin:0}.bar .zc-msg{margin:0}
+/* score and finished plan */
+.score{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.score .chip{padding:0;min-height:54px;font-size:18px}
+.hero.done .in.plan{justify-content:flex-start;padding-top:34px}
+.hero.done .in.plan h1{font-size:40px}
+.card6{background:#15191C;border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:4px 20px}
+.card6 div{padding:16px 0;border-top:1px solid rgba(255,255,255,.1)}
+.card6 div:first-child{border-top:0}
+.card6 b{display:block;font-size:13.5px;font-weight:600;color:rgba(255,255,255,.62);margin-bottom:4px}
+.card6 p{font-size:18px;font-weight:600;line-height:1.35;color:#fff;overflow-wrap:anywhere}
+.card6 p.none{font-weight:400;color:rgba(255,255,255,.5)}
+</style>
+<link rel="stylesheet" href="zf-refresh.css?v=2">
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <a class="brand" href="hq.html" aria-label="Zenith HQ"><img src="zf-logo.png" alt=""><span>ZENITH FIT</span></a>
+    <a class="top-r" href="hq.html">HQ</a>
+  </div>
+  <div class="prog" id="prog">
+    <button class="back" id="back" type="button" aria-label="Back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="segs" id="segs" aria-hidden="true"></div>
+    <span class="count" id="count"></span>
+  </div>
+  <main class="main" id="main"></main>
+  <div class="bar" id="bar">
+    <button class="glow" id="next" type="button"><span id="nextTxt">NEXT</span><span class="arr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3FD494" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></button>
+    <button class="glow" id="submit" type="button"><span id="subTxt">SEND IT OVER</span><span class="arr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3FD494" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span></button>
+    <div class="err" id="err" role="alert">That didn't send. Give it another go.</div>
+  </div>
+</div>
+
+<script>
+{
+// Next Stage (30 Dec 2026). Ongoing clients fill this in instead of that week's Friday check in.
+// It saves as that week's "Friday Check In" (form: next_stage), so it needs no changes in Cloudflare,
+// counts as their check in, and their promise carries over to the next one.
+const API='https://zenith-fit.mark-5a5.workers.dev';
+const SHEETS_URL='https://script.google.com/macros/s/AKfycbxt7ov_pKLeyjg8p-VnFXE4ewsAH7U8HKm8RVnXU3WBbJuaUU3zssefBmlUjProH1HO/exec';
+const TOOL='Friday Check In';
+const params=new URLSearchParams(location.search);
+const TEST=params.has('test');
+const clean=s=>String(s||'').trim().replace(/\s+/g,' ');
+const URLNAME=clean(params.get('name')).slice(0,60);
+const get=k=>{try{return localStorage.getItem(k)||'';}catch(e){return '';}},put=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+let token=get('zenith_token');const authName=clean(get('zenith_name'));
+// Someone else's HQ login on this phone never gets used for the person in the link.
+if(token&&(!authName||(URLNAME&&authName.slice(0,3).toLowerCase()!==URLNAME.slice(0,3).toLowerCase())))token='';
+let NAME=URLNAME||(token?authName:'')||clean(get('zf_next_name'));
+const KNOWN=!!(URLNAME||token);
+let FIRST=NAME.split(' ')[0];
+const pad=n=>String(n).padStart(2,'0');
+function weekKey(){const d=new Date(),day=d.getDay(),shift=day===5?0:day===6?-1:day===0?-2:5-day;d.setDate(d.getDate()+shift);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function late(){const d=new Date(),day=d.getDay();return (day===5&&d.getHours()>=15)||day===6||day===0;}
+const SAVEKEY='zf_next_'+weekKey()+'_'+(NAME||'anon').toLowerCase();
+const ARROW='<span class="arr" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3FD494" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const blank=()=>({proud:'',slipped:[],slipped_why:'',goal:'',push:'',uncomfortable:'',uncomfortable_when:'',promise:'',score:'',from_mark:''});
+let A=blank();
+const Q=[
+  {label:'SO FAR',h:'What are you proudest of so far this year?',help:"Doesn't have to be the scales. It might be a lift, a weekend you handled well, or turning up when you really didn't fancy it.",
+    body:()=>area('proud',"I'm proud of...")},
+  {label:'SO FAR',h:'What slipped?',help:"Be honest with it. I can't help with what I don't know about.",
+    body:()=>chips('slipped',['Training','Logging my food','Steps','Friday check ins','My daily promise','Weekends','Nothing slipped'])+'<p class="ctx">What got in the way?</p>'+area('slipped_why','Give me some context...',true)},
+  {label:'THE NEXT PHASE',h:'What do you want done by the end of the next phase?',help:'Give it a number, so we both know when you\'ve hit it. 18 sessions done. 3 full press ups. Food logged 6 days a week.',
+    body:()=>area('goal','By the end of the next phase...',true)},
+  {label:'YOUR TRAINING',h:'Where are you going to push harder?',help:"Pick 1 lift or 1 session. Something you're really going to go after. If you've got an injury, tell me here as well.",
+    body:()=>area('push','I\'m going to push...',true)},
+  {label:'OUTSIDE THE GYM',h:"What's 1 thing you've been putting off because it makes you uncomfortable?",help:"Going to a class on your own. Saying no to someone. Getting in the photo. Pick 1 thing and do it in the next phase.",
+    body:()=>area('uncomfortable','The thing I\'ve been putting off...',true)+line('uncomfortable_when','When are you doing it?','Put a date on it')},
+  {label:'YOUR PROMISE',h:"What's the 1 promise you're keeping to yourself every day?",help:'Small enough that you can still do it on your worst day.',
+    body:()=>area('promise','Every day I will...',true)},
+  {label:'ONE FOR ME',h:'Out of 10, how would you score your coaching with me so far?',help:"Be honest. If it's not a 10, tell me what would make it one.",
+    body:()=>'<div class="score">'+[1,2,3,4,5,6,7,8,9,10].map(n=>{const on=A.score===String(n);return '<button type="button" class="chip'+(on?' on':'')+'" id="score'+n+'" data-s="score" data-v="'+n+'" aria-pressed="'+on+'">'+n+'</button>';}).join('')+'</div><p class="ctx">What do you need from me in the next phase?</p>'+area('from_mark','Anything at all...',true)},
+];
+const N=Q.length;
+let step=-1;
+function area(k,ph,sm){return '<textarea class="big'+(sm?' sm':'')+'" id="f_'+k+'" data-t="'+k+'" aria-label="'+esc(ph)+'" maxlength="1500" placeholder="'+esc(ph)+'">'+esc(A[k])+'</textarea>';}
+function line(k,label,ph){return '<label class="field">'+esc(label)+'<input type="text" id="f_'+k+'" data-t="'+k+'" maxlength="200" autocomplete="off" enterkeyhint="done" placeholder="'+esc(ph)+'" value="'+esc(A[k])+'"></label>';}
+function chips(k,opts){return '<div class="chips">'+opts.map((v,i)=>{const on=A[k].includes(v);return '<button type="button" class="chip'+(on?' on':'')+'" id="c_'+k+i+'" data-m="'+k+'" data-v="'+esc(v)+'" aria-pressed="'+on+'">'+esc(v)+'</button>';}).join('')+'</div>';}
+const $=id=>document.getElementById(id),main=$('main');
+function row(l,v){v=String(v||'').trim();return '<div><b>'+l+'</b><p'+(v?'':' class="none"')+'>'+(v?esc(v):'Not filled in')+'</p></div>';}
+function render(){
+  const q=step>=0&&step<N;
+  $('prog').classList.toggle('on',q);$('bar').classList.add('on');$('bar').classList.toggle('dk',!q);$('bar').classList.toggle('last',step===N-1);$('err').classList.remove('on');
+  if(q){
+    $('segs').innerHTML=Q.map((_,i)=>'<b'+(i<=step?' class="d"':'')+'></b>').join('');
+    $('count').innerHTML=(step+1)+' <i>/ '+N+'</i>';
+    const x=Q[step];
+    main.innerHTML='<div class="screen"><div class="qhead"><span class="eyebrow">'+x.label+'</span><h2>'+esc(x.h)+'</h2><p class="help">'+esc(x.help)+'</p></div>'+x.body()+'</div>';
+    $('nextTxt').textContent='NEXT';
+  }else if(step<0){
+    main.innerHTML='<div class="hero photo"><div class="in"><span class="eyebrow">NEXT STAGE</span><h1>Hey '+esc(FIRST||'there')+'</h1>'+
+      "<p>Okay, it's time to look at what's next.</p>"+
+      "<p>7 questions, about 5 minutes. This is your check in for this week, so there's no other form to fill in.</p>"+
+      (KNOWN?'':'<label class="field" style="margin-top:10px;color:rgba(255,255,255,.8)">Your full name<input type="text" id="whoName" autocomplete="name" enterkeyhint="done" placeholder="First and last name" value="'+esc(NAME)+'"></label>')+
+      '<span class="small">Back to me by 3pm Friday.</span>'+(TEST?'<span class="small">TEST MODE. Nothing here gets sent.</span>':'')+'</div></div>';
+    $('nextTxt').textContent="LET'S GO";
+  }else{
+    const w=A.uncomfortable_when.trim();
+    main.innerHTML='<div class="hero done"><div class="in plan"><span class="eyebrow">YOUR NEXT PHASE</span><h1>Right '+esc(FIRST)+", here's your plan</h1>"+
+      '<div class="card6">'+row('Done by the end of this phase',A.goal)+row('Pushing harder on',A.push)+row('Doing it anyway',A.uncomfortable.trim()+(A.uncomfortable.trim()&&w?' ('+w+')':''))+row('My promise, every day',A.promise)+'</div>'+
+      "<p>Screenshot this and put it somewhere you'll see it every day.</p><p>I'll go through everything you've put and come back to you with your review.</p></div></div>";
+    $('nextTxt').textContent='BACK TO HQ';
+  }
+  bind();
+}
+function bind(){
+  main.querySelectorAll('[data-t]').forEach(f=>f.oninput=()=>{A[f.dataset.t]=f.value;keep();});
+  main.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.m,v=b.dataset.v,none='Nothing slipped',had=A[k].includes(v);
+    A[k]=had?A[k].filter(x=>x!==v):v===none?[v]:A[k].filter(x=>x!==none).concat(v);
+    main.querySelectorAll('[data-m]').forEach(x=>{const on=A[k].includes(x.dataset.v);x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});keep();
+  });
+  main.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{
+    A.score=A.score===b.dataset.v?'':b.dataset.v;
+    main.querySelectorAll('[data-s]').forEach(x=>{const on=A.score===x.dataset.v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);});keep();
+  });
+}
+function go(to){
+  if(document.activeElement)document.activeElement.blur();
+  main.classList.add('out');
+  setTimeout(()=>{step=to;keep();render();main.scrollTop=0;requestAnimationFrame(()=>main.classList.remove('out'));},200);
+}
+function say(t){$('err').textContent=t;$('err').classList.add('on');}
+$('next').onclick=()=>{
+  if(step>=N){location.href='hq.html';return;}
+  if(step<0&&!KNOWN){
+    const n=clean($('whoName').value).slice(0,60);
+    if(n.indexOf(' ')<0){say('Pop your first and last name in first.');$('whoName').focus();return;}
+    NAME=n;FIRST=n.split(' ')[0];put('zf_next_name',n);
+  }
+  go(step+1);
+};
+let sending=false;
+const post=(path,body,auth)=>{
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),20000),h={'Content-Type':'application/json'};
+  if(auth)h.Authorization='Bearer '+token;
+  return fetch(API+path,{method:'POST',signal:c.signal,headers:h,body:JSON.stringify(body)}).finally(()=>clearTimeout(t));
+};
+const sheet=(tool,message,f)=>fetch(SHEETS_URL,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify({tool,message,...f})}).catch(()=>{});
+$('submit').onclick=async()=>{
+  if(sending)return;
+  $('err').classList.remove('on');
+  if(!clean(A.goal)){go(2);setTimeout(()=>say('Put your goal in first, then send it.'),260);return;}
+  if(!clean(A.promise)){go(5);setTimeout(()=>say('Put your promise in first, then send it.'),260);return;}
+  if(!A.score){say('Give me a score out of 10 first.');return;}
+  sending=true;$('submit').disabled=true;$('subTxt').textContent='SENDING...';
+  const week=weekKey(),e={form:'next_stage',week,submitted:new Date().toISOString(),late:late(),
+    proud:clean(A.proud),well:clean(A.proud),slipped:A.slipped.slice(),slippedWhy:clean(A.slipped_why),goal:clean(A.goal),push:clean(A.push),
+    uncomfortable:clean(A.uncomfortable),uncomfortableWhen:clean(A.uncomfortable_when),next:clean(A.promise),
+    score:Number(A.score),monthNeed:clean(A.from_mark),need:clean(A.from_mark)};
+  let ok=false;
+  try{
+    if(TEST){await new Promise(r=>setTimeout(r,500));ok=true;}
+    else{
+      let r=token?await post('/entries',{tool:TOOL,data:e},true):null;
+      if(!r||r.status===401)r=await post('/entries/guest',{tool:TOOL,name:NAME,email:'',data:e});
+      const d=await r.json().catch(()=>({}));ok=r.ok&&d.ok===true;
+    }
+  }catch(x){ok=false;}
+  sending=false;$('submit').disabled=false;$('subTxt').textContent='SEND IT OVER';
+  if(!ok){say("That didn't send. Give it another go.");return;}
+  if(!TEST){
+    const none='nothing written',msg=['NEXT STAGE (instead of the normal check in) | Week of '+week+(e.late?' (after 3pm Friday)':''),'',
+      'Proudest of this year: '+(e.proud||none),'What slipped: '+(e.slipped.join(', ')||none)+(e.slippedWhy?'. '+e.slippedWhy:''),
+      'Done by the end of the next phase: '+e.goal,'Pushing harder on: '+(e.push||none),
+      'Uncomfortable thing: '+(e.uncomfortable||none)+(e.uncomfortableWhen?' (when: '+e.uncomfortableWhen+')':''),
+      'Daily promise: '+e.next,'Score out of 10: '+e.score,'Needs from me: '+(e.monthNeed||none)].join('\n');
+    sheet(TOOL,window.ZFC?ZFC.stamp(msg):msg,{field1_label:'Name',field1_value:NAME,field2_label:'Form',field2_value:'NEXT STAGE',field3_label:'Score',field3_value:String(e.score)});
+    sheet('Monthly Score','Needs from me: '+(e.monthNeed||none),{field1_label:'Name',field1_value:NAME,field2_label:'Score out of 10',field2_value:String(e.score),field3_label:'Week',field3_value:week});
+    // So the normal check in knows this week is done and what they promised.
+    put('zf_checkin_last',JSON.stringify({week,next:e.next}));
+    try{const h=(JSON.parse(get('zf_checkin_hist')||'[]')||[]).filter(x=>x.week!==week);h.push({week,next:e.next,form:'next_stage'});put('zf_checkin_hist',JSON.stringify(h.slice(-26)));}catch(x){}
+  }
+  go(N);
+  try{localStorage.removeItem(SAVEKEY);}catch(x){}
+};
+$('back').onclick=()=>go(step-1);
+// Kept on this phone until they send it, so closing it part way through loses nothing.
+function keep(){if(!TEST&&step<N)put(SAVEKEY,JSON.stringify({A,step}));}
+try{const d=TEST?null:JSON.parse(get(SAVEKEY)||'null');if(d&&d.A&&d.step>=0&&d.step<N&&NAME){A=Object.assign(blank(),d.A);step=d.step;}}catch(e){}
+render();
+}
+</script>
+<script src="zf-consent.js?v=3"></script>
+<script>if(window.ZFC)ZFC.tick(document.getElementById('submit'),{light:true});</script>
+<script src="zf-refresh.js?v=3" defer></script>
+</body>
+</html>

@@ -684,9 +684,10 @@ function waitLine(){let last=-1;try{last=parseInt(localStorage.getItem('zf_check
 function runs(){
   // history is newest first, one per week, this week excluded
   const kept=A.promise==='Yes'||A.promise==='Partly';
+  const past=pastWeeks.filter(h=>h.form!=='next_stage'); // Next Stage weeks don't ask about last week's promise
   let streak=0,noRun=0;
-  if(kept){streak=1;for(const h of pastWeeks){if(h.promiseKept==='Yes'||h.promiseKept==='Partly')streak++;else break;}}
-  if(A.promise==='No'){noRun=1;for(const h of pastWeeks){if(h.promiseKept==='No')noRun++;else break;}}
+  if(kept){streak=1;for(const h of past){if(h.promiseKept==='Yes'||h.promiseKept==='Partly')streak++;else break;}}
+  if(A.promise==='No'){noRun=1;for(const h of past){if(h.promiseKept==='No')noRun++;else break;}}
   return {kept,streak,noRun};
 }
 function streakCard(){
