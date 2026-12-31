@@ -76,7 +76,7 @@ function howName(){return name(DIETS,CH.diet)+((S.settings&&S.settings.lock)?'':
 function render(){
   var nn=nonum(),lg=logMode(),c=cfg();
   DAYS=EN.plan(c);
-  var set=!!S.settings;
+  var set=!!S.settings,hv=$('mhv');if(hv)hv.dataset.v=nn?'nocals':'cals';
   $('mgSub').textContent=nn
     ?'Real food, no counting. Pick a day, swap anything you don\u2019t fancy and keep your portions to the hand sizes. Job done.'
     :'Your calories, set by me. Pick a day, swap anything you don\u2019t fancy, then '+(lg==='track'?'pre log it the night before':'take a photo of it when you eat it')+'. Job done.';

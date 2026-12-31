@@ -31,7 +31,7 @@
 <!-- ========== How to video (30 Dec 2026). Swap the mp4, cover and first frame to change it. ========== -->
 <style>
 .mhv{display:flex;align-items:center;gap:14px;width:100%;text-align:left;margin:0 0 14px;padding:12px;border:1px solid rgba(12,15,17,.08);border-radius:22px;background:#fff;cursor:pointer;color:#111;font-family:'Inter Tight',sans-serif;box-shadow:0 6px 20px rgba(12,15,17,.06)}
-.mhv-t{position:relative;flex-shrink:0;width:68px;height:68px;border-radius:14px;background:#0C0F11 url(meal-guide-howto-cover.jpg) center/cover;overflow:hidden;display:grid;place-items:center}
+.mhv-t{position:relative;flex-shrink:0;width:68px;height:68px;border-radius:14px;background:#0C0F11 url(meal-guide-short-first.jpg) center 38%/150%;overflow:hidden;display:grid;place-items:center}
 .mhv-t::before{content:"";position:absolute;inset:0;background:rgba(12,15,17,.42)}
 .mhv-t i{position:relative;width:36px;height:36px;border-radius:50%;background:#3FD494;display:grid;place-items:center;box-shadow:0 0 18px rgba(63,212,148,.55)}
 .mhv-t i::after{content:"";margin-left:3px;border-left:11px solid #0C0F11;border-top:7px solid transparent;border-bottom:7px solid transparent}
@@ -40,14 +40,37 @@
 .mhv-o{position:fixed;inset:0;z-index:500;background:#0C0F11;display:flex;align-items:center;justify-content:center}
 .mhv-o video{width:100%;height:100%;object-fit:contain;background:#0C0F11}
 .mhv-x{position:absolute;z-index:2;top:calc(14px + env(safe-area-inset-top,0px));right:14px;height:44px;padding:0 18px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(12,15,17,.75);color:#fff;font:700 14px 'Inter Tight',sans-serif;cursor:pointer}
+.mhs{margin:0 0 14px;border:1px solid rgba(12,15,17,.08);border-radius:22px;background:#fff;color:#111;font-family:'Inter Tight',sans-serif;box-shadow:0 6px 20px rgba(12,15,17,.06)}
+.mhs summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;font-weight:700;font-size:15.5px;letter-spacing:-.02em;cursor:pointer;list-style:none}
+.mhs summary::-webkit-details-marker{display:none}
+.mhs summary::after{content:"";flex-shrink:0;width:9px;height:9px;margin-right:4px;border-right:2.4px solid #0F7D55;border-bottom:2.4px solid #0F7D55;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.mhs[open] summary::after{transform:rotate(225deg) translate(-3px,-3px)}
+.mhs ol{margin:0;padding:0 18px 4px;list-style:none;counter-reset:m}
+.mhs li{position:relative;counter-increment:m;padding:12px 0 12px 42px;border-top:1px solid rgba(12,15,17,.08);font-size:15px;line-height:1.45;color:#4B5551}
+.mhs li::before{content:counter(m);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;background:#E4F6EE;color:#0F7D55;font-weight:800;font-size:14px;display:grid;place-items:center}
+.mhs li b{display:block;color:#111;font-size:16px;letter-spacing:-.02em}
+.mhs button{display:block;width:calc(100% - 36px);margin:6px 18px 18px;height:48px;border:0;border-radius:999px;background:#0E1113;color:#fff;font:700 14.5px 'Inter Tight',sans-serif;cursor:pointer}
 </style>
-<button type="button" class="mhv" id="mhv"><span class="mhv-t" aria-hidden="true"><i></i></span><span><b>How to use your meal guide</b><small>Watch this first. 5 minutes.</small></span></button>
+<button type="button" class="mhv" id="mhv"><span class="mhv-t" aria-hidden="true"><i></i></span><span><b>How to use your meal guide</b><small>Watch this first. It&rsquo;s about a minute.</small></span></button>
+<details class="mhs"><summary>Prefer to read it? 5 quick steps</summary>
+<ol>
+<li><b>Pick a day.</b>You&rsquo;ve got 3 days of food. Pick whichever one you fancy.</li>
+<li><b>Swap anything you don&rsquo;t like.</b>Tap Swap on the meal, then pick something else.</li>
+<li><b>Not sure how to cook it?</b>Tap How to make it and you&rsquo;ll get the recipe.</li>
+<li><b>Take out foods you don&rsquo;t eat.</b>Tap Change how I eat and tick them off.</li>
+<li><b>Get your shopping list.</b>It&rsquo;s at the bottom of the page. Take it round the shop with you.</li>
+</ol>
+<button type="button" id="mhvFull">Watch me go through it, 5 minutes</button>
+</details>
 <script>
 (function(){
-  var b=document.getElementById('mhv');if(!b)return;
-  b.onclick=function(){
+  var m=document.getElementById('mhv');if(!m)return;
+  /* the page tells the button which version fits: calories or no calories (see render in hq-meals.js) */
+  m.onclick=function(){var n=m.dataset.v==='cals'?'cals':'nocals';play(m,'meal-guide-short-'+n+'.mp4','meal-guide-short-first.jpg')};
+  document.getElementById('mhvFull').onclick=function(){play(this,'meal-guide-howto.mp4','meal-guide-howto-first.jpg')};
+  function play(b,src,poster){
     var o=document.createElement('div');o.className='mhv-o';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','How to use your meal guide');
-    o.innerHTML='<button type="button" class="mhv-x">Close</button><video src="meal-guide-howto.mp4" poster="meal-guide-howto-first.jpg" controls playsinline preload="metadata"></video>';
+    o.innerHTML='<button type="button" class="mhv-x">Close</button><video src="'+src+'" poster="'+poster+'" controls playsinline preload="metadata"></video>';
     document.body.appendChild(o);document.body.style.overflow='hidden';
     var v=o.querySelector('video'),x=o.querySelector('.mhv-x');
     function shut(){v.pause();o.remove();document.body.style.overflow='';document.removeEventListener('keydown',key);b.focus()}
@@ -118,6 +141,6 @@ document.querySelectorAll('.pdf').forEach(function(c){
 <script src="meals-data.js?v=4"></script>
 <script src="meals-engine.js?v=3"></script>
 <script src="recipes-data.js?v=3"></script>
-<script src="hq-meals.js?v=12"></script>
+<script src="hq-meals.js?v=13"></script>
 </body>
 </html>
