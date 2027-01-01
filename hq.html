@@ -505,6 +505,16 @@ html body #mc-home .ws-link{margin:12px 6px 0 0!important;padding:9px 14px;font-
 
 <section class="zc-card a2hs" id="a2hs" style="display:none" aria-label="Put Zenith HQ on your home screen">
   <div class="a2hs-top"><img src="/apple-touch-icon.png" alt="" width="52" height="52"><div><h3>Put HQ on your home screen</h3><p>One tap, like an app. Takes 20 seconds.</p></div></div>
+<style>
+.a2v{display:flex;align-items:center;gap:13px;width:100%;margin-top:14px;padding:10px 14px 10px 10px;border:0;border-radius:16px;background:#0E1113;color:#fff;text-align:left;cursor:pointer;font-family:'Inter Tight',sans-serif}
+.a2v i{width:44px;height:44px;border-radius:50%;background:#3FD494;flex:none;display:grid;place-items:center}
+.a2v i svg{width:18px;height:18px;fill:#0C0F11;margin-left:3px}
+.a2v b{display:block;font-size:16px;font-weight:700;letter-spacing:-.02em;color:#fff}.a2v small{display:block;font-size:13.5px;color:#B9C0BD;margin-top:1px}
+.a2v-o{position:fixed;inset:0;z-index:9999;background:rgba(8,10,11,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px}
+.a2v-o video{max-width:100%;max-height:calc(100dvh - 90px);border-radius:18px;background:#0C0F11}
+.a2v-o button{align-self:flex-end;background:#fff;color:#111;border:0;border-radius:999px;padding:11px 20px;font:700 14.5px 'Inter Tight',sans-serif;cursor:pointer}
+</style>
+  <button type="button" class="a2v" id="a2v"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></i><span><b>Watch how to do it</b><small id="a2v-s"></small></span></button>
   <ol id="a2hs-steps"></ol>
   <div class="a2hs-foot"><button type="button" id="a2hs-done" class="pill">Done it</button><button type="button" id="a2hs-other" class="a2hs-link"></button></div>
 </section>
@@ -516,11 +526,21 @@ html body #mc-home .ws-link{margin:12px 6px 0 0!important;padding:9px 14px;font-
   var done=false;try{done=localStorage.getItem('zf_a2hs_done')==='1';}catch(e){}
   var phone=/iPhone|iPad|iPod|Android/i.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
   if(standalone||(!force&&(done||!phone)))return;
-  var IOS=['Tap the <b>Share</b> button. In Safari it&rsquo;s the square with an arrow, at the bottom of the screen.','Scroll down and tap <b>Add to Home Screen</b>.','Tap <b>Add</b> in the top corner. Done, it&rsquo;s on your home screen with the Zenith Fit logo.'];
+  var IOS=['In Safari, tap the <b>3 dots</b> at the bottom, then tap <b>Share</b>. On an older iPhone, just tap the square with the arrow.','Scroll down and tap <b>Add to Home Screen</b>.','Tap <b>Add</b> in the top corner. Done, it&rsquo;s on your home screen with the Zenith Fit logo.'];
   var AND=['Tap the <b>3 dots</b> in the top corner of Chrome.','Tap <b>Add to Home screen</b> (it might say Install app).','Tap <b>Add</b>. Done, it&rsquo;s on your home screen with the Zenith Fit logo.'];
   var isAnd=/Android/i.test(ua);
-  function paint(a){document.getElementById('a2hs-steps').innerHTML=(a?AND:IOS).map(function(t){return '<li>'+t+'</li>';}).join('');document.getElementById('a2hs-other').textContent=a?'On an iPhone?':'On Android?';isAnd=a;}
+  function paint(a){document.getElementById('a2hs-steps').innerHTML=(a?AND:IOS).map(function(t){return '<li>'+t+'</li>';}).join('');document.getElementById('a2hs-other').textContent=a?'On an iPhone?':'On Android?';document.getElementById('a2v-s').textContent=(a?'Android':'iPhone')+', 45 seconds';isAnd=a;}
   paint(isAnd);
+  document.getElementById('a2v').addEventListener('click',function(){
+    var b=this,n=isAnd?'android':'iphone',o=document.createElement('div');o.className='a2v-o';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','How to put HQ on your home screen');
+    o.innerHTML='<button type="button">Close</button><video src="home-screen-'+n+'.mp4" poster="home-screen-'+n+'.jpg" controls playsinline preload="metadata"></video>';
+    document.body.appendChild(o);document.body.style.overflow='hidden';
+    var v=o.querySelector('video'),x=o.querySelector('button');
+    function shut(){v.pause();o.remove();document.body.style.overflow='';document.removeEventListener('keydown',key);b.focus();}
+    function key(e){if(e.key==='Escape')shut();}
+    x.onclick=shut;document.addEventListener('keydown',key);x.focus();
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  });
   document.getElementById('a2hs-other').addEventListener('click',function(){paint(!isAnd);});
   document.getElementById('a2hs-done').addEventListener('click',function(){try{localStorage.setItem('zf_a2hs_done','1');}catch(e){}box.style.display='none';});
   box.style.display='block';
