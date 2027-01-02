@@ -102,6 +102,8 @@ function render(){
     :'Meat and fish weights are raw unless it says cooked. Rice, pasta, oats, noodles and lentils are dry weights, oven chips are frozen. A scoop of protein powder is around 25g and 100 calories. Use cooking spray, and measure any oil. Numbers are close guides, your app will vary a little by brand.'+(CH.avoid.length?' Got an allergy? Always check the label.':'')+(CH.diet==='vegan'?' Check your bread, wraps and chocolate say vegan on the pack.':CH.diet==='vegetarian'?' Check your cheese and pesto say vegetarian.':'');
   document.title='Your meal guide | Zenith HQ';
 }
+/* Log it: only for people who track, so they can put a guide meal into Everfit without looking up every food */
+function canLog(){return !nonum()&&logMode()==='track'}
 function mealHTML(m,di,si){
   var nn=nonum(),slot=SLOTN[EN.SLOTS[si]];
   if(m.none)return '<div class="mg-m mg-none"><div class="mg-slot">'+slot+'</div><div class="mg-mb"><h4>Nothing left for your '+slot.toLowerCase()+'</h4><p>With what you\u2019ve taken out, none of the '+SLOTP[EN.SLOTS[si]]+' work for you. Use Create a Meal and I\u2019ll build one around what you do eat.</p><a class="mg-act mg-act-g" href="index.html?tool=meal">Create a Meal</a></div></div>';
@@ -111,6 +113,7 @@ function mealHTML(m,di,si){
     '<div class="mg-mr"><h4>'+esc(m.title)+'</h4>'+(nn?'':'<b>'+m.k+'</b>')+'</div>'+
     '<div class="mg-mrow"><p>'+esc(EN.desc(m,nn))+'</p>'+(nn?'':'<em>'+m.p+'g protein</em>')+'</div>'+
     '<div class="mg-acts"><button type="button" class="mg-act" data-swap="'+di+'-'+si+'"><svg viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>Swap</button>'+
+    (canLog()?'<button type="button" class="mg-act" data-log="'+di+'-'+si+'"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Log it</button>':'')+
     (R?'<button type="button" class="mg-act mg-act-r" aria-expanded="false">How to make it <em>'+esc(R.t)+'</em><i></i></button>':'')+
     (m.state==='user'?'<button type="button" class="mg-act mg-act-b" data-back="'+di+'-'+si+'">Put it back</button>':'')+'</div>'+
     (R?'<div class="mg-rc" hidden><ol>'+R.s.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>'+(R.tip?'<p class="mg-tip"><b>Tip</b>'+esc(R.tip)+'</p>':'')+'</div>':'')+
@@ -129,6 +132,7 @@ $('mgDays').addEventListener('click',function(e){
   var r=e.target.closest('.mg-act-r');
   if(r){var c=r.parentNode.nextElementSibling,o=r.getAttribute('aria-expanded')==='true';r.setAttribute('aria-expanded',o?'false':'true');c.hidden=o;return}
   var sw=e.target.closest('[data-swap]');if(sw){var p=sw.getAttribute('data-swap').split('-');openSwap(+p[0],+p[1]);return}
+  var lo=e.target.closest('[data-log]');if(lo){var z=lo.getAttribute('data-log').split('-');openLog(+z[0],+z[1]);return}
   var bk=e.target.closest('[data-back]');if(bk){var q=bk.getAttribute('data-back').split('-');var key=q[0]+'-'+EN.SLOTS[+q[1]];if(CH.swaps[CH.diet])delete CH.swaps[CH.diet][key];saveChoices();render()}
 });
 
@@ -175,6 +179,22 @@ function openSwap(di,si){
     CH.swaps[CH.diet]=CH.swaps[CH.diet]||{};
     if(id===def)delete CH.swaps[CH.diet][key];else CH.swaps[CH.diet][key]=id;
     saveChoices();close(w);render();
+  });
+}
+function copyText(txt,done){
+  function fb(){var a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{if(document.execCommand('copy'))done()}catch(e){}document.body.removeChild(a)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,fb);else fb();
+}
+function openLog(di,si){
+  var m=DAYS[di].meals[si];if(!m||m.none)return;
+  var N=[['Calories',m.k,''],['Protein',m.p,'g'],['Carbs',Math.round(m.c),'g'],['Fat',Math.round(m.f),'g']];
+  var w=sheet('<div class="mg-grab"></div><h2>Log this meal</h2><p class="mg-ss">Tap anything to copy it. In Everfit tap <b>Add meal</b>, then <b>Manual Add</b>, and put these in.</p>'+
+    '<div class="mg-log"><button type="button" class="nm" data-n="'+esc(m.title)+'"><small>Name</small><b>'+esc(m.title)+'</b><span>Tap to copy</span></button>'+N.map(function(n){return '<button type="button" data-n="'+n[1]+'"><small>'+n[0]+'</small><b>'+n[1]+'<i>'+n[2]+'</i></b><span>Tap to copy</span></button>'}).join('')+'</div>'+
+    '<button type="button" class="mg-ghostbtn" data-keep>Done</button>','mg-swap');
+  w.querySelector('.mg-sh').addEventListener('click',function(e){
+    if(e.target.closest('[data-keep]'))return close(w);
+    var b=e.target.closest('[data-n]');if(!b)return;
+    copyText(b.getAttribute('data-n'),function(){var s=b.querySelector('span');s.textContent='Copied';b.classList.add('ok');setTimeout(function(){s.textContent='Tap to copy';b.classList.remove('ok')},1600)});
   });
 }
 function openChange(){

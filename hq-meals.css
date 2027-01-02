@@ -199,3 +199,14 @@
 @media (max-width:380px){.mg-howbox{flex-direction:column;align-items:stretch}.mg-chg{width:100%}}
 .mg-sh .mg-chips button{flex:0 0 auto!important;white-space:nowrap;min-width:0!important}
 .mg-how{margin:18px 0 8px}
+
+/* Log it sheet */
+.mg-log{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
+.mg-log button{border:1px solid #E1E6E3;background:#F4F6F5;border-radius:18px;padding:14px 16px;text-align:left;font:inherit;color:#111;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mg-log small{display:block;font-size:13px;font-weight:600;color:#5B6561}
+.mg-log b{display:block;font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin:2px 0 4px}
+.mg-log i{font-style:normal;font-size:20px;margin-left:1px}
+.mg-log span{font-size:12.5px;font-weight:600;color:#0F7D55}
+.mg-log button.ok{background:#EEF8F3;border-color:#3FD494}
+.mg-log .nm{grid-column:1/-1}
+.mg-log .nm b{font-size:22px;letter-spacing:-.03em;line-height:1.2;margin:4px 0 6px}
